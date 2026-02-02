@@ -30,9 +30,9 @@ The platform is designed to serve multiple stakeholders within SME organizations
 
 * **Financial Controllers:** These professionals manage cash flow monitoring and lead financial planning efforts within the organization. They need reliable projections for budget allocation and working capital management to ensure the business operates efficiently. Their focus centers on maintaining adequate liquidity to meet obligations while optimizing the use of financial resources for growth initiatives.
 
-* **Data Analysts/Operations Managers:** Data analysts and operations managers are the technical users who configure the system and ensure data quality throughout the platform. They bear responsibility for validating model accuracy, monitoring system performance, and making technical adjustments as needed. These users serve as the essential bridge between business requirements articulated by other stakeholders and the technical implementation that delivers those capabilities.
+* **Data Analysts/Operations Managers:** Data analysts and operations managers are the technical users within the client organization who serve as the primary system administrators. They handle data uploads through CSV or Excel files, configure the API connection to their Oceanic ERP system, and monitor data quality to ensure information is flowing correctly into the platform. Their responsibilities include validating that uploaded data appears accurate, interpreting dashboard insights for other team members, and serving as the main point of contact with the platform's support team when issues arise.
 
-Beyond the human users who interact with the platform, the system operates within a broad technical ecosystem that enables data flow and processing capabilities. Regarding software systems, the platform works with:
+Beyond the users who interact with the platform, the system operates within a broad technical ecosystem that enables data flow and processing capabilities. Regarding software systems, the platform works with:
 
 * **Oceanic ERP:** Primary data source providing sales transactions, inventory records, and financial information through API connectivity
 * **External data sources:** CSV and Excel files for supplementary data uploads or historical information imports when API integration is unavailable
