@@ -91,9 +91,11 @@ To identify the system’s functional requirements, several elicitation techniqu
 **Elicitation Techniques Used**
 
 **Interview with the Product Owner**
+
 A semi-structured interview was conducted with the Product Owner to identify the main business problems related to sales and inventory management. During the interview, needs such as lack of visibility into future demand, risk of stock shortages, excess inventory of low-rotation products, and the need for automated alerts to support decision-making were identified.
 
 **Prototyping**
+
 Prototypes were used to visually represent the main system functionalities, such as the prediction dashboard and alert notifications. Prototyping enabled early validation to ensure that the information presented by the system would be clear and useful for the end user.
 
 **Participants Involved**
