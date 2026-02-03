@@ -77,7 +77,12 @@ Definitions of domain-specific terms and concepts.
 * **FR-12**: AS SOON AS forecasts are updated THE SYSTEM SHALL REFRESH dashboard visualizations.
 * **FR-13**: WHILE analyzing results THE SYSTEM SHALL DISPLAY a comparison BETWEEN historical and predicted data.
 * **FR-14**: IF new historical data is available THE SYSTEM SHALL RETRAIN the predictive model.
-* **FR-15**:
+* **FR-15**: WHILE the system is in operation THE SYSTEM SHALL MONITOR prediction accuracy
+* **FR-16**: AFTER data processing THE SYSTEM SHALL CLASSIFY data INTO bronze, silver, and gold layers
+* **FR-17**: WHILE data is stored THE SYSTEM SHALL MANAGE the data lifecycle.
+* **FR-18**: AFTER data ingestion THE SYSTEM SHALL DETECT invalid or inconsistent records.
+* **FR-19**: AFTER forecast generation THE SYSTEM SHALL STORE generated forecasts.
+* **FR-20**: WHILE the system is operating THE SYSTEM SHALL LOG critical processing events.
 
 ## 2.2 Requirements Elicitation Process
 Description of the elicitation techniques used, participants involved, execution dates, and supporting evidence.
@@ -91,7 +96,8 @@ Analysis of at least three similar applications, including:
 # 3. User Story Mapping and Product Backlog
 
 ## 3.1 User Story Mapping
-Description of the story mapping process and reference to the visual artifact (e.g., Miro, Canva).
+
+![Sin título (1)](https://github.com/user-attachments/assets/ce68ab1f-2977-4421-accf-e55200364056)
 
 ## 3.2 Product Backlog
 Link to the product backlog in the project management tool.
