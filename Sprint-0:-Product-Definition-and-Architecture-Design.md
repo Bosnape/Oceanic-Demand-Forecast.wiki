@@ -97,7 +97,8 @@ Analysis of at least three similar applications, including:
 
 ## 3.1 User Story Mapping
 
-![Sin título (1)](https://github.com/user-attachments/assets/ce68ab1f-2977-4421-accf-e55200364056)
+![Sin título (2)](https://github.com/user-attachments/assets/4adbd310-9714-4b88-8bd6-30d85bdb6e67)
+
 
 ## 3.2 Product Backlog
 Link to the product backlog in the project management tool.
