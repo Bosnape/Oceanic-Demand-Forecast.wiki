@@ -48,11 +48,11 @@ Track our development progress through our sprint planning and execution:
 
 ---
 
-## 📅 Meetings
+##  Meetings
 
 Stay updated with our team meetings and discussions:
 
-- [📝 Weekly Meetings](Weekly-meetings)
+- [Weekly Meetings](Weekly-meetings)
   - Sprint planning sessions
   - Progress reviews
   - Technical discussions
@@ -60,12 +60,12 @@ Stay updated with our team meetings and discussions:
 
 ---
 
-## 📐 Architecture & Diagrams
+## Architecture & Diagrams
 
 Explore the system architecture and technical diagrams:
 
 ### System Architecture
-- [🏗️ Component Description](Component-Description)
+- [Component Description](Component-Description)
   - High-level architecture overview
   - Frontend components
   - Backend components
