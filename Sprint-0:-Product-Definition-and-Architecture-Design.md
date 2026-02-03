@@ -63,7 +63,7 @@ Definitions of domain-specific terms and concepts.
 # 2. Requirements Analysis
 
 ## 2.1 Functional Requirements
-FR-01: THE SYSTEM SHALL BE ABLE TO IMPORT FROM user-provided CSV and Excel files ALL THE historical sales and inventory data.
+# FR-01: THE SYSTEM SHALL BE ABLE TO IMPORT FROM user-provided CSV and Excel files ALL THE historical sales and inventory data.
 FR-02: THE SYSTEM SHALL BE ABLE TO IMPORT FROM the ERP Oceanic system ALL THE sales, inventory, and financial data.
 FR-03: AFTER data ingestion THE SYSTEM SHALL PROCESS the imported data BY cleaning, validating, and normalizing ALL THE records.
 FR-04: AS SOON AS new data is ingested THE SYSTEM SHALL EXECUTE the data processing pipeline.
