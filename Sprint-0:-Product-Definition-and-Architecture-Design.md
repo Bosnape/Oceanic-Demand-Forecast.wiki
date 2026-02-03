@@ -85,35 +85,36 @@ Definitions of domain-specific terms and concepts.
 * **FR-20**: WHILE the system is operating THE SYSTEM SHALL LOG critical processing events.
 
 ## 2.2 Requirements Elicitation Process
+
 To identify the system’s functional requirements, several elicitation techniques were applied in order to understand the business context, user needs, and the expected behavior of the system.
 
-Elicitation Techniques Used
+**Elicitation Techniques Used**
 
-Interview with the Product Owner
+**Interview with the Product Owner**
 A semi-structured interview was conducted with the Product Owner to identify the main business problems related to sales and inventory management. During the interview, needs such as lack of visibility into future demand, risk of stock shortages, excess inventory of low-rotation products, and the need for automated alerts to support decision-making were identified.
 
-Prototyping
-Low-fidelity prototypes were used to visually represent the main system functionalities, such as the prediction dashboard and alert notifications. Prototyping enabled early validation to ensure that the information presented by the system would be clear and useful for the end user.
+**Prototyping**
+Prototypes were used to visually represent the main system functionalities, such as the prediction dashboard and alert notifications. Prototyping enabled early validation to ensure that the information presented by the system would be clear and useful for the end user.
 
-* **Participants Involved**
+**Participants Involved**
 
-- Product Owner
+* **Product Owner**
 
-Development Team
+* **Development Team**
 
-Execution Dates
+**Execution Dates**
 
 The requirements elicitation activities were carried out during the initial phase of the project, prior to defining the MVP scope.
 
-Supporting Evidence
+**Supporting Evidence**
 
 As evidence of the requirements elicitation process, the following artifacts are provided:
 
-Screenshots of the system prototypes.
+* **Screenshots of the system prototypes**
 
-Summaries of the interview conducted.
+* **Summaries of the interview conducted**
 
-Relationship with Functional Requirements
+**Relationship with Functional Requirements**
 
 Based on the information collected through interviews, document analysis, and prototyping, the system’s functional requirements were defined. These functional requirements describe the expected behavior of the MVP and are presented in the corresponding section of the project documentation.
 
