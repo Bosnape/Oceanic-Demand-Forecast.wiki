@@ -192,7 +192,191 @@ Description of the main business domain entities and their relationships.
 *(Class diagram, ER diagram, or bounded context diagram recommended)*
 
 ## 4.4 System Components Description
-Description of system components and subsystems, including selected technologies.
+## System Architecture Overview
+
+For this project, the system architecture is designed using a **layered architecture approach**. The solution is composed of a **frontend** and a **backend** that communicate through a **RESTful API**.
+
+The backend is implemented as a modular system, where responsibilities are clearly separated into independent modules. These modules include:
+- Data ingestion and processing
+- Machine learning prediction engine
+- Business logic layer (alerts, recommendations, and decision support)
+
+This architectural approach improves **maintainability**, **scalability**, and **clarity** by isolating the machine learning components from the business rules and presentation layer.
+
+---
+
+## High Level Architecture
+
+Before we start describing each layer components, it is important to clarify how the System context or High Level Architecture works:
+
+```
+┌─────────────────┐                          ┌─────────────────┐
+│                 │      REST API            │                 │
+│   Frontend      │ ──────────────────────>  │    Backend      │
+│   (Web App)     │                          │   (FastAPI)     │
+│                 │                          │                 │
+└─────────────────┘                          └────────┬────────┘
+                                                      │
+                                                      │
+                                                      ▼
+                                             ┌─────────────────┐
+                                             │                 │
+                                             │    Database     │
+                                             │   PostgreSQL    │
+                                             │                 │
+                                             └─────────────────┘
+```
+
+**Three Main Systems:** Frontend, Backend, Database
+
+---
+
+## Frontend Components
+
+### 📊 Dashboard Component
+
+Presents an aggregated view of demand predictions, inventory status, alerts, and key performance indicators. This component acts as the **main interaction point** for the user, orchestrating data provided by other frontend components.
+
+**Technologies:**
+- React
+- HTML5 / CSS3
+
+---
+
+### 📈 Visualization (Charts and Tables) Component
+
+Responsible for visualizing historical sales data, inventory levels, and demand predictions using interactive charts and tables. This component helps users understand trends and patterns over time.
+
+**Technologies:**
+- React
+- Charting libraries
+
+---
+
+### 🔔 Alerts and Recommendations Component
+
+Displays system-generated alerts and recommendations related to stock shortages, overstock situations, and demand anomalies. Alerts are visually prioritized to support decision-making.
+
+**Technologies:**
+- React
+
+---
+
+### 🔌 API Client Component
+
+Handles communication between the frontend and the backend through RESTful API calls. This component is responsible for fetching predictions, alerts, and historical data from the backend services.
+
+**Technologies:**
+- JavaScript / TypeScript
+- HTTP client
+
+> **Note:** These frontend components focus exclusively on presentation and user interaction, delegating all data processing, prediction logic, and business rules to the backend services.
+
+---
+
+## Database Components
+
+### 🗄️ Database Engine Component
+
+Responsible for **persistent data storage** for the system. The database stores:
+- Raw input data (inventory levels, historical sales, product identifiers/SKUs)
+- Processed and aggregated datasets following a **Bronze, Silver, and Gold** data organization approach
+- Results of demand predictions
+- Generated alerts and recommendations produced by the backend services
+
+Although all data resides within the same database engine, **logical separation** is maintained through schemas and tables to ensure data consistency and traceability across processing stages.
+
+**Technologies:**
+- PostgreSQL
+
+> **For an MVP:** A single PostgreSQL database with logical separation provides simplicity, consistency, and easier maintenance, while still supporting future scalability.
+
+---
+
+## Backend Components
+
+### 📥 Data Ingestor / Integration Component
+
+Responsible for handling the ingestion of raw data from external sources. This includes:
+- Manual uploads of CSV or Excel files
+- Future integration with the **Oceanic ERP system** through its API
+
+The component validates incoming data, stores it as raw data in the database, and triggers the data pipeline for further processing.
+
+**Technologies:**
+- Python
+- Pandas
+- HTTP clients (OCEANIC ERP API)
+
+---
+
+### ⚙️ Pipeline Component
+
+Responsible for transforming raw input data into structured and aggregated datasets following the **Bronze, Silver, and Gold** data processing stages. This component ensures data quality, consistency, and proper feature preparation to be consumed by the machine learning model.
+
+**Technologies:**
+- Python
+- Pandas
+
+---
+
+### 🤖 ML Demand Predictor Component
+
+Machine learning engine responsible for consuming processed data from the pipeline and performing data splitting for training, validation, and testing purposes. This component generates **demand predictions** based on historical sales and inventory patterns.
+
+**Technologies:**
+- Python
+- scikit-learn
+
+---
+
+### 💼 Business Logic Component
+
+Responsible for applying **business rules** on top of the machine learning predictions to generate alerts and recommendations. This component interprets prediction results and produces structured outputs that are later consumed and visualized by the frontend layer.
+
+**Technologies:**
+- Python
+
+---
+
+### 🌐 API Component
+
+Component responsible for exposing backend functionality through **RESTful APIs**. It allows the frontend to retrieve:
+- Predictions
+- Alerts
+- Recommendations
+- Historical data generated by the backend services
+
+**Technologies:**
+- Python
+- FastAPI
+
+---
+
+### 💾 Persistence Component
+
+Responsible for managing data persistence and interaction with the SQL database. This component handles data storage and retrieval for:
+- Raw data
+- Processed datasets
+- Prediction results
+- Alerts and recommendations generated by the backend
+
+**Technologies:**
+- Python
+- SQLAlchemy
+- PostgreSQL
+
+---
+
+## Summary
+
+This architecture provides a clean separation of concerns across three main layers:
+
+1. **Frontend Layer** - User interface and interaction
+2. **Backend Layer** - Business logic, ML predictions, and data processing
+3. **Database Layer** - Persistent data storage
+
+The modular design ensures that each component can be developed, tested, and scaled independently while maintaining clear communication channels through well-defined APIs.
 
 ## 4.5 System Architecture Diagram
 Architecture diagram and justification of the proposed design.
