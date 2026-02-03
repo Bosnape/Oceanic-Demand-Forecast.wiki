@@ -63,7 +63,20 @@ Definitions of domain-specific terms and concepts.
 # 2. Requirements Analysis
 
 ## 2.1 Functional Requirements
-List and description of the main functional requirements identified through requirements elicitation.
+FR-01: THE SYSTEM SHALL BE ABLE TO IMPORT FROM user-provided CSV and Excel files ALL THE historical sales and inventory data.
+FR-02: THE SYSTEM SHALL BE ABLE TO IMPORT FROM the ERP Oceanic system ALL THE sales, inventory, and financial data.
+FR-03: AFTER data ingestion THE SYSTEM SHALL PROCESS the imported data BY cleaning, validating, and normalizing ALL THE records.
+FR-04: AS SOON AS new data is ingested THE SYSTEM SHALL EXECUTE the data processing pipeline.
+FR-05: AFTER data preprocessing THE SYSTEM SHALL TRAIN a predictive machine learning model USING historical data.
+FR-06: AFTER model training THE SYSTEM SHALL EXECUTE the predictive model.
+FR-07: AFTER model execution THE SYSTEM SHALL GENERATE demand forecasts FOR each product SKU.
+FR-08: AFTER demand forecast generation THE SYSTEM SHALL DETECT potential stockout risks.
+FR-09: IF a stockout risk is detected THE SYSTEM SHALL TRIGGER an alert.
+FR-10: AFTER an alert is triggered THE SYSTEM SHALL DELIVER the alert notification TO the user.
+FR-11: WHILE the user is accessing the dashboard THE SYSTEM SHALL DISPLAY forecasts, inventory levels, and alerts.
+FR-12: AS SOON AS forecasts are updated THE SYSTEM SHALL REFRESH dashboard visualizations.
+FR-13: WHILE analyzing results THE SYSTEM SHALL DISPLAY a comparison BETWEEN historical and predicted data.
+FR-14: IF new historical data is available THE SYSTEM SHALL RETRAIN the predictive model.
 
 ## 2.2 Requirements Elicitation Process
 Description of the elicitation techniques used, participants involved, execution dates, and supporting evidence.
