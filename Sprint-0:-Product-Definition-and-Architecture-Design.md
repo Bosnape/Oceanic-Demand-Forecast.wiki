@@ -94,7 +94,37 @@ Description of the user stories selected for Sprint 1, including:
 # 4. Architecture Design
 
 ## 4.1 MVP Scope
-Definition of the MVP scope relative to the complete proposed solution.
+
+The MVP establishes the foundational predictive analytics platform that transforms SME operational data into actionable business intelligence. This initial version prioritizes core forecasting capabilities, seamless data integration, and intuitive user interfaces that deliver immediate value to business decision-makers. In this sense, the following areas comprise the core functionality of the MVP:
+
+Data Integration and Management:
+* CSV/Excel manual data upload with validation and error reporting
+* API connection to Oceanic ERP for automated data synchronization
+* ETL pipeline implementing Bronze-Silver-Gold data architecture
+* Field mapping tool to match company data columns with platform requirements (for example, "ProductID" to "SKU")
+	
+Predictive Intelligence Engine:
+* Demand forecasting algorithm for monthly sales predictions 
+* Inventory optimization calculations, including reorder point recommendations
+* Model training pipeline using historical sales and inventory data
+* Prediction accuracy metrics and confidence intervals
+
+User Interface and Insights Delivery:
+* User authentication and role-based access control
+* Interactive dashboard with sales forecasts and inventory projections visualizations
+* Inventory alerts for potential stockouts and overstock situations
+* Notification system for critical alerts
+
+Quality Assurance and Testing:
+* Unit testing to verify individual module functionality
+* Integration testing to ensure data flows correctly from ERP through ETL to dashboard
+* User Acceptance Testing (UAT) with real users to validate that insights support decision-making
+	
+Deployment and Infrastructure **(Possibility)**:
+* Docker containerization for consistent deployment across environments
+* Cloud server configuration (AWS/Azure/DigitalOcean)
+* Automated deployment pipeline for reliable releases
+* System monitoring and observability tools for tracking platform health
 
 ## 4.2 System Dimensions and Non-Functional Requirements
 Description of:
