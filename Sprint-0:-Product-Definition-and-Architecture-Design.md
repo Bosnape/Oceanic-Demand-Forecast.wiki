@@ -233,7 +233,7 @@ Before we start describing each layer components, it is important to clarify how
 
 ## Frontend Components
 
-### 📊 Dashboard Component
+### Dashboard Component
 
 Presents an aggregated view of demand predictions, inventory status, alerts, and key performance indicators. This component acts as the **main interaction point** for the user, orchestrating data provided by other frontend components.
 
@@ -243,7 +243,7 @@ Presents an aggregated view of demand predictions, inventory status, alerts, and
 
 ---
 
-### 📈 Visualization (Charts and Tables) Component
+### Visualization (Charts and Tables) Component
 
 Responsible for visualizing historical sales data, inventory levels, and demand predictions using interactive charts and tables. This component helps users understand trends and patterns over time.
 
@@ -253,7 +253,7 @@ Responsible for visualizing historical sales data, inventory levels, and demand 
 
 ---
 
-### 🔔 Alerts and Recommendations Component
+### Alerts and Recommendations Component
 
 Displays system-generated alerts and recommendations related to stock shortages, overstock situations, and demand anomalies. Alerts are visually prioritized to support decision-making.
 
@@ -262,7 +262,7 @@ Displays system-generated alerts and recommendations related to stock shortages,
 
 ---
 
-### 🔌 API Client Component
+### API Client Component
 
 Handles communication between the frontend and the backend through RESTful API calls. This component is responsible for fetching predictions, alerts, and historical data from the backend services.
 
@@ -276,7 +276,7 @@ Handles communication between the frontend and the backend through RESTful API c
 
 ## Database Components
 
-### 🗄️ Database Engine Component
+### Database Engine Component
 
 Responsible for **persistent data storage** for the system. The database stores:
 - Raw input data (inventory levels, historical sales, product identifiers/SKUs)
@@ -295,7 +295,7 @@ Although all data resides within the same database engine, **logical separation*
 
 ## Backend Components
 
-### 📥 Data Ingestor / Integration Component
+### Data Ingestor / Integration Component
 
 Responsible for handling the ingestion of raw data from external sources. This includes:
 - Manual uploads of CSV or Excel files
@@ -310,7 +310,7 @@ The component validates incoming data, stores it as raw data in the database, an
 
 ---
 
-### ⚙️ Pipeline Component
+### Pipeline Component
 
 Responsible for transforming raw input data into structured and aggregated datasets following the **Bronze, Silver, and Gold** data processing stages. This component ensures data quality, consistency, and proper feature preparation to be consumed by the machine learning model.
 
@@ -330,7 +330,7 @@ Machine learning engine responsible for consuming processed data from the pipeli
 
 ---
 
-### 💼 Business Logic Component
+### Business Logic Component
 
 Responsible for applying **business rules** on top of the machine learning predictions to generate alerts and recommendations. This component interprets prediction results and produces structured outputs that are later consumed and visualized by the frontend layer.
 
@@ -339,7 +339,7 @@ Responsible for applying **business rules** on top of the machine learning predi
 
 ---
 
-### 🌐 API Component
+### API Component
 
 Component responsible for exposing backend functionality through **RESTful APIs**. It allows the frontend to retrieve:
 - Predictions
@@ -353,7 +353,7 @@ Component responsible for exposing backend functionality through **RESTful APIs*
 
 ---
 
-### 💾 Persistence Component
+### Persistence Component
 
 Responsible for managing data persistence and interaction with the SQL database. This component handles data storage and retrieval for:
 - Raw data
