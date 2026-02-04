@@ -192,7 +192,8 @@ Description of the main business domain entities and their relationships.
 *(Class diagram, ER diagram, or bounded context diagram recommended)*
 
 ## 4.4 System Components Description
-## System Architecture Overview
+
+### System Architecture Overview
 
 For this project, the system architecture is designed using a **layered architecture approach**. The solution is composed of a **frontend** and a **backend** that communicate through a **RESTful API**.
 
@@ -203,12 +204,9 @@ The backend is implemented as a modular system, where responsibilities are clear
 
 This architectural approach improves **maintainability**, **scalability**, and **clarity** by isolating the machine learning components from the business rules and presentation layer.
 
----
-
-## High Level Architecture
+### High Level Architecture
 
 Before we start describing each layer components, it is important to clarify how the System context or High Level Architecture works:
-
 ```
 ┌─────────────────┐                          ┌─────────────────┐
 │                 │      REST API            │                 │
@@ -227,13 +225,11 @@ Before we start describing each layer components, it is important to clarify how
                                              └─────────────────┘
 ```
 
-**Three Main Systems:** Frontend, Backend, Database
+**Three Main Systems:** Frontend, Backend, and Database
 
----
+### Frontend Components
 
-## Frontend Components
-
-### Dashboard Component
+#### Dashboard Component
 
 Presents an aggregated view of demand predictions, inventory status, alerts, and key performance indicators. This component acts as the **main interaction point** for the user, orchestrating data provided by other frontend components.
 
@@ -241,9 +237,7 @@ Presents an aggregated view of demand predictions, inventory status, alerts, and
 - React
 - HTML5 / CSS3
 
----
-
-### Visualization (Charts and Tables) Component
+#### Visualization (Charts and Tables) Component
 
 Responsible for visualizing historical sales data, inventory levels, and demand predictions using interactive charts and tables. This component helps users understand trends and patterns over time.
 
@@ -251,18 +245,14 @@ Responsible for visualizing historical sales data, inventory levels, and demand 
 - React
 - Charting libraries
 
----
-
-### Alerts and Recommendations Component
+#### Alerts and Recommendations Component
 
 Displays system-generated alerts and recommendations related to stock shortages, overstock situations, and demand anomalies. Alerts are visually prioritized to support decision-making.
 
 **Technologies:**
 - React
 
----
-
-### API Client Component
+#### API Client Component
 
 Handles communication between the frontend and the backend through RESTful API calls. This component is responsible for fetching predictions, alerts, and historical data from the backend services.
 
@@ -272,11 +262,9 @@ Handles communication between the frontend and the backend through RESTful API c
 
 > **Note:** These frontend components focus exclusively on presentation and user interaction, delegating all data processing, prediction logic, and business rules to the backend services.
 
----
+### Database Components
 
-## Database Components
-
-### Database Engine Component
+#### Database Engine Component
 
 Responsible for **persistent data storage** for the system. The database stores:
 - Raw input data (inventory levels, historical sales, product identifiers/SKUs)
@@ -291,11 +279,9 @@ Although all data resides within the same database engine, **logical separation*
 
 > **For an MVP:** A single PostgreSQL database with logical separation provides simplicity, consistency, and easier maintenance, while still supporting future scalability.
 
----
+### Backend Components
 
-## Backend Components
-
-### Data Ingestor / Integration Component
+#### Data Ingestor / Integration Component
 
 Responsible for handling the ingestion of raw data from external sources. This includes:
 - Manual uploads of CSV or Excel files
@@ -308,9 +294,7 @@ The component validates incoming data, stores it as raw data in the database, an
 - Pandas
 - HTTP clients (OCEANIC ERP API)
 
----
-
-### Pipeline Component
+#### Pipeline Component
 
 Responsible for transforming raw input data into structured and aggregated datasets following the **Bronze, Silver, and Gold** data processing stages. This component ensures data quality, consistency, and proper feature preparation to be consumed by the machine learning model.
 
@@ -318,9 +302,7 @@ Responsible for transforming raw input data into structured and aggregated datas
 - Python
 - Pandas
 
----
-
-### ML Demand Predictor Component
+#### ML Demand Predictor Component
 
 Machine learning engine responsible for consuming processed data from the pipeline and performing data splitting for training, validation, and testing purposes. This component generates **demand predictions** based on historical sales and inventory patterns.
 
@@ -328,18 +310,14 @@ Machine learning engine responsible for consuming processed data from the pipeli
 - Python
 - scikit-learn
 
----
-
-### Business Logic Component
+#### Business Logic Component
 
 Responsible for applying **business rules** on top of the machine learning predictions to generate alerts and recommendations. This component interprets prediction results and produces structured outputs that are later consumed and visualized by the frontend layer.
 
 **Technologies:**
 - Python
 
----
-
-### API Component
+#### API Component
 
 Component responsible for exposing backend functionality through **RESTful APIs**. It allows the frontend to retrieve:
 - Predictions
@@ -351,9 +329,7 @@ Component responsible for exposing backend functionality through **RESTful APIs*
 - Python
 - FastAPI
 
----
-
-### Persistence Component
+#### Persistence Component
 
 Responsible for managing data persistence and interaction with the SQL database. This component handles data storage and retrieval for:
 - Raw data
@@ -366,9 +342,7 @@ Responsible for managing data persistence and interaction with the SQL database.
 - SQLAlchemy
 - PostgreSQL
 
----
-
-## Summary
+### Summary
 
 This architecture provides a clean separation of concerns across three main layers:
 
@@ -378,7 +352,7 @@ This architecture provides a clean separation of concerns across three main laye
 
 The modular design ensures that each component can be developed, tested, and scaled independently while maintaining clear communication channels through well-defined APIs.
 
-## 4.5 System Architecture Diagram
+## 4.5 System Component Diagram
 Architecture diagram and justification of the proposed design.
 
 # 5. Interface Design
@@ -394,11 +368,11 @@ Description of initial test cases, user feedback, and design validation.
 ## 6.1 Repositories and Backlog
 
 Here are the links for the repository's source code and the project backlog:
-* [Github Repository]()
+* [Github Repository](https://github.com/Bosnape/Oceanic-Demand-Forecast)
 * [Project Backlog]()
 
 ## 6.2 Weekly Meetings
 
-The weekly meetings with the Product Owner for this Sprint can be checked [here]().
+The weekly meetings with the Product Owner for this Sprint can be checked [here](https://github.com/Bosnape/Oceanic-Demand-Forecast/wiki/Weekly-meetings).
 
 
