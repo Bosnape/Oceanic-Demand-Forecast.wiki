@@ -373,7 +373,7 @@ Description of initial test cases, user feedback, and design validation.
 
 Here are the links for the repository's source code and the project backlog:
 * [Github Repository](https://github.com/Bosnape/Oceanic-Demand-Forecast)
-* [Project Backlog]()
+* [Project Backlog](https://github.com/users/Bosnape/projects/4/views/1)
 
 ## 6.2 Weekly Meetings
 
