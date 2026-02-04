@@ -359,10 +359,23 @@ The modular design ensures that each component can be developed, tested, and sca
 # 5. Interface Design
 
 ## 5.1 Interactive Prototype
-
+* [Uizard Prediction Model](https://app.uizard.io/p/6736759f)
 
 ## 5.2 Prototype Testing
-Description of initial test cases, user feedback, and design validation.
+**Test User**
+- Juan Gomez
+
+**Test Case 1 — Upload Data**
+- Result: User completed task successfully. No confusion observed.
+
+**Test Case 2 — View Predictions**
+- Result: User understood charts easily.
+
+**Test Case 3 — Export Report**
+- Result: User suggested bigger export button.
+
+**Final User Feedback**
+- User accepted the design and found it intuitive.
 
 # 6. Sprint Development
 
