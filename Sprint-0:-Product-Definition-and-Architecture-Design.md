@@ -122,18 +122,12 @@ Based on the information collected through interviews, document analysis, and pr
 
 ## 2.3 Competitive Analysis
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Application | Provider company | Cost model | Description | Limitations | Key differentiating factors of the proposed solution
--- | -- | -- | -- | -- | --
-Netstock | Netstock Ltd. | Monthly / annual subscription based on number of SKUs, users, and modules | Platform specialized in demand planning and inventory optimization with ERP integrations | High cost for SMEs, complex interface, limited manual data upload, no cash flow forecasting | Focus on Colombian SMEs, lower cost, CSV/Excel upload support, demand & inventory + cash flow forecasting, intuitive interface
-Microsoft Power BI + Forecasting | Microsoft Corporation | Monthly subscription per user (Pro / Premium) | Business intelligence and visualization tool with forecasting capabilities through advanced configuration | Not inventory-focused, requires technical knowledge, no built-in business alerts | Ready-to-use predictions, automatic alerts, ML integrated in backend, decision-oriented insights
-Zoho Inventory | Zoho Corporation | Tiered monthly plans | Inventory management system with basic historical reports | Very limited predictive capabilities, no advanced ML, weak financial analysis | ML-based demand forecasting, strategic analytics focus, Bronze–Silver–Gold data architecture, predictive dashboards
+| Application | Provider company | Cost model | Description | Limitations | Key differentiating factors of the proposed solution |
+|-------------|------------------|------------|-------------|-------------|------------------------------------------------------|
+| **Netstock** | Netstock Ltd. | Monthly / annual subscription based on number of SKUs, users, and modules | Platform specialized in demand planning and inventory optimization with ERP integrations | High cost for SMEs, complex interface, limited manual data upload, no cash flow forecasting | Focus on Colombian SMEs, lower cost, CSV/Excel upload support, demand & inventory + cash flow forecasting, intuitive interface |
+| **Microsoft Power BI + Forecasting** | Microsoft Corporation | Monthly subscription per user (Pro / Premium) | Business intelligence and visualization tool with forecasting capabilities through advanced configuration | Not inventory-focused, requires technical knowledge, no built-in business alerts | Ready-to-use predictions, automatic alerts, ML integrated in backend, decision-oriented insights |
+| **Zoho Inventory** | Zoho Corporation | Tiered monthly plans | Inventory management system with basic historical reports | Very limited predictive capabilities, no advanced ML, weak financial analysis | ML-based demand forecasting, strategic analytics focus, Bronze–Silver–Gold data architecture, predictive dashboards |
 
-</body></html><!--EndFragment-->
-</body>
-</html>
 
 # 3. User Story Mapping and Product Backlog
 
