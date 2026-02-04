@@ -355,7 +355,9 @@ The modular design ensures that each component can be developed, tested, and sca
 ## 4.5 System Component Diagram
 
 
-<img width="1148" height="793" alt="COMPONENT PT 3 FINAL" src="https://github.com/user-attachments/assets/c7136033-0e7f-4078-bdbb-6a1e3882f239" />
+
+<img width="1092" height="775" alt="Component pt 6" src="https://github.com/user-attachments/assets/060667a2-88d9-4924-ad7f-8b9160d274bd" />
+
 
 # 5. Interface Design
 
