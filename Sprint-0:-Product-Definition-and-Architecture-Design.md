@@ -129,7 +129,7 @@ Analysis of at least three similar applications, including:
 # 3. User Story Mapping and Product Backlog
 
 ## 3.1 User Story Mapping
-<img width="1500" height="800" alt="image" src="https://github.com/user-attachments/assets/f56dfdac-5c93-4b9b-ac7e-aa75783f634d" />
+<img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/f56dfdac-5c93-4b9b-ac7e-aa75783f634d" />
 
 
 
