@@ -353,7 +353,9 @@ This architecture provides a clean separation of concerns across three main laye
 The modular design ensures that each component can be developed, tested, and scaled independently while maintaining clear communication channels through well-defined APIs.
 
 ## 4.5 System Component Diagram
-Architecture diagram and justification of the proposed design.
+
+
+<img width="1148" height="793" alt="COMPONENT PT 3 FINAL" src="https://github.com/user-attachments/assets/c7136033-0e7f-4078-bdbb-6a1e3882f239" />
 
 # 5. Interface Design
 
