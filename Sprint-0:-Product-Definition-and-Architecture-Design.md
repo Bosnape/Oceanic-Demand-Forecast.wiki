@@ -134,8 +134,6 @@ Based on the information collected through interviews, document analysis, and pr
 ## 3.1 User Story Mapping
 <img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/f56dfdac-5c93-4b9b-ac7e-aa75783f634d" />
 
-
-
 ## 3.2 Product Backlog
 Link to the product backlog in the project management tool.
 - Minimum of 20 user stories
@@ -153,7 +151,6 @@ Link to the product backlog in the project management tool.
 | Generate monthly prediction | - Aggregate data by month<br>- Generate monthly forecasts<br>- Store monthly predictions | - Monthly forecasts are generated<br>- Predictions align with time periods<br>- Results are retrievable | 8 SP | Backend Developer |
 | View prediction charts | - Frontend chart components<br>- API integration<br>- Render forecast charts | - Charts display prediction data<br>- Charts update correctly<br>- Visualization is clear | 8 SP | Frontend Developer |
 | View prediction tables | - Tabular view component<br>- API data binding<br>- Pagination / formatting | - Prediction tables display correct data<br>- Data is readable and structured<br>- Tables update with new predictions | 5 SP | Frontend Developer |
-
 
 # 4. Architecture Design
 
@@ -187,15 +184,45 @@ Quality Assurance and Testing:
 Deployment and Infrastructure **(Possibility)**:
 * Docker containerization for consistent deployment across environments
 * Cloud server configuration (AWS/Azure/DigitalOcean)
-* Automated deployment pipeline for reliable releases
 * System monitoring and observability tools for tracking platform health
 
 ## 4.2 System Dimensions and Non-Functional Requirements
-Description of:
-- Expected response times
-- Number of users
-- Request volume
-- Security, usability, accessibility, and other non-functional requirements
+
+The platform must meet specific operational dimensions and quality attributes that ensure security, reliability, scalability, and user satisfaction. These non-functional requirements establish the foundation for a production-ready system capable of handling real-world business demands while maintaining performance and data integrity.
+
+Performance & Capacity:
+* Expected concurrent users: 10-50 per client instance
+* Total registered users per client: Up to 100
+* SKUs per client: Up to 10,000 products
+* Daily transaction volume: Up to 5,000 sales transactions per client
+* File upload size limit: 50MB per CSV/Excel file
+* Dashboard load time: Under 3 seconds for initial view
+* Data ingestion processing: CSV/Excel files processed within 5 minutes
+* Full catalog forecast (10,000 SKUs): Under 1 hour as batch process
+* API response time: Under 2 seconds for 95% of requests
+
+Availability & Reliability:
+* System uptime: 99% availability
+* Scheduled maintenance windows: Off-peak hours during weekends
+* Data validation at ingestion to prevent corrupted data
+
+Security:
+* HTTPS/TLS encryption for all data transmission
+* Role-based access control (RBAC) with password authentication requiring minimum complexity
+* Data encryption at rest for sensitive business information
+* Compliance with Colombian data protection regulations
+
+Usability:
+* Intuitive interface requiring minimal training (under 2 hours)
+* Spanish language support as primary interface language
+* Responsive design for desktop/laptop devices
+* Clear, non-technical error messages and context-sensitive help
+* Consistent navigation patterns across all modules
+
+Compatibility:
+* Browser support: Latest 2 versions of Chrome, Firefox, Safari, and Edge
+* Oceanic ERP API integration
+* Export formats: CSV, Excel, and PDF
 
 ## 4.3 Domain Modeling
 Description of the main business domain entities and their relationships.
@@ -364,7 +391,6 @@ The modular design ensures that each component can be developed, tested, and sca
 
 ## 4.5 System Component Diagram
 <img width="1000" height="700" alt="Component pt 6" src="https://github.com/user-attachments/assets/060667a2-88d9-4924-ad7f-8b9160d274bd" />
-
 
 # 5. Interface Design
 
