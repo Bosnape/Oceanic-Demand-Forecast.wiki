@@ -359,7 +359,7 @@ The modular design ensures that each component can be developed, tested, and sca
 # 5. Interface Design
 
 ## 5.1 Interactive Prototype
-* [Uizard Prediction Model](https://app.uizard.io/p/6736759f)
+- [Uizard Prediction Model](https://app.uizard.io/p/6736759f)
 
 ## 5.2 Prototype Testing
 **Test User**
