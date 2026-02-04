@@ -129,8 +129,8 @@ Analysis of at least three similar applications, including:
 # 3. User Story Mapping and Product Backlog
 
 ## 3.1 User Story Mapping
+<img width="1500" height="1000" alt="image" src="https://github.com/user-attachments/assets/f56dfdac-5c93-4b9b-ac7e-aa75783f634d" />
 
-![Sin título (2)](https://github.com/user-attachments/assets/4adbd310-9714-4b88-8bd6-30d85bdb6e67)
 
 
 ## 3.2 Product Backlog
@@ -353,16 +353,16 @@ This architecture provides a clean separation of concerns across three main laye
 The modular design ensures that each component can be developed, tested, and scaled independently while maintaining clear communication channels through well-defined APIs.
 
 ## 4.5 System Component Diagram
-
-
-
-<img width="1092" height="775" alt="Component pt 6" src="https://github.com/user-attachments/assets/060667a2-88d9-4924-ad7f-8b9160d274bd" />
+<img width="1000" height="700" alt="Component pt 6" src="https://github.com/user-attachments/assets/060667a2-88d9-4924-ad7f-8b9160d274bd" />
 
 
 # 5. Interface Design
 
 ## 5.1 Interactive Prototype
-Link to the interactive prototype or interface mockups.
+<img width="300" height="500" alt="image" src="https://github.com/user-attachments/assets/ddcc0308-115d-45b0-adbc-175f4429c978" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/9abdc5d2-0b95-4f24-84d9-15c81acf5427" />
+
+
 
 ## 5.2 Prototype Testing
 Description of initial test cases, user feedback, and design validation.
