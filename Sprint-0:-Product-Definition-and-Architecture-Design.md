@@ -320,7 +320,7 @@ Responsible for transforming raw input data into structured and aggregated datas
 
 ---
 
-### 🤖 ML Demand Predictor Component
+### ML Demand Predictor Component
 
 Machine learning engine responsible for consuming processed data from the pipeline and performing data splitting for training, validation, and testing purposes. This component generates **demand predictions** based on historical sales and inventory patterns.
 
