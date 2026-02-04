@@ -142,11 +142,14 @@ Link to the product backlog in the project management tool.
 - Grouped into at least 3 epics
 
 ## 3.3 Sprint 1 Planning
-Description of the user stories selected for Sprint 1, including:
-- Task breakdown
-- Acceptance criteria
-- Effort estimation
-- Assigned responsible
+
+| User Story | Task breakdown | Acceptance criteria | Effort estimation | Assigned responsible |
+|-----------|---------------|---------------------|-------------------|----------------------|
+| Login to system | - Implement authentication endpoint<br>- User credential validation<br>- Role-based access control | - Users can log in with valid credentials<br>- Invalid credentials are rejected<br>- User role is correctly identified | 5 SP | Backend Developer |
+| Upload historical data | - CSV/Excel upload endpoint<br>- File type validation<br>- Temporary storage of raw data | - System accepts CSV and Excel files<br>- Upload errors are handled properly<br>- Raw data is received successfully | 8 SP | Backend Developer |
+| Validate uploaded data | - Check required fields<br>- Detect missing or inconsistent values<br>- Generate validation report | - Invalid records are detected<br>- Validation errors are reported clearly<br>- Valid records are separated | 8 SP | Backend Developer |
+| Store validated data | - Persist validated data in database<br>- Assign data to Bronze layer<br>- Ensure data integrity | - Validated data is stored correctly<br>- Data follows defined schema<br>- Storage process is logged | 5 SP | Backend Developer |
+
 
 # 4. Architecture Design
 
