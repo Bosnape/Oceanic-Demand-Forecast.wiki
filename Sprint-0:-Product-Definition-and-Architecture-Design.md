@@ -392,7 +392,7 @@ The modular design ensures that each component can be developed, tested, and sca
 ## 4.5 System Component Diagram
 <img width="1000" height="700" alt="Component pt 6" src="https://github.com/user-attachments/assets/060667a2-88d9-4924-ad7f-8b9160d274bd" />
 
-### Justification of the proposed arquitecture
+### Justification of the proposed architecture
 
 The proposed architecture is based on a clear separation of components and responsibilities, following a layered and loosely coupled component-based approach. This design is well suited for small and medium-sized enterprises (SMEs).
 
