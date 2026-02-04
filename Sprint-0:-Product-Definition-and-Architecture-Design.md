@@ -392,6 +392,12 @@ The modular design ensures that each component can be developed, tested, and sca
 ## 4.5 System Component Diagram
 <img width="1000" height="700" alt="Component pt 6" src="https://github.com/user-attachments/assets/060667a2-88d9-4924-ad7f-8b9160d274bd" />
 
+### Justification of the proposed arquitecture
+
+The proposed architecture is based on a clear separation of components and responsibilities, following a layered and loosely coupled component-based approach. This design is well suited for small and medium-sized enterprises (SMEs).
+
+The architecture effectively supports the system’s functional requirements, including data ingestion, processing, prediction, and visualization, while also addressing the prioritized non-functional requirements. Performance is ensured through dedicated components for data ingestion, processing pipelines, and a separate machine learning engine, allowing efficient handling of large datasets and timely API responses. Scalability is supported by the modular structure, which enables independent scaling of the backend, machine learning, and frontend components as data volume and user demand grow. Availability and reliability are enhanced by the clear separation between services, allowing maintenance and batch processing without impacting the entire system. Security is enforced through a centralized API layer, controlled access to the database, and support for encrypted communication and role-based access control. Finally, usability is improved by a dedicated frontend layer that delivers responsive dashboards, visualizations, and alerts while keeping backend complexity hidden from the user.
+
 # 5. Interface Design
 
 ## 5.1 Interactive Prototype
