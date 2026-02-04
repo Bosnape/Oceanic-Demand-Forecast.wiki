@@ -129,7 +129,7 @@ Analysis of at least three similar applications, including:
 # 3. User Story Mapping and Product Backlog
 
 ## 3.1 User Story Mapping
-<img width="1500" height="1000" alt="image" src="https://github.com/user-attachments/assets/f56dfdac-5c93-4b9b-ac7e-aa75783f634d" />
+<img width="1700" height="1000" alt="image" src="https://github.com/user-attachments/assets/f56dfdac-5c93-4b9b-ac7e-aa75783f634d" />
 
 
 
@@ -359,9 +359,6 @@ The modular design ensures that each component can be developed, tested, and sca
 # 5. Interface Design
 
 ## 5.1 Interactive Prototype
-<img width="300" height="500" alt="image" src="https://github.com/user-attachments/assets/ddcc0308-115d-45b0-adbc-175f4429c978" />
-<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/9abdc5d2-0b95-4f24-84d9-15c81acf5427" />
-
 
 
 ## 5.2 Prototype Testing
