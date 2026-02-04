@@ -149,6 +149,10 @@ Link to the product backlog in the project management tool.
 | Upload historical data | - CSV/Excel upload endpoint<br>- File type validation<br>- Temporary storage of raw data | - System accepts CSV and Excel files<br>- Upload errors are handled properly<br>- Raw data is received successfully | 8 SP | Backend Developer |
 | Validate uploaded data | - Check required fields<br>- Detect missing or inconsistent values<br>- Generate validation report | - Invalid records are detected<br>- Validation errors are reported clearly<br>- Valid records are separated | 8 SP | Backend Developer |
 | Store validated data | - Persist validated data in database<br>- Assign data to Bronze layer<br>- Ensure data integrity | - Validated data is stored correctly<br>- Data follows defined schema<br>- Storage process is logged | 5 SP | Backend Developer |
+| Run prediction model | - Prepare training dataset<br>- Execute prediction algorithm<br>- Generate forecast results | - Model executes without errors<br>- Forecasts are generated successfully<br>- Results are stored | 13 SP | Backend Developer |
+| Generate monthly prediction | - Aggregate data by month<br>- Generate monthly forecasts<br>- Store monthly predictions | - Monthly forecasts are generated<br>- Predictions align with time periods<br>- Results are retrievable | 8 SP | Backend Developer |
+| View prediction charts | - Frontend chart components<br>- API integration<br>- Render forecast charts | - Charts display prediction data<br>- Charts update correctly<br>- Visualization is clear | 8 SP | Frontend Developer |
+| View prediction tables | - Tabular view component<br>- API data binding<br>- Pagination / formatting | - Prediction tables display correct data<br>- Data is readable and structured<br>- Tables update with new predictions | 5 SP | Frontend Developer |
 
 
 # 4. Architecture Design
