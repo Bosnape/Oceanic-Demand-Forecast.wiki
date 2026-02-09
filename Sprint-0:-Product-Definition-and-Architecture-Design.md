@@ -422,7 +422,8 @@ The architecture effectively supports the system’s functional requirements, in
 # 5. Interface Design
 
 ## 5.1 Interactive Prototype
-- [Uizard Prediction Model](https://app.uizard.io/prototypes/dWveR1KRzZsA5wZa7xoz/player/preview)
+- [Uizard Prediction Model made by the client](https://app.uizard.io/p/aa1cb071)
+- [Uizard prediction model made by us](https://app.uizard.io/p/6736759f)
 
 ## 5.2 Prototype Testing
 **Test User**
