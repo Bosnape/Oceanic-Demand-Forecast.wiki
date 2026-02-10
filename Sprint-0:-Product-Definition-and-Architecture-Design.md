@@ -60,7 +60,129 @@ The platform supports distinct interaction workflows for each user role, ensurin
 **Data Analyst/Operations Manager:** Data analysts manage the data ingestion process by either uploading historical data through CSV or Excel files or configuring the API connection to the Oceanic ERP system for automated synchronization. They map data fields from their company's systems to the platform's required schema and validate data quality by checking for missing values, inconsistencies, or anomalies. They monitor the ETL pipeline execution and review model performance metrics such as prediction accuracy and error margins to ensure reliable insights. They configure business rules and thresholds specific to their company's operations, including custom alert triggers and automated data refresh schedules. When issues arise, they serve as the main point of contact with the platform's support team to resolve technical concerns.
 
 ## 1.5 Glossary of Terms
-Definitions of domain-specific terms and concepts.
+
+### Business and Operations Terms
+
+**PYME (Pequeña y Mediana Empresa)**  
+Small and medium-sized enterprise in Spanish. The primary target audience for this platform, representing Colombian businesses that generate operational data through ERP systems but lack advanced analytics capabilities.
+
+**SKU (Stock Keeping Unit)**  
+A unique identifier assigned to each distinct product in inventory. The fundamental unit for tracking sales, inventory levels, and generating demand forecasts.
+
+**Stockout**  
+A situation where customer demand exists for a product but it is unavailable in inventory, resulting in lost sales opportunities and potential customer dissatisfaction.
+
+**Overstock**  
+Excess inventory that ties up working capital and warehouse space without generating returns. Often requires markdowns or discounts to liquidate.
+
+**Reorder Point**  
+The inventory level at which a new purchase order should be placed to replenish stock before a stockout occurs, calculated based on lead time and projected demand.
+
+**Lead Time**  
+The time period between placing a purchase order with a supplier and receiving the products in inventory. A critical variable for inventory optimization calculations.
+
+**Cash Flow Forecasting**  
+The projection of future incoming revenue and outgoing obligations to anticipate liquidity needs and support financial planning decisions.
+
+### Technical and System Terms
+
+**ERP (Enterprise Resource Planning)**  
+Integrated software system that manages core business processes including sales, inventory, purchasing, and accounting. Oceanic ERP serves as the primary data source for this platform.
+
+**API (Application Programming Interface)**  
+A set of protocols that enables automated data synchronization between the platform and the Oceanic ERP system, eliminating manual data entry.
+
+**ETL Pipeline (Extract, Transform, Load)**  
+The data processing workflow that extracts raw data from sources, transforms it into analytics-ready formats, and loads it into the database for analysis.
+
+**Bronze-Silver-Gold Architecture**  
+A three-tier data processing approach where Bronze represents raw ingested data, Silver contains validated and cleaned data, and Gold holds aggregated analytics-ready datasets.
+
+**Dashboard**  
+The interactive visual interface that presents key performance indicators, forecasts, alerts, and insights to users in easily digestible formats.
+
+**RESTful API**  
+The architectural style used for communication between the frontend and backend systems, enabling the web interface to request and receive data (usually in JSON format) through standardized HTTP methods.
+
+### Machine Learning and Analytics Terms
+
+**Demand Forecasting**  
+The use of historical sales data and statistical algorithms to predict future customer demand for specific products over defined time periods.
+
+**Prophet**  
+A time series forecasting algorithm developed by Meta that excels at identifying seasonal patterns and trends in historical data, particularly suited for business forecasting applications.
+
+**XGBoost**  
+An advanced machine learning algorithm that analyzes complex relationships between multiple variables to improve prediction accuracy beyond simple time series methods.
+
+**Time Horizon**  
+The future period for which predictions are generated, configurable as weekly or monthly forecasts depending on business planning needs.
+
+**Model Accuracy Metrics**  
+Statistical measures that quantify prediction reliability, including MAE (Mean Absolute Error), RMSE (Root Mean Square Error), and MAPE (Mean Absolute Percentage Error).
+
+**Seasonality**  
+Recurring patterns in demand that correlate with calendar periods such as holidays, months, or seasons. Critical for accurate inventory planning.
+
+**Model Retraining**  
+The process of updating machine learning algorithms with new historical data to maintain prediction accuracy as business conditions and patterns evolve.
+
+### Data and Quality Terms
+
+**Data Validation**  
+The process of checking uploaded data for completeness, correct formats, and logical consistency before processing to ensure prediction quality.
+
+**Data Integrity**  
+The assurance that data remains accurate, consistent, and reliable throughout collection, storage, processing, and analysis stages.
+
+**Audit Trail**  
+Complete logging of all data uploads, model executions, and system activities to ensure traceability and support compliance requirements.
+
+**Model Versioning**  
+Maintaining historical records of different machine learning model iterations along with their performance metrics to track improvements over time.
+
+### User Roles and Responsibilities
+
+**Business Owner / General Manager**  
+Primary decision-maker focused on strategic planning, profitability, and growth. Requires high-level insights without technical complexity.
+
+**Inventory Manager**  
+Operations role responsible for stock optimization, reorder decisions, and balancing supply with demand to prevent both stockouts and overstock.
+
+**Financial Accountant**  
+Manages financial record-keeping, reporting, and compliance. Uses platform insights for cash flow management and budgeting decisions.
+
+**Accounting Assistant**  
+Supports financial processes through data entry, reconciliation, and routine report generation. Validates data consistency between systems.
+
+**Data Analyst / Operations Manager**  
+Technical administrator who manages data uploads, configures ERP connections, monitors data quality, and serves as the primary platform contact.
+
+**Product Owner**  
+Stakeholder from Oceanic who defines business requirements, prioritizes features, and validates that the platform meets SME needs.
+
+### Software Development Terms
+
+**MVP (Minimum Viable Product)**  
+The initial version of the platform with core functionality sufficient to deliver value to users and validate the business concept.
+
+**User Story**  
+A description of a feature from the end-user perspective, typically following the format "As a [role], I want [capability] so that [benefit]."
+
+**Sprint**  
+A time-boxed development period (typically 1-4 weeks) during which the team completes a defined set of user stories and delivers working functionality.
+
+**Story Point (SP)**  
+A relative measure of effort required to complete a user story, used for planning and estimating development work.
+
+**Acceptance Criteria**  
+Specific, testable conditions that must be met for a user story to be considered complete and acceptable to stakeholders.
+
+**Scrum Master**  
+Team member responsible for facilitating the development process, removing obstacles, and ensuring the team follows agile practices.
+
+**Product Backlog**  
+A prioritized list of all desired features, enhancements, and fixes for the product, maintained and ordered by the Product Owner.
 
 # 2. Requirements Analysis
 
@@ -165,13 +287,13 @@ The MVP establishes the foundational predictive analytics platform that transfor
 Data Integration and Management:
 * CSV/Excel manual data upload with validation and error reporting
 * API connection to Oceanic ERP for automated data synchronization
-* Field mapping tool to match company data columns with platform requirements (for example, "ProductID" to "SKU")
 	
 Predictive Intelligence Engine:
 * Demand forecasting algorithm for monthly sales predictions 
 * Inventory optimization calculations, including reorder point recommendations
 * Model training pipeline using historical sales and inventory data
 * Prediction accuracy metrics and confidence intervals
+* Data preprocessing using validations, cleaning, etc.
 
 User Interface and Insights Delivery:
 * User authentication and role-based access control
