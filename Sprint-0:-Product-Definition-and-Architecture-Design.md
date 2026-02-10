@@ -15,7 +15,7 @@ The platform's predictive engine employs algorithms like Prophet to identify sea
 | Name | Institutional Email | Photo | Role |
 |------|---------------------|-------|------|
 | Pablo Cabrejos | pcabrejosm@eafit.edu.co | ... | Scrum Master |
-| Maria Alejandra Ortiz | maortizc2@eafit.edu.co | ... | Frontend Developer |
+| Maria Alejandra Ortiz | maortizc2@eafit.edu.co | <img width="100" height="110" alt="Alejandra" src="https://github.com/user-attachments/assets/2f447fbc-e654-44c2-9682-b1d32e85aa44" />| Frontend Developer |
 | Martin Vanegas | mvanegaso1@eafit.edu.co | ... | Backend Developer |
 | Valentina Zapata | vzapatag5@eafit.edu.co | <img width="100" height="100" alt="Valentina" src="https://github.com/user-attachments/assets/cbc1b1d3-997f-44c5-97c5-d3f1b87bc5fa" />  | UX Designer |
 | Juan Felipe Florez | jfflorezg@eafit.edu.co | <img width="100" height="115" alt="Felipe" src="https://github.com/user-attachments/assets/fbe12011-60f6-48d8-ae2c-817770e65e69" /> | Tester/QA |
