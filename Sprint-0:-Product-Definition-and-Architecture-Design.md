@@ -17,8 +17,8 @@ The platform's predictive engine employs algorithms like Prophet to identify sea
 | Pablo Cabrejos | pcabrejosm@eafit.edu.co | ... | Scrum Master |
 | Maria Alejandra Ortiz | maortizc2@eafit.edu.co | ... | Frontend Developer |
 | Martin Vanegas | mvanegaso1@eafit.edu.co | ... | Backend Developer |
-| Valentina Zapata | vzapatag5@eafit.edu.co | ... | UX Designer |
-| Juan Felipe Florez | jfflorezg@eafit.edu.co | ... | Tester/QA |
+| Valentina Zapata | vzapatag5@eafit.edu.co | <img width="100" height="100" alt="Valentina" src="https://github.com/user-attachments/assets/cbc1b1d3-997f-44c5-97c5-d3f1b87bc5fa" />  | UX Designer |
+| Juan Felipe Florez | jfflorezg@eafit.edu.co | <img width="100" height="115" alt="Felipe" src="https://github.com/user-attachments/assets/fbe12011-60f6-48d8-ae2c-817770e65e69" /> | Tester/QA |
 
 ## 1.3 Target Audience and System Context
 
@@ -28,7 +28,7 @@ The platform is designed to serve multiple stakeholders within SME organizations
 
 * **Inventory Managers:** Inventory managers oversee stock optimization and make critical reorder decisions that balance supply with demand. They require timely visibility into current inventory levels alongside reliable forecasts of future demand patterns. Their primary objective is preventing stockouts that result in lost sales while simultaneously avoiding excess inventory that ties up valuable working capital and warehouse space.
 
-* **Financial Controllers:** These professionals manage cash flow monitoring and lead financial planning efforts within the organization. They need reliable projections for budget allocation and working capital management to ensure the business operates efficiently. Their focus centers on maintaining adequate liquidity to meet obligations while optimizing the use of financial resources for growth initiatives.
+* **Financial Accountants and Accounting Assistants:** Financial accountants manage financial record-keeping, reporting, and compliance with accounting standards and tax regulations. They need access to accurate transactional data and financial projections to prepare financial statements, manage accounts payable and receivable, and ensure regulatory compliance. Accounting assistants support these processes by handling data entry, reconciliation tasks, and generating routine financial reports. Both roles benefit from cash flow predictions and financial trend analysis that inform budgeting and financial planning decisions.
 
 * **Data Analysts/Operations Managers:** Data analysts and operations managers are the technical users within the client organization who serve as the primary system administrators. They handle data uploads through CSV or Excel files, configure the API connection to their Oceanic ERP system, and monitor data quality to ensure information is flowing correctly into the platform. Their responsibilities include validating that uploaded data appears accurate, interpreting dashboard insights for other team members, and serving as the main point of contact with the platform's support team when issues arise.
 
@@ -53,7 +53,9 @@ The platform supports distinct interaction workflows for each user role, ensurin
 
 **Inventory Manager:** Inventory managers access the platform through the inventory optimization module, where they review current stock levels alongside predicted demand for each product. The system presents reorder point recommendations organized by SKU, highlighting which products require immediate attention and which have adequate coverage. They analyze lead time predictions and can examine historical supplier performance patterns that inform purchasing decisions. Based on the platform's seasonality forecasts, they adjust safety stock parameters to ensure adequate inventory during peak demand periods while avoiding overstock during slower months. The system's recommendations guide them in generating purchase orders, though the final decisions remain under their control. They continuously monitor return and devolution patterns to identify quality issues or products that consistently underperform expectations.
 
-**Financial Controller:** Financial controllers navigate to the cash flow prediction dashboard, where they review projected income versus expenses for upcoming periods. The platform displays payment history patterns and uses this information to generate predictions about future cash movements. They can identify potential cash flow gaps well in advance, allowing them to take proactive measures such as adjusting payment terms with suppliers or arranging credit lines. These predictions inform financial planning decisions and help optimize working capital allocation across different business needs. When required for board presentations or banking relationships, they export detailed financial forecasts that demonstrate the company's anticipated financial position.
+**Financial Accountant:** Financial accountants navigate to the financial dashboard, where they access comprehensive transactional data and projected financial metrics. They review historical sales and expense records to prepare financial statements and ensure accuracy in accounting books. The platform's cash flow predictions help them anticipate incoming payments and upcoming obligations, which supports accounts receivable and payable management. They can identify periods of potential liquidity constraints and plan accordingly with banking relationships or payment term negotiations. When preparing monthly or quarterly financial reports for management or regulatory authorities, they export detailed financial data and projections. They also monitor the alignment between actual financial performance and forecasted values to ensure the integrity of financial planning.
+
+**Accounting Assistant:** Accounting assistants use the platform primarily for data validation and routine reporting tasks. They access transaction records to reconcile sales data with accounting entries, ensuring consistency between the ERP system and financial books. They generate standard financial reports on scheduled intervals, such as weekly sales summaries or monthly expense breakdowns, which they distribute to relevant stakeholders. When discrepancies or data quality issues appear, they flag these for review by the financial accountant or data analyst. They also assist in preparing supporting documentation for audits by extracting historical transaction details and financial trends from the platform.
 
 **Data Analyst/Operations Manager:** Data analysts manage the data ingestion process by either uploading historical data through CSV or Excel files or configuring the API connection to the Oceanic ERP system for automated synchronization. They map data fields from their company's systems to the platform's required schema and validate data quality by checking for missing values, inconsistencies, or anomalies. They monitor the ETL pipeline execution and review model performance metrics such as prediction accuracy and error margins to ensure reliable insights. They configure business rules and thresholds specific to their company's operations, including custom alert triggers and automated data refresh schedules. When issues arise, they serve as the main point of contact with the platform's support team to resolve technical concerns.
 
@@ -63,60 +65,61 @@ Definitions of domain-specific terms and concepts.
 # 2. Requirements Analysis
 
 ## 2.1 Functional Requirements
-* **FR-01**: THE SYSTEM SHALL BE ABLE TO IMPORT FROM user-provided CSV and Excel files ALL THE historical sales and inventory data.
-* **FR-02**: THE SYSTEM SHALL BE ABLE TO IMPORT FROM the ERP Oceanic system ALL THE sales, inventory, and financial data.
-* **FR-03**: AFTER data ingestion THE SYSTEM SHALL PROCESS the imported data BY cleaning, validating, and normalizing ALL THE records.
-* **FR-04**: AS SOON AS new data is ingested THE SYSTEM SHALL EXECUTE the data processing pipeline.
-* **FR-05**: AFTER data preprocessing THE SYSTEM SHALL TRAIN a predictive machine learning model USING historical data.
-* **FR-06**: AFTER model training THE SYSTEM SHALL EXECUTE the predictive model.
-* **FR-07**: AFTER model execution THE SYSTEM SHALL GENERATE demand forecasts FOR each product SKU.
-* **FR-08**: AFTER demand forecast generation THE SYSTEM SHALL DETECT potential stockout risks.
-* **FR-09**: IF a stockout risk is detected THE SYSTEM SHALL TRIGGER an alert.
-* **FR-10**: AFTER an alert is triggered THE SYSTEM SHALL DELIVER the alert notification TO the user.
-* **FR-11**: WHILE the user is accessing the dashboard THE SYSTEM SHALL DISPLAY forecasts, inventory levels, and alerts.
-* **FR-12**: AS SOON AS forecasts are updated THE SYSTEM SHALL REFRESH dashboard visualizations.
-* **FR-13**: WHILE analyzing results THE SYSTEM SHALL DISPLAY a comparison BETWEEN historical and predicted data.
-* **FR-14**: IF new historical data is available THE SYSTEM SHALL RETRAIN the predictive model.
-* **FR-15**: WHILE the system is in operation THE SYSTEM SHALL MONITOR prediction accuracy
-* **FR-16**: AFTER data processing THE SYSTEM SHALL CLASSIFY data INTO bronze, silver, and gold layers
-* **FR-17**: WHILE data is stored THE SYSTEM SHALL MANAGE the data lifecycle.
-* **FR-18**: AFTER data ingestion THE SYSTEM SHALL DETECT invalid or inconsistent records.
-* **FR-19**: AFTER forecast generation THE SYSTEM SHALL STORE generated forecasts.
-* **FR-20**: WHILE the system is operating THE SYSTEM SHALL LOG critical processing events.
+
+### Data Ingestion and ERP Connectivity (3 FRs)
+* FR-01: The system shall import historical data from user-provided CSV/Excel files.
+* FR-02: The system shall connect via API to Oceanic ERP to synchronize sales and inventory data.
+* FR-03: The system shall validate data integrity and completeness before processing.
+
+### Data Processing and ML Prediction Modeling (5 FRs)
+* FR-04: The system shall clean, normalize, and validate raw data.
+* FR-05: The system shall train demand prediction models by SKU using time series algorithms.
+* FR-06: The system shall generate demand forecasts with configurable time horizon (weekly/monthly).
+* FR-07: The system shall calculate model accuracy metrics (MAE, RMSE, MAPE) on historical validation data.
+* FR-08: The system shall allow model retraining when historical data is updated.
+	
+### Inventory Optimization (4 FRs)
+* FR-09: The system shall calculate optimal reorder points based on lead times and projected demand.
+* FR-10: The system shall identify SKUs at risk of stockout within the forecast horizon.
+* FR-11: The system shall detect slow-moving inventory with immobilized capital.
+* FR-12: The system shall project future inventory requirements by period.
+	
+### Visualization and Reporting (4 FRs)
+* FR-13: The system shall present an interactive dashboard with demand forecasts, inventory levels, and alerts.
+* FR-14: The system shall allow filtering visualizations by SKU, category, date range, and risk level.
+* FR-15: The system shall visually highlight products with stockout or overstock alerts.
+* FR-16: The system shall generate exportable reports in PDF/Excel with projections and recommendations.
+	
+### Persistence and Audit (3 FRs)
+* FR-17: The system shall store historical data, forecasts, and alert events with complete traceability.
+* FR-18: The system shall maintain versioning of predictive models with associated performance metrics.
+* FR-19: The system shall log all data loads and model executions for audit purposes.
+	
+### Access Control (1 FR)
+* FR-20: The system shall authenticate users and control access based on roles (admin and user).
 
 ## 2.2 Requirements Elicitation Process
 
 To identify the system’s functional requirements, several elicitation techniques were applied in order to understand the business context, user needs, and the expected behavior of the system.
 
-**Elicitation Techniques Used**
+### Elicitation Techniques Used
 
-**Interview with the Product Owner**
+**Interview with the Product Owner:** A semi-structured interview was conducted with the Product Owner to identify the main business problems related to sales and inventory management. During the interview, needs such as lack of visibility into future demand, risk of stock shortages, excess inventory of low-rotation products, and the need for automated alerts to support decision-making were identified.
 
-A semi-structured interview was conducted with the Product Owner to identify the main business problems related to sales and inventory management. During the interview, needs such as lack of visibility into future demand, risk of stock shortages, excess inventory of low-rotation products, and the need for automated alerts to support decision-making were identified.
+**Prototyping:** Prototypes were used to visually represent the main system functionalities, such as the prediction dashboard and alert notifications. Prototyping enabled early validation to ensure that the information presented by the system would be clear and useful for the end user.
 
-**Prototyping**
+### Process details
 
-Prototypes were used to visually represent the main system functionalities, such as the prediction dashboard and alert notifications. Prototyping enabled early validation to ensure that the information presented by the system would be clear and useful for the end user.
+**Participants Involved:** To align with specific enterprise requirements, the participation was restricted to the Product Owner (Oceanic) and the Development Team (us).
 
-**Participants Involved**
+**Execution Dates:** The requirements elicitation activities were carried out during the initial phase of the project, prior to defining the MVP scope.
 
-* **Product Owner**
+**Supporting Evidence:** As evidence of the requirements elicitation process, the following artifacts are provided:
 
-* **Development Team**
+* **Solution prototypes:** Check the [interface design](#5-interface-design)
+* **Summaries of the interview/weeklys conducted:** Check the [weekly meetings](https://github.com/Bosnape/Oceanic-Demand-Forecast/wiki/Weekly-meetings)
 
-**Execution Dates**
-
-The requirements elicitation activities were carried out during the initial phase of the project, prior to defining the MVP scope.
-
-**Supporting Evidence**
-
-As evidence of the requirements elicitation process, the following artifacts are provided:
-
-* **Screenshots of the system prototypes**
-
-* **Summaries of the interview conducted**
-
-**Relationship with Functional Requirements**
+### Outcomes
 
 Based on the information collected through interviews, document analysis, and prototyping, the system’s functional requirements were defined. These functional requirements describe the expected behavior of the MVP and are presented in the corresponding section of the project documentation.
 
@@ -134,22 +137,24 @@ Based on the information collected through interviews, document analysis, and pr
 <img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/f56dfdac-5c93-4b9b-ac7e-aa75783f634d" />
 
 ## 3.2 Product Backlog
-Link to the product backlog in the project management tool.
-- Minimum of 20 user stories
-- Grouped into at least 3 epics
+
+Here is the [link](https://github.com/users/Bosnape/projects/4/views/1) to the product backlog.
 
 ## 3.3 Sprint 1 Planning
 
-| User Story | Task breakdown | Acceptance criteria | Effort estimation | Assigned responsible |
-|-----------|---------------|---------------------|-------------------|----------------------|
-| Login to system | - Implement authentication endpoint<br>- User credential validation<br>- Role-based access control | - Users can log in with valid credentials<br>- Invalid credentials are rejected<br>- User role is correctly identified | 5 SP | Backend Developer |
-| Upload historical data | - CSV/Excel upload endpoint<br>- File type validation<br>- Temporary storage of raw data | - System accepts CSV and Excel files<br>- Upload errors are handled properly<br>- Raw data is received successfully | 8 SP | Backend Developer |
-| Validate uploaded data | - Check required fields<br>- Detect missing or inconsistent values<br>- Generate validation report | - Invalid records are detected<br>- Validation errors are reported clearly<br>- Valid records are separated | 8 SP | Backend Developer |
-| Store validated data | - Persist validated data in database<br>- Assign data to Bronze layer<br>- Ensure data integrity | - Validated data is stored correctly<br>- Data follows defined schema<br>- Storage process is logged | 5 SP | Backend Developer |
-| Run prediction model | - Prepare training dataset<br>- Execute prediction algorithm<br>- Generate forecast results | - Model executes without errors<br>- Forecasts are generated successfully<br>- Results are stored | 13 SP | Backend Developer |
-| Generate monthly prediction | - Aggregate data by month<br>- Generate monthly forecasts<br>- Store monthly predictions | - Monthly forecasts are generated<br>- Predictions align with time periods<br>- Results are retrievable | 8 SP | Backend Developer |
-| View prediction charts | - Frontend chart components<br>- API integration<br>- Render forecast charts | - Charts display prediction data<br>- Charts update correctly<br>- Visualization is clear | 8 SP | Frontend Developer |
-| View prediction tables | - Tabular view component<br>- API data binding<br>- Pagination / formatting | - Prediction tables display correct data<br>- Data is readable and structured<br>- Tables update with new predictions | 5 SP | Frontend Developer |
+| User Story | Task Breakdown | Acceptance Criteria | Effort (SP) | Assigned To |
+|-----------|---------------|---------------------|-------------|-------------|
+| **Database setup** | - Create PostgreSQL database<br>- Define tables: raw_data, predictions, inventory_snapshot<br>- Setup SQLAlchemy models<br>- Basic migration script | - Database created and accessible<br>- Tables support required fields<br>- SQLAlchemy ORM configured<br>- Can insert/query test data | 3 SP | **Backend Dev 1** |
+| **File upload API** (FR-01) | - POST /api/upload endpoint<br>- Accept CSV/Excel files<br>- Parse with pandas<br>- Store in raw_data table<br>- Return upload summary | - Accepts .csv and .xlsx files<br>- Parses and stores data successfully<br>- Returns row count and columns<br>- Handles basic errors (invalid file) | 5 SP | **Backend Dev 1** |
+| **Data validation** (FR-03, FR-04) | - Check required columns exist (SKU, date, quantity, sales)<br>- Validate data types<br>- Handle missing values (drop or fill with 0)<br>- Return validation errors if critical issues<br>- Clean data directly in memory | - Rejects files missing required columns<br>- Converts dates to datetime<br>- Flags rows with issues<br>- Returns clear error messages<br>- Usable data ready for model | 5 SP | **Backend Dev 2** |
+| **Basic ML prediction** (FR-05, FR-06) | - Implement simple forecasting (Prophet or moving average)<br>- Group data by SKU<br>- Generate 3-month forecast per SKU<br>- Store predictions in predictions table<br>- Trigger after upload | - Generates forecasts for uploaded SKUs<br>- Predictions include: SKU, date, forecasted_quantity<br>- Works for at least 10-20 SKUs<br>- Completes in reasonable time (<2 min for 50 SKUs)<br>- Handles SKUs with limited history | 13 SP | **Backend Dev 3** |
+| **Predictions API** | - GET /api/predictions endpoint<br>- Filter by SKU (optional)<br>- Filter by date range (optional)<br>- Return JSON with predictions | - Returns all predictions if no filters<br>- Filters work correctly<br>- JSON format consistent<br>- Returns empty array (not error) if no data | 3 SP | **Backend Dev 3** |
+| **Inventory API** | - GET /api/inventory endpoint<br>- Return current stock levels by SKU<br>- Calculate from latest upload data<br>- Simple aggregation (last known quantity) | - Returns current inventory per SKU<br>- Includes SKU name and quantity<br>- Sorted by SKU name<br>- Returns timestamp of data | 3 SP | **Backend Dev 2** |
+| **Upload page** (FR-01) | - File upload component<br>- Drag & drop or file picker<br>- Show upload progress<br>- Display success message with row count<br>- Show validation errors if any | - User can upload CSV/Excel<br>- Progress indicator during upload<br>- Shows "X rows uploaded successfully"<br>- Displays validation errors clearly<br>- Prevents duplicate uploads | 5 SP | **Frontend Dev 1** |
+| **Dashboard page** (FR-13) | - Create dashboard layout<br>- Summary cards (total SKUs, forecast period)<br>- Navigation to other pages<br>- Fetch and display basic stats from API | - Clean dashboard layout<br>- Shows key metrics<br>- Links to forecast and inventory pages work<br>- Updates after data upload | 5 SP | **Frontend Dev 1** |
+| **Forecast chart page** (FR-13) | - Line chart (use Chart.js or Recharts)<br>- Show predictions for selected SKU<br>- SKU dropdown selector<br>- Display next 3 months forecast<br>- Simple, clear visualization | - Chart displays forecast data<br>- User can select different SKUs<br>- X-axis shows dates, Y-axis shows quantity<br>- Chart updates when SKU changes<br>- Shows "No data" if SKU has no forecast | 8 SP | **Frontend Dev 2** |
+| **Inventory table page** (FR-13) | - Table showing all SKUs<br>- Columns: SKU, Current Stock, Next Month Forecast<br>- Highlight low stock (current < forecast)<br>- Basic sorting by column<br>- Search/filter by SKU name | - Table shows all inventory items<br>- Low stock items visually highlighted (red/yellow)<br>- Sorting works on click<br>- Search filters results in real-time<br>- Responsive table layout | 8 SP | **Frontend Dev 2** |
+| **API integration & testing** | - Connect all frontend pages to backend APIs<br>- Test complete flow: upload → view predictions<br>- Fix bugs found during integration<br>- Basic error handling (network errors) | - Complete user journey works<br>- Data flows from upload to visualization<br>- Errors don't crash the app<br>- Loading states shown appropriately | 5 SP | **Whole Team** |
 
 # 4. Architecture Design
 
@@ -160,7 +165,6 @@ The MVP establishes the foundational predictive analytics platform that transfor
 Data Integration and Management:
 * CSV/Excel manual data upload with validation and error reporting
 * API connection to Oceanic ERP for automated data synchronization
-* ETL pipeline implementing Bronze-Silver-Gold data architecture
 * Field mapping tool to match company data columns with platform requirements (for example, "ProductID" to "SKU")
 	
 Predictive Intelligence Engine:
@@ -177,7 +181,7 @@ User Interface and Insights Delivery:
 
 Quality Assurance and Testing:
 * Unit testing to verify individual module functionality
-* Integration testing to ensure data flows correctly from ERP through ETL to dashboard
+* Integration testing to ensure data flows correctly from ERP to dashboard
 * User Acceptance Testing (UAT) with real users to validate that insights support decision-making
 	
 Deployment and Infrastructure **(Possibility)**:
@@ -187,7 +191,7 @@ Deployment and Infrastructure **(Possibility)**:
 
 ## 4.2 System Dimensions and Non-Functional Requirements
 
-The platform must meet specific operational dimensions and quality attributes that ensure security, reliability, scalability, and user satisfaction. These non-functional requirements establish the foundation for a production-ready system capable of handling real-world business demands while maintaining performance and data integrity.
+The platform must meet specific operational dimensions and quality attributes that ensure reliability, scalability, and user satisfaction. These non-functional requirements establish the foundation for a production-ready system capable of handling business demands while maintaining performance and data integrity.
 
 Performance & Capacity:
 * Expected concurrent users: 10-50 per client instance
@@ -204,12 +208,6 @@ Availability & Reliability:
 * System uptime: 99% availability
 * Scheduled maintenance windows: Off-peak hours during weekends
 * Data validation at ingestion to prevent corrupted data
-
-Security:
-* HTTPS/TLS encryption for all data transmission
-* Role-based access control (RBAC) with password authentication requiring minimum complexity
-* Data encryption at rest for sensitive business information
-* Compliance with Colombian data protection regulations
 
 Usability:
 * Intuitive interface requiring minimal training (under 2 hours)
@@ -233,11 +231,11 @@ Main domain entities:
 * **Product:** Individual inventory items with unique SKU identifiers, pricing, current stock levels, reorder points, and lead times. Primary subject of demand forecasts and optimization recommendations.
 * **SalesTransaction:** Historical sales records capturing date, product, quantity, and pricing. Forms the training dataset for machine learning models and establishes demand patterns.
 * **DataSource:** Configuration for data ingestion from Oceanic ERP API or manual CSV/Excel uploads. Manages connection settings and synchronization schedules.
-* **ProcessedData:** Analytics-ready data that has been validated, cleaned, and enriched through the ETL pipeline (Bronze-Silver-Gold layers). Feeds both the ML models and dashboard visualizations.
+* **ProcessedData:** Analytics-ready data that has been validated, cleaned, and transformed through the ETL pipeline (Bronze-Silver-Gold layers). Feeds both the ML models and dashboard visualizations.
 * **Prediction:** Forecasts generated by ML models for specific products and time periods. Includes predicted demand, confidence intervals, and reorder recommendations.
 * **Alert:** System-generated notifications about critical situations like potential stockouts or excess inventory. Delivered to users based on configured thresholds and business rules.
 
-<img width="1000" height="700" alt="Component pt 6" src="https://github.com/user-attachments/assets/0f4106f9-60aa-4d9a-a524-536628a2e7b2" />
+![ER Diagram](https://github.com/user-attachments/assets/598612a4-f4f2-4146-b68b-963f1f469cdc)
 
 ### Diagram Description
 
