@@ -256,7 +256,8 @@ Based on the information collected through interviews, document analysis, and pr
 # 3. User Story Mapping and Product Backlog
 
 ## 3.1 User Story Mapping
-<img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/f56dfdac-5c93-4b9b-ac7e-aa75783f634d" />
+
+![Sin título (3)](https://github.com/user-attachments/assets/ec64b46b-48a5-4a5f-979d-383d7a35245c)
 
 ## 3.2 Product Backlog
 
