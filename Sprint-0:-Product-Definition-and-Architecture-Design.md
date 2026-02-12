@@ -95,9 +95,6 @@ A set of protocols that enables automated data synchronization between the platf
 **ETL Pipeline (Extract, Transform, Load)**  
 The data processing workflow that extracts raw data from sources, transforms it into analytics-ready formats, and loads it into the database for analysis.
 
-**Bronze-Silver-Gold Architecture**  
-A three-tier data processing approach where Bronze represents raw ingested data, Silver contains validated and cleaned data, and Gold holds aggregated analytics-ready datasets.
-
 **Dashboard**  
 The interactive visual interface that presents key performance indicators, forecasts, alerts, and insights to users in easily digestible formats.
 
