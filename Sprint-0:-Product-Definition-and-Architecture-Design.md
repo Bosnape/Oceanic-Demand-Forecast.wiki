@@ -475,7 +475,7 @@ The component validates incoming data, stores it as raw data in the database, an
 
 #### Pipeline Component
 
-Responsible for transforming raw input data into structured and aggregated datasets following the **Bronze, Silver, and Gold** data processing stages. This component ensures data quality, consistency, and proper feature preparation to be consumed by the machine learning model.
+Responsible for transforming raw input data into structured and aggregated datasets following standard cleaning processing stages and feature engineering. This component ensures data quality, consistency, and proper feature preparation to be consumed by the machine learning model.
 
 **Technologies:**
 - Python
