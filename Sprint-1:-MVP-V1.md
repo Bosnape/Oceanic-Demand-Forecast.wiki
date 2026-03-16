@@ -1,4 +1,3 @@
-
 # 1. Business Case
 
 ## 1.1 Business Description
