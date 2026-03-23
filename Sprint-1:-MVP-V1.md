@@ -357,7 +357,6 @@ Bugs found during test execution are reported as issues in the project backlog.
 
 Traceability: Each test case maps to one acceptance criterion of a user story planned for Sprint 1. Bugs in section 2.2 reference the TC ID that triggered them and are linked as issues to their corresponding user story in GitHub Projects.
 
-```markdown
 
 ## 3. Software Quality
 
@@ -397,7 +396,7 @@ During Sprint 1 the team focused on building the core system functionality: file
 **Configuration applied:**
 
 Not applicable for this sprint. Static analysis tools will be incorporated and documented in the next delivery.
-```
+
 ## 3.3 Extras
 
 ### Branching Strategy
