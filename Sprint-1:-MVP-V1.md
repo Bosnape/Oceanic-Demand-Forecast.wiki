@@ -61,11 +61,11 @@ Expected Result: File accepted, confirmation shown with correct row and column c
 
 Evidence:
 
-![TC-01 SS1](https://github.com/user-attachments/assets/7fed72fe-03be-4288-a2cb-22405f3e67f8)
-
-![TC-01 SS2](https://github.com/user-attachments/assets/329100c4-df7f-45c3-8050-652e5a0ac09c)
-
-![TC-01 SS3](https://github.com/user-attachments/assets/b531e0a2-9017-421c-8171-5cdab92c419d)
+| Order | Result|
+|:-----:|:-----:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/7fed72fe-03be-4288-a2cb-22405f3e67f8" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/329100c4-df7f-45c3-8050-652e5a0ac09c" width="1000"/> |
+| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/b531e0a2-9017-421c-8171-5cdab92c419d" width="1000"/> |
 
 Verdict: Pass
 
@@ -84,7 +84,6 @@ Expected Result: File accepted, confirmation shown with correct row and column c
 
 Evidence:
 
-![TC-02 screenshot](#)
 
 Verdict: Pass / Fail
 
