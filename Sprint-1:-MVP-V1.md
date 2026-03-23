@@ -63,9 +63,9 @@ Evidence:
 
 ![TC-01 SS1](https://github.com/user-attachments/assets/7fed72fe-03be-4288-a2cb-22405f3e67f8)
 
-![TC-01 SS2](https://github.com/user-attachments/assets/eb78ded1-d8da-41f5-8b7b-e7603e17c26e)
+![TC-01 SS2](https://github.com/user-attachments/assets/dda3cc44-2422-4119-939c-10946de76fdd)
 
-![TC-01 SS2](https://github.com/user-attachments/assets/b531e0a2-9017-421c-8171-5cdab92c419d)
+![TC-01 SS3](https://github.com/user-attachments/assets/b531e0a2-9017-421c-8171-5cdab92c419d)
 
 Verdict: Pass
 
