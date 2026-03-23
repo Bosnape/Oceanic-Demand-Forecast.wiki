@@ -357,24 +357,47 @@ Bugs found during test execution are reported as issues in the project backlog.
 
 Traceability: Each test case maps to one acceptance criterion of a user story planned for Sprint 1. Bugs in section 2.2 reference the TC ID that triggered them and are linked as issues to their corresponding user story in GitHub Projects.
 
-# 3. Software Quality
+```markdown
 
-## 3.1 Naming Standards
+## 3. Software Quality
 
-**Standard adopted:** *...*
+### 3.1 Naming Standards
 
-**Justification:** *...*
+**Standard adopted:**
 
-**References:** *...*
+The project applies two naming conventions depending on the technology layer.
 
-## 3.2 Static Code Analysis
+In the Python backend, PEP 8 is followed. Functions and variables use `snake_case` (for example: `run_prophet_background`, `validate_sales_dataframe`, `load_data`, `build_holidays`). Classes use `PascalCase` (for example: `ValidationResult`, `SalesTransaction`, `InventorySnapshot`, `InventoryAnalysis`). Constants are declared in `UPPER_SNAKE_CASE` (for example: `PLOTS_DIR`, `DATABASE_URL`). Files and modules also follow `snake_case` (for example: `prophet_demand_forecast.py`, `inventory_analysis.py`, `database.py`).
 
-**Tool(s) used:** *...*
+In the TypeScript/React frontend, the standard React ecosystem convention is followed. Components and their files use `PascalCase` (for example: `ForecastChart.tsx`, `InventoryTable.tsx`, `StatusBadge.tsx`, `AppSidebar`). Next.js pages follow `kebab-case` for route directories (`data-ingestion/`, `dashboard/`, `predictions/`) with `page.tsx` as the entry file. Functions, hooks, and local variables use `camelCase` (for example: `getSales`, `getSalesRange`, `navItems`, `changeType`). TypeScript interfaces follow `PascalCase` (for example: `KpiCardProps`).
 
-**Justification:** *...*
+Database tables and columns follow `snake_case`, consistent with PostgreSQL and SQLAlchemy conventions (for example: `sales_transaction`, `inventory_snapshot`, `units_sold`, `lead_time_days`, `stockout_flag`).
 
-**Configuration applied:** *...*
+**Justification:**
 
+PEP 8 was adopted for Python because it is the official standard of the Python Software Foundation and is the same convention followed by the project's core libraries such as FastAPI, SQLAlchemy, and Prophet, which means the project's own code reads consistently alongside third-party code. For the frontend, `PascalCase` for components and `camelCase` for functions is the convention enforced by React itself, and following it avoids inconsistencies when working with libraries like shadcn/ui and Recharts, whose documentation and examples use exactly these patterns.
+
+**References:**
+- PEP 8: https://peps.python.org/pep-0008/
+- React – Naming components: https://react.dev/learn/your-first-component
+- TypeScript Handbook: https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html
+
+---
+
+### 3.2 Static Code Analysis
+
+**Tool(s) used:**
+
+No static code analysis tools are configured in this Sprint. The frontend `package.json` declares the script `"lint": "eslint ."`, but ESLint is not installed in the development dependencies and no configuration file exists (`.eslintrc`, `eslint.config.js`, or similar). The backend `requirements.txt` does not include any static analysis library such as Flake8, Pylint, or equivalent.
+
+**Justification:**
+
+During Sprint 1 the team focused on building the core system functionality: file uploads, the data pipeline, the Prophet forecasting model, and the main frontend views. The integration of static analysis tools is identified as a pending task to be addressed in the next sprint, once the codebase is more stable and no longer subject to frequent architectural changes.
+
+**Configuration applied:**
+
+Not applicable for this sprint. Static analysis tools will be incorporated and documented in the next delivery.
+```
 ## 3.3 Extras
 
 ### Branching Strategy
