@@ -38,25 +38,312 @@
 
 *...*
 
-
 # 2. Manual Functional Testing
 
-## 2.1 Test Cases by User Story
+## 2.1 Test Case Execution
 
-All test cases and acceptance criteria are linked to their corresponding user stories in the project backlog. The tables below reproduce that information for reference.
+All test cases are linked to their corresponding user stories in the project backlog.
 
-### US-XX — [User Story Name]
+---
 
-| TC ID | Acceptance Criteria (Given / When / Then) | Expected Result | Actual Result | Status |
-|-------|-------------------------------------------|----------------|---------------|--------|
-| TC-01 | Given... when... then... | ... | ... | Pass / Fail |
-| TC-02 | ... | ... | ... | Pass / Fail |
+### US-01 — File Upload
 
-*(Repeat for each US in Sprint 1)*
+**TC-01 — Upload valid CSV file**
+
+*Given a valid .csv file with the required columns, when the user uploads it, then the system parses it and displays a confirmation with the correct row and column count.*
+
+Steps:
+1. Navigate to the file upload page
+2. Select a valid .csv file with the required columns (ex. SKU, date, quantity, sales)
+3. Click the upload button
+
+Expected Result: File accepted, confirmation shown with correct row and column count.
+
+Evidence:
+
+![TC-01 SS1](https://github.com/user-attachments/assets/7fed72fe-03be-4288-a2cb-22405f3e67f8)
+
+![TC-01 SS2](https://github.com/user-attachments/assets/eb78ded1-d8da-41f5-8b7b-e7603e17c26e)
+
+![TC-01 SS2](https://github.com/user-attachments/assets/b531e0a2-9017-421c-8171-5cdab92c419d)
+
+Verdict: Pass
+
+---
+
+**TC-02 — Upload valid Excel file**
+
+*Given a valid .xlsx file with the required columns, when the user uploads it, then the system parses it and displays a confirmation with the correct row and column count.*
+
+Steps:
+1. Navigate to the file upload page
+2. Select a valid .xlsx file with the required columns (ex. SKU, date, quantity, sales)
+3. Click the upload button
+
+Expected Result: File accepted, confirmation shown with correct row and column count.
+
+Evidence:
+
+![TC-02 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+**TC-03 — Upload file with unsupported format**
+
+*Given a file with an unsupported format (e.g. .pdf or .txt), when the user attempts to upload it, then the system rejects it and displays a clear error message.*
+
+Steps:
+1. Navigate to the file upload page
+2. Select a file with an unsupported format (e.g. .pdf or .txt)
+3. Click the upload button
+
+Expected Result: File rejected, error message displayed.
+
+Evidence:
+
+![TC-03 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+### US-02 — Data Validation
+
+**TC-04 — Validate file with all required columns and valid data**
+
+*Given a file with all required columns and valid data types, when it is uploaded, then the system validates it successfully and marks it as ready for processing.*
+
+Steps:
+1. Navigate to the file upload page
+2. Select a valid file with all required columns and correct data types
+3. Click the upload button
+
+Expected Result: Validation passes, data marked as ready for processing.
+
+Evidence:
+
+![TC-04 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+**TC-05 — Validate file with missing required columns**
+
+*Given a file missing one or more required columns, when it is uploaded, then the system rejects it and specifies which columns are missing.*
+
+Steps:
+1. Navigate to the file upload page
+2. Select a file missing one or more required columns (e.g. no SKU column)
+3. Click the upload button
+
+Expected Result: File rejected, missing columns listed in error message.
+
+Evidence:
+
+![TC-05 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+### US-03 — Store Validated Data
+
+**TC-06 — Persist validated data after upload**
+
+*Given a file that has passed validation, when the upload cycle completes, then the data is persisted and visible in the dashboard or inventory table.*
+
+Steps:
+1. Upload a valid file and confirm validation passes
+2. Navigate to the inventory table or dashboard
+
+Expected Result: Data stored and visible in the UI.
+
+Evidence:
+
+![TC-06 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+**TC-07 — Retrieve previously stored data**
+
+*Given data that was previously stored, when the user navigates to the inventory table, then the correct records are displayed without re-uploading.*
+
+Steps:
+1. Ensure data was previously uploaded and stored in a prior session
+2. Log in and navigate to the inventory table without uploading any new file
+
+Expected Result: Previously stored data displayed correctly.
+
+Evidence:
+
+![TC-07 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+### US-04 — Demand Predictions
+
+**TC-08 — Auto-generate predictions after successful upload**
+
+*Given a file that passes validation and contains sufficient sales records, when the upload cycle completes, then the system automatically generates predictions and they are accessible on the dashboard.*
+
+Steps:
+1. Upload a valid file with sufficient sales records
+2. Wait for the upload and validation cycle to complete
+3. Navigate to the dashboard
+
+Expected Result: Predictions generated and visible on dashboard without manual intervention.
+
+Evidence:
+
+![TC-08 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+**TC-09 — Handle file with no sales records**
+
+*Given a file that passes format validation but contains no sales records, when the upload completes, then the system displays a warning message instead of generating empty or broken predictions.*
+
+Steps:
+1. Upload a valid .csv or .xlsx file that contains only headers and no data rows
+2. Wait for the upload cycle to complete
+
+Expected Result: Warning message displayed, no broken state.
+
+Evidence:
+
+![TC-09 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+### US-05 — Forecast Chart View
+
+**TC-10 — Render forecast chart for a SKU with predictions**
+
+*Given predictions exist, when the user opens the forecast chart and selects a SKU from the dropdown, then a line chart showing forecasted demand over 90 days is displayed.*
+
+Steps:
+1. Ensure predictions have been generated
+2. Navigate to the forecast chart page
+3. Select a SKU from the dropdown
+
+Expected Result: Line chart rendered with correct data for selected SKU.
+
+Evidence:
+
+![TC-10 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+**TC-11 — Display empty state for SKU with no forecast**
+
+*Given a SKU with no forecast data, when the user selects it from the dropdown, then the chart displays a "No data available" message instead of an empty or broken chart.*
+
+Steps:
+1. Navigate to the forecast chart page
+2. Select a SKU that has no associated forecast data from the dropdown
+
+Expected Result: "No data available" message shown.
+
+Evidence:
+
+![TC-11 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+### US-06 — Inventory Table View
+
+**TC-12 — Display all SKUs in inventory table**
+
+*Given inventory data and predictions exist, when the user opens the inventory table, then all SKUs are displayed with their current stock and next month's forecasted demand.*
+
+Steps:
+1. Ensure inventory data and predictions have been generated
+2. Navigate to the inventory table page
+
+Expected Result: Table shows all SKUs with correct current stock and forecasted demand values.
+
+Evidence:
+
+![TC-12 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+**TC-13 — Highlight at-risk SKUs in inventory table**
+
+*Given a SKU where current stock is below next month's forecasted demand, when the table loads, then that row is visually highlighted to indicate risk.*
+
+Steps:
+1. Ensure at least one SKU has current stock below its next month forecasted demand
+2. Navigate to the inventory table page
+
+Expected Result: At-risk rows visually highlighted.
+
+Evidence:
+
+![TC-13 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+### US-07 — Monthly Forecast View
+
+**TC-14 — Display monthly forecast grouped by month**
+
+*Given predictions exist, when the user opens the monthly forecast view, then demand values are displayed grouped by month with labels for month and expected quantity.*
+
+Steps:
+1. Ensure predictions have been generated
+2. Navigate to the monthly forecast view
+
+Expected Result: Forecast grouped by month, correctly labeled with month and expected quantity.
+
+Evidence:
+
+![TC-14 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
+
+**TC-15 — Display empty state when no data has been uploaded**
+
+*Given no data has been uploaded, when the user opens the monthly forecast view, then the system displays an empty state message instead of a blank or broken view.*
+
+Steps:
+1. Ensure no data has been uploaded to the system
+2. Navigate to the monthly forecast view
+
+Expected Result: Empty state message displayed.
+
+Evidence:
+
+![TC-15 screenshot](#)
+
+Verdict: Pass / Fail
+
+---
 
 ## 2.2 Bug Reports
 
-Bugs found during test execution are reported as issues in the project backlog. The table below summarizes the bugs linked to this sprint.
+Bugs found during test execution are reported as issues in the project backlog.
 
 | Bug ID | Related TC | Description | Status |
 |--------|-----------|-------------|--------|
@@ -66,10 +353,9 @@ Bugs found during test execution are reported as issues in the project backlog. 
 
 | Total TC Designed | Total TC Executed | TC Passed | TC Failed | Bugs Reported |
 |-------------------|-------------------|-----------|-----------|---------------|
-| X | X | X | X | X |
+| 15 | X | X | X | X |
 
-
-Traceability: Each test case in section 2.1 maps to one acceptance criterion of a user story planned for Sprint 1. Bugs reported in section 2.2 reference the TC ID that triggered them, and are linked as issues to their corresponding user story in GitHub Projects.
+Traceability: Each test case maps to one acceptance criterion of a user story planned for Sprint 1. Bugs in section 2.2 reference the TC ID that triggered them and are linked as issues to their corresponding user story in GitHub Projects.
 
 # 3. Software Quality
 
