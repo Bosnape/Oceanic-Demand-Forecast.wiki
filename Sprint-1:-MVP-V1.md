@@ -63,7 +63,7 @@ Evidence:
 
 ![TC-01 SS1](https://github.com/user-attachments/assets/7fed72fe-03be-4288-a2cb-22405f3e67f8)
 
-![TC-01 SS2](https://github.com/user-attachments/assets/dda3cc44-2422-4119-939c-10946de76fdd)
+![TC-01 SS2](https://github.com/user-attachments/assets/329100c4-df7f-45c3-8050-652e5a0ac09c)
 
 ![TC-01 SS3](https://github.com/user-attachments/assets/b531e0a2-9017-421c-8171-5cdab92c419d)
 
