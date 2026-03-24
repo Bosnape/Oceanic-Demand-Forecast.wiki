@@ -2,17 +2,34 @@
 
 ## 1.1 Business Description
 
-*Brief description of the business being worked on.*
+Oceanic Demand Forecast is an advanced analytics platform designed for small and medium-sized enterprises (SMEs) in Colombia. The solution transforms historical operational data stored in ERPs into predictive strategic assets, enabling business owners to anticipate demand, optimize inventory, and improve cash flow.
+
+The product is built within the Oceanic ecosystem — an ERP already used by Colombian SMEs — ensuring native integration with existing client data and reducing friction in adoption.
 
 ## 1.2 Mission and Vision
 
 **Mission**
 
-*...*
+To empower Colombian SMEs with accessible predictive intelligence tools integrated into their existing systems, transforming their operational data into more profitable and sustainable business decisions.
 
 **Vision**
 
-*...*
+To be the reference predictive analytics ecosystem for SMEs in Latin America, where every company, regardless of size, can anticipate market demand, optimize its supply chain, and make financial decisions with the same precision as large corporations.
+
+
+**Coherence between mission, vision and the proposed solution**
+
+|Strategic Pillar | Statement (Mission/Vision) | How the MVP delivers it|
+|-- | -- | -- |
+Technology accessibility | Accessible tools with no technical requirements | Intuitive web dashboard; CSV/Excel upload with no ML knowledge needed
+Integration with existing ecosystems | Integrated into existing systems (ERP) | Native Oceanic ERP API integration via POST /upload-sales and POST /upload-inventory
+Predictive intelligence | Anticipate market demand with precision | Prophet pipeline with hyperparameter tuning and a 90-day forecast horizon per SKU
+Profitability and sustainability | More profitable and sustainable business decisions | Reduces stockouts, frees up tied capital, and improves financial planning
+Regional scale (LATAM) | Reference platform for Latin American SMEs | Cloud architecture (AWS/Azure) with microservices and Docker, designed to scale
+
+</div><!--EndFragment-->
+</body>
+</html>
 
 ## 1.3 Market Analysis
 
