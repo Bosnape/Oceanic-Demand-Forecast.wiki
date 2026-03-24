@@ -6,6 +6,27 @@ Oceanic Demand Forecast is an advanced analytics platform designed for small and
 
 The product is built within the Oceanic ecosystem — an ERP already used by Colombian SMEs — ensuring native integration with existing client data and reducing friction in adoption.
 
+**The Problem**
+
+Colombian SMEs generate large volumes of transactional data in their ERP systems but lack the tools and technical talent to extract predictive value from that information. This technology gap manifests in three recurring business problems:
+
+Loss of sales due to stockouts (unforeseen supply shortages).
+Capital tied up in slow-moving inventory.
+Unanticipated cash flow problems that limit operations.
+
+The target market is SMEs in the retail and distribution sector in Colombia that already use an ERP and are looking to move toward business intelligence without needing to hire their own Data Science teams.
+
+**Value Proposition**
+
+| Without Oceanic Demand Forecast | With Oceanic Demand Forecast |
+| -- | -- |
+Inventory decisions based on experience and intuition | 90-day demand forecasts per SKU based on real historical data
+Frequent stockouts causing lost sales | Proactive critical stock alerts with optimized reorder points
+Capital tied up in slow-moving products | Identification of slow-moving inventory to free up working capital
+Unpredictable cash flow due to lack of visibility into future demand | Financial visibility to plan purchases and anticipate liquidity needs
+
+
+
 ## 1.2 Mission and Vision
 
 **Mission**
@@ -26,10 +47,6 @@ Integration with existing ecosystems | Integrated into existing systems (ERP) | 
 Predictive intelligence | Anticipate market demand with precision | Prophet pipeline with hyperparameter tuning and a 90-day forecast horizon per SKU
 Profitability and sustainability | More profitable and sustainable business decisions | Reduces stockouts, frees up tied capital, and improves financial planning
 Regional scale (LATAM) | Reference platform for Latin American SMEs | Cloud architecture (AWS/Azure) with microservices and Docker, designed to scale
-
-</div><!--EndFragment-->
-</body>
-</html>
 
 ## 1.3 Market Analysis
 
