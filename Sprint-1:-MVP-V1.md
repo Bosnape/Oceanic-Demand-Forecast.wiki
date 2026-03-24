@@ -57,7 +57,7 @@ Steps:
 2. Select a valid .csv file with the required columns (ex. SKU, date, quantity, sales)
 3. Click the upload button
 
-Expected Result: File accepted, confirmation shown with correct row and column count.
+Expected result: File accepted, confirmation shown with correct row and column count.
 
 Evidence:
 
@@ -80,7 +80,7 @@ Steps:
 2. Select a valid .xlsx file with the required columns (ex. SKU, date, quantity, sales)
 3. Click the upload button
 
-Expected Result: File accepted, confirmation shown with correct row and column count.
+Expected result: File accepted, confirmation shown with correct row and column count.
 
 Evidence:
 
@@ -103,7 +103,7 @@ Steps:
 2. Select a file with an unsupported format (e.g. .pdf or .txt)
 3. Click the upload button
 
-Expected Result: File rejected, error message displayed.
+Expected result: File rejected, error message displayed.
 
 Evidence:
 
@@ -127,7 +127,7 @@ Steps:
 2. Select a valid file with all required columns and correct data types
 3. Click the upload button
 
-Expected Result: Validation passes, data marked as ready for processing.
+Expected result: Validation passes, data marked as ready for processing.
 
 Evidence:
 
@@ -149,7 +149,7 @@ Steps:
 2. Select a file missing one or more required columns (e.g. no SKU column)
 3. Click the upload button
 
-Expected Result: File rejected, missing columns listed in error message.
+Expected result: File rejected, missing columns listed in error message.
 
 Evidence:
 
@@ -175,7 +175,7 @@ Steps:
 4. Navigate to the predictions page (where sales data is displayed)
 5. Check persisted data in the database (PostgreSQL)
 
-Expected Result: Data stored and visible in the UI.
+Expected result: Data stored and visible in the UI.
 
 Evidence:
 
@@ -193,7 +193,7 @@ Verdict: Pass
 
 **TC-07 — Retrieve previously stored data**
 
-*Given data that was previously stored, when the user navigates to the inventory table, then the correct records are displayed without re-uploading.*
+*Given data that was previously stored, when the user navigates to the inventory or the predictions page, then the correct records are displayed without re-uploading.*
 
 Steps:
 1. Ensure data was previously uploaded and stored in a prior session
@@ -201,7 +201,7 @@ Steps:
 3. Log in to the website
 4. Navigate to the inventory and predictions page without uploading any new files
 
-Expected Result: Previously stored data displayed correctly.
+Expected result: Previously stored data displayed correctly.
 
 Evidence:
 
@@ -221,14 +221,14 @@ Verdict: Pass
 
 **TC-08 — Auto-generate predictions after successful upload**
 
-*Given a file that passes validation and contains sufficient sales records, when the upload cycle completes, then the system automatically generates predictions and they are accessible on the dashboard and predictions page.*
+*Given a file that passes validation and contains sufficient sales records, when the upload cycle completes, then the system automatically generates predictions and they are accessible on the predictions page.*
 
 Steps:
 1. Upload a valid file with sufficient sales records
 2. Wait for the upload, validation, and processing cycle to complete
-3. Navigate to the dashboard and predictions page
+3. Navigate to the predictions page
 
-Expected Result: Predictions generated and visible on the dashboard and predictions page without manual intervention.
+Expected result: Predictions generated and visible on the predictions page without manual intervention.
 
 Evidence:
 
@@ -250,7 +250,7 @@ Steps:
 1. Upload a valid .csv or .xlsx file that contains only headers and no data rows
 2. Wait for the upload cycle to complete
 
-Expected Result: Warning message displayed, no broken state.
+Expected result: Warning message displayed, no broken state.
 
 Evidence:
 
@@ -275,7 +275,7 @@ Steps:
 2. Navigate to the forecast chart page
 3. Select a SKU from the dropdown
 
-Expected Result: Line chart rendered with correct data for selected SKU.
+Expected result: Line chart rendered with correct data for selected SKU.
 
 Evidence:
 
@@ -299,7 +299,7 @@ Steps:
 3. Select a SKU from the dropdown and note the chart data
 4. Select a different SKU from the dropdown
 
-Expected Result: Chart updates and displays the correct forecast data for the newly selected SKU.
+Expected result: Chart updates and displays the correct forecast data for the newly selected SKU.
 
 Evidence:
 
@@ -318,13 +318,13 @@ Verdict: Pass
 
 **TC-12 — Display all SKUs in the inventory page**
 
-Given inventory data has been uploaded, when the user opens the inventory page, then all records are displayed with the correct columns and values.
+*Given inventory data has been uploaded, when the user opens the inventory page, then all records are displayed with the correct columns and values.*
 
 Steps:
 1. Ensure an inventory file has been uploaded
 2. Navigate to the inventory table page
 
-Expected Result: Table displays all records with correct values across all columns (date, item ID, store ID, inventory on hand, inventory available, lead time, unit cost, reorder quantity).
+Expected result: Table displays all records with correct values across all columns (date, item ID, store ID, inventory on hand, inventory available, lead time, unit cost, reorder quantity).
 
 Evidence:
 
@@ -339,13 +339,13 @@ Verdict: Pass
 
 **TC-13 — Filter inventory table by item ID**
 
-Given the inventory table is loaded, when the user types an item ID in the search field, then the table filters results in real time to show only matching records.
+*Given the inventory table is loaded, when the user types an item ID in the search field, then the table filters results in real time to show only matching records.*
 
 Steps:
 1. Navigate to the inventory table page
 2. Type a known item ID in the search field
 
-Expected Result: Table filters in real time and displays only records matching the item ID.
+Expected result: Table filters in real time and displays only records matching the item ID.
 
 Evidence:
 
@@ -362,13 +362,13 @@ Verdict: Pass
 
 **TC-14 — Display KPIs and charts with data loaded**
  
-Given that sales and inventory have been uploaded, and that the predictions have been generated, when the user opens the dashboard, then all four KPI cards and all charts display correct data.
+*Given that sales and inventory have been uploaded, and that the predictions have been generated, when the user opens the dashboard, then all four KPI cards and all charts display correct data.*
 
 Steps:
 1. Ensure sales and inventory have been uploaded, and predictions have been generated
 2. Navigate to the dashboard
 
-Expected Result: All four KPI cards show values and both charts render with correct data.
+Expected result: All four KPI cards show values and both charts render with correct data.
 
 Evidence:
 
@@ -383,13 +383,13 @@ Verdict: Pass
 
 **TC-15 — Display empty state messages when no data is loaded**
 
-Given no data has been uploaded, when the user opens the dashboard, then each section displays an orientative message guiding the user to upload the required file.
+*Given no data has been uploaded, when the user opens the dashboard, then each section displays an orientative message guiding the user to upload the required file.*
 
 Steps:
 1. Ensure no sales, inventory, or predictions data has been uploaded
 2. Navigate to the dashboard
 
-Expected Result: All sections display orientative empty state messages instead of blank or broken content.
+Expected result: All sections display orientative empty state messages instead of blank or broken content.
 
 Evidence:
 
