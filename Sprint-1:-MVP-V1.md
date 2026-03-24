@@ -614,21 +614,12 @@ One criterion is not fully met:
  
 Data persistence is fully implemented. After a file passes validation, the API uses SQLAlchemy bulk inserts to write all valid records into the corresponding PostgreSQL tables (`SalesTransaction`, `InventorySnapshot`, and `Prediction`). The entire write operation is performed in a single transaction, which prevents partial writes and ensures data consistency. Previously uploaded data is replaced only upon a new successful validation cycle, preserving integrity at all times. Persisted data is accessible in subsequent sessions through dedicated read endpoints (`/api/sales`, `/api/inventory`, `/api/predictions`), eliminating the need for the user to re-upload files between sessions.
  
-![Database Schema — ERD Diagram](image9.png)
-> *Entity-Relationship diagram showing the database structure used to persist sales, inventory, and prediction data.*
  
-<img width="975" height="742" alt="image" src="https://github.com/user-attachments/assets/4cc81bde-8dad-434b-9990-22970a14568e" />
-
-> *Overview of the SQLAlchemy models used to define and manage the database tables.*
- 
-<img width="975" height="617" alt="image" src="https://github.com/user-attachments/assets/173a1067-335e-4dbc-b960-c321d0232b25" />
-
-> *Script responsible for initializing and creating the PostgreSQL database schema.*
- 
-<img width="975" height="933" alt="image" src="https://github.com/user-attachments/assets/7bc88a16-75c7-4432-a1aa-e278cfa5ef84" />
-
-> *Code example: Upload sales endpoint, parsing file into dataframe, validating and cleaning and storing it in the table DataSource.*
- 
+| Order | Description | Result |
+|:-----:|:------------|:------:|
+| 1 | Overview of the SQLAlchemy models used to define and manage the database tables. | <img src="https://github.com/user-attachments/assets/4cc81bde-8dad-434b-9990-22970a14568e" width="1000"/> |
+| 2 | Script responsible for initializing and creating the PostgreSQL database schema. | <img src="https://github.com/user-attachments/assets/173a1067-335e-4dbc-b960-c321d0232b25" width="1000"/> |
+| 3 | Code example: Upload sales endpoint, parsing file into dataframe, validating and cleaning and storing it in the table DataSource. | <img src="https://github.com/user-attachments/assets/7bc88a16-75c7-4432-a1aa-e278cfa5ef84" width="1000"/> |
 ---
  
 ## US-04 — Demand Prediction
