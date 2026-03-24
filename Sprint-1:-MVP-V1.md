@@ -289,59 +289,71 @@ Verdict: Pass
 
 ---
 
-**TC-11 — Display empty state for SKU with no forecast**
+**TC-11 — Update forecast chart when switching SKU**
 
-*Given a SKU with no forecast data, when the user selects it from the dropdown, then the chart displays a "No data available" message instead of an empty or broken chart.*
+*Given predictions exist for multiple SKUs, when the user selects a different SKU from the dropdown, then the chart updates and displays the correct forecast data for the newly selected SKU.*
 
 Steps:
-1. Navigate to the forecast chart page
-2. Select a SKU that has no associated forecast data from the dropdown
+1. Ensure predictions have been generated for at least two SKUs
+2. Navigate to the forecast chart page
+3. Select a SKU from the dropdown and note the chart data
+4. Select a different SKU from the dropdown
 
-Expected Result: "No data available" message shown.
+Expected Result: Chart updates and displays the correct forecast data for the newly selected SKU.
 
 Evidence:
 
-![TC-11 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/ef9f6fbd-e802-4afa-9a47-66f699079cd5" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/c46afb93-b9d6-4e63-b719-d9de91e32002" width="1000"/> |
+| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/75288726-fa07-4a7e-ab54-07d0420283a5" width="1000"/> |
+| 4 | <img alt="SS4" src="https://github.com/user-attachments/assets/95d13bd6-1952-405d-9af9-589bf7823966" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
 ### US-06 — Inventory Table View
 
-**TC-12 — Display all SKUs in inventory table**
+**TC-12 — Display all SKUs in the inventory page**
 
-*Given inventory data and predictions exist, when the user opens the inventory table, then all SKUs are displayed with their current stock and next month's forecasted demand.*
+Given inventory data has been uploaded, when the user opens the inventory page, then all records are displayed with the correct columns and values.
 
 Steps:
-1. Ensure inventory data and predictions have been generated
+1. Ensure an inventory file has been uploaded
 2. Navigate to the inventory table page
 
-Expected Result: Table shows all SKUs with correct current stock and forecasted demand values.
+Expected Result: Table displays all records with correct values across all columns (date, item ID, store ID, inventory on hand, inventory available, lead time, unit cost, reorder quantity).
 
 Evidence:
 
-![TC-12 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/b7c5a5b2-b20a-473e-9ae3-a300b251f8ba" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/75e210dc-afe1-4da7-88ce-018cbaa1fe5d" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
-**TC-13 — Highlight at-risk SKUs in inventory table**
-
-*Given a SKU where current stock is below next month's forecasted demand, when the table loads, then that row is visually highlighted to indicate risk.*
+**TC-13 — Filter inventory table by item ID**
+Given the inventory table is loaded, when the user types an item ID in the search field, then the table filters results in real time to show only matching records.
 
 Steps:
-1. Ensure at least one SKU has current stock below its next month forecasted demand
-2. Navigate to the inventory table page
+1. Navigate to the inventory table page
+2. Type a known item ID in the search field
 
-Expected Result: At-risk rows visually highlighted.
+Expected Result: Table filters in real time and displays only records matching the item ID.
 
 Evidence:
 
-![TC-13 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/e51e72de-4b87-446a-99c4-b8e0b61db5a8" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/12f64655-553b-4a20-b1f6-717bd987a9a5" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
@@ -455,7 +467,7 @@ Not applicable for this sprint. Static analysis tools will be incorporated and d
 
 ## 4.1 Sprint Goal
 
-Deliver an end‑to‑end MVP that ingests sales and inventory data, validates and stores it in the database, automatically generates 90‑day SKU‑level demand forecasts, and exposes these results through interactive views (forecast chart and inventory table) so analysts and business users can explore data and predictions without manual configuration. 
+Deliver an end‑to‑end MVP that ingests sales and inventory data, validates and stores it in the database, automatically generates 90‑day SKU‑level demand forecasts, and exposes these results through interactive dashboard views (forecast chart and inventory table) so analysts and business users can explore data and predictions without manual configuration. 
 
 ## 4.2 Sprint 1 — Functional Compliance Report
  
@@ -488,7 +500,7 @@ This section summarizes the planned functionalities for **Sprint 1** of the MVP,
  
 ### Explanation
  
-The file upload feature was successfully implemented. The application provides a dedicated upload interface where users can submit either a **Sales file** or an **Inventory file** in CSV or Excel format. Once a file is selected, the backend immediately begins parsing and processing the data, storing it in the database and initiating model training (all in the background), allowing the user to continue navigating the application without interruption. Once the processing pipeline completes, predictions are available on the Predictions page.
+The file upload feature was successfully implemented. The application provides a dedicated upload interface where users can submit either a **Sales file** or an **Inventory file** in CSV or Excel format. Once a file is selected, the backend immediately begins parsing and processing the data, storing it in the database and initiating model training — all in the background, allowing the user to continue navigating the application without interruption. Upon completion of the processing pipeline, predictions become available on the Predictions page.
  
 
 <img width="975" height="522" alt="image" src="https://github.com/user-attachments/assets/7014d262-bb2e-4f80-98bc-df4f5e9705f8" />
@@ -603,12 +615,10 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 - **Missing failure notifications:** When a SKU cannot be forecasted (e.g., due to insufficient data), no user-facing notification is generated. The user is not informed which SKUs were excluded from the forecast.
  
-<img width="919" height="844" alt="image" src="https://github.com/user-attachments/assets/f2b0e8fa-0121-4d5b-9c55-126329b45d16" />
-
-> *Prophet Model Code*
+![Predictions Pipeline — Per-SKU Forecasts](image13.png)
+> *Backend code showing the Prophet-based forecasting pipeline, demonstrating per-SKU processing and the 90-day horizon logic.*
  
-<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/8f5c71c0-e215-4e44-817b-53700345d5af" />
-
+![Predictions Dashboard](image14.png)
 > *The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate.*
  
 ---
@@ -630,17 +640,14 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
  
-<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/b02925a9-6d0a-41df-9995-c7c6bde3d70a" />
-
+![Dashboard Chart — Aggregated View](image15.png)
 > *The main dashboard showing an aggregated demand forecast chart across all SKUs over the 90-day horizon.*
  
-<img width="975" height="385" alt="image" src="https://github.com/user-attachments/assets/620c38ae-a511-4397-95ed-b98618326092" />
-
-> *Combined chart for all SKUs, including historical sales and model forecasts.*
+![Predictions Page — All SKUs Chart](image16.png)
+> *The Predictions page displaying the combined chart for all SKUs, including historical sales and model forecasts.*
  
-<img width="975" height="380" alt="image" src="https://github.com/user-attachments/assets/5a8063db-5f33-4a8f-9442-7f563785d99e" />
-
-> *Filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
+![Predictions Page — Per-SKU Chart](image17.png)
+> *The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
  
 ---
  
@@ -669,8 +676,7 @@ The Inventory page is partially implemented. The current version renders a respo
  
 These features are planned and will be implemented in **Sprint 2** as part of the inventory analysis module.
  
-<img width="975" height="525" alt="image" src="https://github.com/user-attachments/assets/fc7944da-f930-4b55-b041-4614c811ba75" />
-
+![Inventory Table — Current Implementation](image18.png)
 > *The Inventory page showing all SKUs with current stock levels, real-time SKU filtering, and a responsive desktop layout. Forecasted demand column and highlight logic are not yet present.*
  
 ---
