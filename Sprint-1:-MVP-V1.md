@@ -559,7 +559,8 @@ This ensures the code always meets the project's strict quality and style standa
 
 <img width="907" height="331" alt="image" src="https://github.com/user-attachments/assets/719abdbc-2821-4984-aa99-fa7d8c6fc8d0" />
 
-<img width="880" height="743" alt="image" src="https://github.com/user-attachments/assets/3b013286-24fd-49a9-b703-efa60f9d7dfc" />
+<img width="846" height="759" alt="image" src="https://github.com/user-attachments/assets/468276eb-c78e-4da9-b1a9-db92f37aca4f" />
+
 
 
 
