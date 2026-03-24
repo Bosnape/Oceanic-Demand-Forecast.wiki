@@ -603,10 +603,12 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 - **Missing failure notifications:** When a SKU cannot be forecasted (e.g., due to insufficient data), no user-facing notification is generated. The user is not informed which SKUs were excluded from the forecast.
  
-![Predictions Pipeline — Per-SKU Forecasts](image13.png)
-> *Backend code showing the Prophet-based forecasting pipeline, demonstrating per-SKU processing and the 90-day horizon logic.*
+<img width="919" height="844" alt="image" src="https://github.com/user-attachments/assets/f2b0e8fa-0121-4d5b-9c55-126329b45d16" />
+
+> *Prophet Model Code*
  
-![Predictions Dashboard](image14.png)
+<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/8f5c71c0-e215-4e44-817b-53700345d5af" />
+
 > *The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate.*
  
 ---
