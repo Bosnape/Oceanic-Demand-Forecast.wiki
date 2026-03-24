@@ -488,7 +488,7 @@ This section summarizes the planned functionalities for **Sprint 1** of the MVP,
  
 ### Explanation
  
-The file upload feature was successfully implemented. The application provides a dedicated upload interface where users can submit either a **Sales file** or an **Inventory file** in CSV or Excel format. Once a file is selected, the backend immediately begins parsing and processing the data, storing it in the database and initiating model training — all in the background, allowing the user to continue navigating the application without interruption. Upon completion of the processing pipeline, predictions become available on the Predictions page.
+The file upload feature was successfully implemented. The application provides a dedicated upload interface where users can submit either a **Sales file** or an **Inventory file** in CSV or Excel format. Once a file is selected, the backend immediately begins parsing and processing the data, storing it in the database and initiating model training (all in the background), allowing the user to continue navigating the application without interruption. Once the processing pipeline completes, predictions are available on the Predictions page.
  
 
 <img width="975" height="522" alt="image" src="https://github.com/user-attachments/assets/7014d262-bb2e-4f80-98bc-df4f5e9705f8" />
