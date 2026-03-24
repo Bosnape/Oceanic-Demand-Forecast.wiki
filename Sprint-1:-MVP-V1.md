@@ -695,7 +695,7 @@ Data persistence is fully implemented. After a file passes validation, the API u
  
 The demand prediction functionality is largely implemented. Immediately after a successful sales file upload and validation, the system automatically triggers a **Prophet-based** forecasting pipeline. The backend generates per-SKU demand forecasts covering a **90-day horizon** and stores the results in the `Prediction` table. These forecasts are then surfaced on the frontend predictions dashboard via the API.
  
-The training loop is robust to SKUs with limited or problematic historical data — failing SKUs are skipped without crashing the pipeline. However, one acceptance criterion is not yet met:
+The training loop is robust to SKUs with limited or problematic historical data, failing SKUs are skipped without crashing the pipeline. However, one acceptance criterion is not yet met:
  
 - **Missing failure notifications:** When a SKU cannot be forecasted (e.g., due to insufficient data), no user-facing notification is generated. The user is not informed which SKUs were excluded from the forecast.
 
