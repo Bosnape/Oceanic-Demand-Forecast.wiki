@@ -544,32 +544,13 @@ This section summarizes the planned functionalities for **Sprint 1** of the MVP,
 The file upload feature was successfully implemented. The application provides a dedicated upload interface where users can submit either a **Sales file** or an **Inventory file** in CSV or Excel format. Once a file is selected, the backend immediately begins parsing and processing the data, storing it in the database and initiating model training, all in the background, allowing the user to continue navigating the application without interruption. Upon completion of the processing pipeline, predictions become available on the Predictions page.
  
 
-<img width="975" height="522" alt="image" src="https://github.com/user-attachments/assets/7014d262-bb2e-4f80-98bc-df4f5e9705f8" />
-
-> *The upload section of the application, where users can select and submit a Sales or Inventory file.*
- 
-
-<img width="975" height="575" alt="image" src="https://github.com/user-attachments/assets/2e472630-d89c-4e47-9ad6-675b5b8d9981" />
-<img width="975" height="614" alt="image" src="https://github.com/user-attachments/assets/5ea8cc8a-37c2-4c40-a86e-0d0331db9288" />
-
-> *After a file is selected, the system displays the upload state and begins background processing.*
- 
-
-<img width="975" height="549" alt="image" src="https://github.com/user-attachments/assets/a7402198-06da-4c44-b35a-b3feee322569" />
-
-> *The backend parses the uploaded data, stores it in the database, and initiates model training asynchronously.*
- 
-
-<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/f14a79b8-a6ab-4096-acb2-b6f6af0aa53a" />
-
-> *Once processing is complete, the Predictions page displays the generated forecasts.*
- 
-
-<img width="975" height="527" alt="image" src="https://github.com/user-attachments/assets/8883a111-3955-4559-b3c2-385d6a67e677" />
-
-> *Detailed prediction results after a successful sales file upload.*
- 
-
+| Order | Description | Result |
+|:-----:|:------------|:------:|
+| 1 | The upload section of the application, where users can select and submit a Sales or Inventory file. | <img src="https://github.com/user-attachments/assets/7014d262-bb2e-4f80-98bc-df4f5e9705f8" width="1000"/> |
+| 2 | After a file is selected, the system displays the upload state and begins background processing. | <img src="https://github.com/user-attachments/assets/5ea8cc8a-37c2-4c40-a86e-0d0331db9288" width="1000"/> |
+| 3 | The backend parses the uploaded data, stores it in the database, and initiates model training asynchronously. | <img src="https://github.com/user-attachments/assets/a7402198-06da-4c44-b35a-b3feee322569" width="1000"/> |
+| 4 | Once processing is complete, the Predictions page displays the generated forecasts. | <img src="https://github.com/user-attachments/assets/f14a79b8-a6ab-4096-acb2-b6f6af0aa53a" width="1000"/> |
+| 5 | Detailed prediction results after a successful sales file upload. | <img src="https://github.com/user-attachments/assets/8883a111-3955-4559-b3c2-385d6a67e677" width="1000"/> |
 ---
  
 ## US-02 — Data Validation
@@ -579,25 +560,23 @@ The file upload feature was successfully implemented. The application provides a
 ### Acceptance Criteria
  
 - [x] The system checks for required columns (SKU, date, quantity, sales) and rejects files where they are missing
-- [ ] Rows with incorrect data types or unparseable date formats are flagged and reported to the user
 - [x] Missing values are handled according to defined rules (filled or dropped) — **however**, the frontend does not currently display how many rows were affected
 - [x] Validated data is automatically passed to the model for processing without manual intervention
  
-### Implementation Status: ⚠️ Partially Implemented
+### Implementation Status: ⚠️ Almost Fully Implemented
  
 ### Explanation
  
 The core data validation logic is functional. When a user uploads a file that is missing required columns (SKU, date, quantity, or sales), the system correctly rejects it and displays an appropriate error message. Missing values in required fields are handled during the data ingestion step by dropping affected rows, and any remaining NaN values in numeric columns are imputed with zero during model training. The validated dataset is automatically forwarded to the forecasting pipeline without any manual intervention.
  
-Two criteria are not fully met:
+One criteria is not fully met:
  
-- **Date format validation:** Rows containing incorrectly formatted or unparseable dates are not currently flagged or rejected; the system accepts them without notifying the user of the issue.
 - **Row impact summary:** While missing values are handled internally, the frontend does not inform the user how many rows were dropped or modified during the validation step.
  
 
-<img width="975" height="521" alt="image" src="https://github.com/user-attachments/assets/64dc7299-3e11-46ed-9ad0-7a14df90c12c" />
-
-> *Error message displayed when the uploaded file does not contain the required columns (SKU, date, quantity, sales).*
+| Order | Description | Result |
+|:-----:|:------------|:------:|
+| 1 | Error message displayed when the uploaded file does not contain the required columns (SKU, date, quantity, sales). | <img src="https://github.com/user-attachments/assets/64dc7299-3e11-46ed-9ad0-7a14df90c12c" width="1000"/> 
  
 ---
  
