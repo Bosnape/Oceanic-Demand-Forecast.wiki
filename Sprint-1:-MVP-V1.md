@@ -691,14 +691,11 @@ The demand prediction functionality is largely implemented. Immediately after a 
 The training loop is robust to SKUs with limited or problematic historical data — failing SKUs are skipped without crashing the pipeline. However, one acceptance criterion is not yet met:
  
 - **Missing failure notifications:** When a SKU cannot be forecasted (e.g., due to insufficient data), no user-facing notification is generated. The user is not informed which SKUs were excluded from the forecast.
- 
-<img width="840" height="879" alt="image" src="https://github.com/user-attachments/assets/712ae806-7cac-48e2-9a04-842c9d0cc379" />
 
-> *Backend code showing the Prophet-based forecasting pipeline, demonstrating per-SKU processing and the 90-day horizon logic.*
- 
-<img width="1905" height="1022" alt="Screenshot 2026-03-23 195251" src="https://github.com/user-attachments/assets/be8561c2-e365-4929-8a23-04fcf46808fa" />
-
-> *The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate.*
+| Order | Description | Result |
+|:-----:|:------------|:------:|
+| 1 | Backend code showing the Prophet-based forecasting pipeline, demonstrating per-SKU processing and the 90-day horizon logic| <img width="1000" alt="image" src="https://github.com/user-attachments/assets/712ae806-7cac-48e2-9a04-842c9d0cc379" /> |
+| 2 |The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate. | <img width="1000" alt="Screenshot 2026-03-23 195251" src="https://github.com/user-attachments/assets/be8561c2-e365-4929-8a23-04fcf46808fa" /> |
  
 ---
  
