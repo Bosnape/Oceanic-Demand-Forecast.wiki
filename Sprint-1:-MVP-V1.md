@@ -486,8 +486,10 @@ This section summarizes the planned functionalities for **Sprint 1** of the MVP,
  
 ## Sprint 1 User Stories Overview
  
-![Sprint 1 User Stories Table](
-<img width="1894" height="340" alt="image" src="https://github.com/user-attachments/assets/0762d5b1-9f56-4b2d-952e-627b02fdedd9" />
+|  |  |
+|:-----:|:------:|
+|  | <img src="https://github.com/user-attachments/assets/0762d5b1-9f56-4b2d-952e-627b02fdedd9" width="1000"/> |
+
 > *Overview table of all User Stories planned for Sprint 1, including their IDs, descriptions, and status.*
  
 ---
