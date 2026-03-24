@@ -455,7 +455,7 @@ Not applicable for this sprint. Static analysis tools will be incorporated and d
 
 ## 4.1 Sprint Goal
 
-Deliver an end‑to‑end MVP that ingests sales and inventory data, validates and stores it in the database, automatically generates 90‑day SKU‑level demand forecasts, and exposes these results through interactive dashboard views (forecast chart and inventory table) so analysts and business users can explore data and predictions without manual configuration. 
+Deliver an end‑to‑end MVP that ingests sales and inventory data, validates and stores it in the database, automatically generates 90‑day SKU‑level demand forecasts, and exposes these results through interactive views (forecast chart and inventory table) so analysts and business users can explore data and predictions without manual configuration. 
 
 ## 4.2 Sprint 1 — Functional Compliance Report
  
