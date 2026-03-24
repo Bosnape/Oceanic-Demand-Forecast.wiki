@@ -521,12 +521,11 @@ The file upload feature was successfully implemented. The application provides a
 > *After a file is selected, the system displays the upload state and begins background processing.*
  
 
-<img width="975" height="614" alt="image" src="https://github.com/user-attachments/assets/a6e72739-7c59-476e-808e-e8abdecffe1e" />
+<img width="975" height="549" alt="image" src="https://github.com/user-attachments/assets/a7402198-06da-4c44-b35a-b3feee322569" />
 
 > *The backend parses the uploaded data, stores it in the database, and initiates model training asynchronously.*
  
 
-<img width="975" height="549" alt="image" src="https://github.com/user-attachments/assets/985c111d-7fbb-4d20-98b1-16cd342c2a99" />
 <img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/f14a79b8-a6ab-4096-acb2-b6f6af0aa53a" />
 
 > *Once processing is complete, the Predictions page displays the generated forecasts.*
