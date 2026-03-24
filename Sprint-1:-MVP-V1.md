@@ -338,6 +338,7 @@ Verdict: Pass
 ---
 
 **TC-13 — Filter inventory table by item ID**
+
 Given the inventory table is loaded, when the user types an item ID in the search field, then the table filters results in real time to show only matching records.
 
 Steps:
@@ -357,41 +358,47 @@ Verdict: Pass
 
 ---
 
-### US-07 — Monthly Forecast View
+### US-07 — Decision Dashboard
 
-**TC-14 — Display monthly forecast grouped by month**
-
-*Given predictions exist, when the user opens the monthly forecast view, then demand values are displayed grouped by month with labels for month and expected quantity.*
+**TC-14 — Display KPIs and charts with data loaded**
+ 
+Given that sales and inventory have been uploaded, and that the predictions have been generated, when the user opens the dashboard, then all four KPI cards and all charts display correct data.
 
 Steps:
-1. Ensure predictions have been generated
-2. Navigate to the monthly forecast view
+1. Ensure sales and inventory have been uploaded, and predictions have been generated
+2. Navigate to the dashboard
 
-Expected Result: Forecast grouped by month, correctly labeled with month and expected quantity.
+Expected Result: All four KPI cards show values and both charts render with correct data.
 
 Evidence:
 
-![TC-14 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/1379d8c3-6ebf-48a5-b82d-e70c7167978a" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/08a8eb4a-4999-4ffc-b40f-a44a6f9b1e6b" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
-**TC-15 — Display empty state when no data has been uploaded**
+**TC-15 — Display empty state messages when no data is loaded**
 
-*Given no data has been uploaded, when the user opens the monthly forecast view, then the system displays an empty state message instead of a blank or broken view.*
+Given no data has been uploaded, when the user opens the dashboard, then each section displays an orientative message guiding the user to upload the required file.
 
 Steps:
-1. Ensure no data has been uploaded to the system
-2. Navigate to the monthly forecast view
+1. Ensure no sales, inventory, or predictions data has been uploaded
+2. Navigate to the dashboard
 
-Expected Result: Empty state message displayed.
+Expected Result: All sections display orientative empty state messages instead of blank or broken content.
 
 Evidence:
 
-![TC-15 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/9de31d31-1bf2-4412-bc6f-e789163bfd23" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/fa62f7f4-cd6e-42af-9511-4c939a445a3c" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
@@ -479,8 +486,8 @@ This section summarizes the planned functionalities for **Sprint 1** of the MVP,
  
 ## Sprint 1 User Stories Overview
  
+![Sprint 1 User Stories Table](
 <img width="1894" height="340" alt="image" src="https://github.com/user-attachments/assets/0762d5b1-9f56-4b2d-952e-627b02fdedd9" />
-
 > *Overview table of all User Stories planned for Sprint 1, including their IDs, descriptions, and status.*
  
 ---
@@ -514,11 +521,12 @@ The file upload feature was successfully implemented. The application provides a
 > *After a file is selected, the system displays the upload state and begins background processing.*
  
 
-<img width="1401" height="789" alt="image" src="https://github.com/user-attachments/assets/7fa11519-d81e-44a9-a652-0c77bab0057d" />
+<img width="975" height="614" alt="image" src="https://github.com/user-attachments/assets/a6e72739-7c59-476e-808e-e8abdecffe1e" />
 
 > *The backend parses the uploaded data, stores it in the database, and initiates model training asynchronously.*
  
 
+<img width="975" height="549" alt="image" src="https://github.com/user-attachments/assets/985c111d-7fbb-4d20-98b1-16cd342c2a99" />
 <img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/f14a79b8-a6ab-4096-acb2-b6f6af0aa53a" />
 
 > *Once processing is complete, the Predictions page displays the generated forecasts.*
@@ -576,6 +584,8 @@ Two criteria are not fully met:
  
 Data persistence is fully implemented. After a file passes validation, the API uses SQLAlchemy bulk inserts to write all valid records into the corresponding PostgreSQL tables (`SalesTransaction`, `InventorySnapshot`, and `Prediction`). The entire write operation is performed in a single transaction, which prevents partial writes and ensures data consistency. Previously uploaded data is replaced only upon a new successful validation cycle, preserving integrity at all times. Persisted data is accessible in subsequent sessions through dedicated read endpoints (`/api/sales`, `/api/inventory`, `/api/predictions`), eliminating the need for the user to re-upload files between sessions.
  
+![Database Schema — ERD Diagram](image9.png)
+> *Entity-Relationship diagram showing the database structure used to persist sales, inventory, and prediction data.*
  
 <img width="975" height="742" alt="image" src="https://github.com/user-attachments/assets/4cc81bde-8dad-434b-9990-22970a14568e" />
 
@@ -612,11 +622,10 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 - **Missing failure notifications:** When a SKU cannot be forecasted (e.g., due to insufficient data), no user-facing notification is generated. The user is not informed which SKUs were excluded from the forecast.
  
-<img width="884" height="843" alt="image" src="https://github.com/user-attachments/assets/a94e0dfe-76b0-4b10-b365-ca1e8735d23b" />
-> *Backend code showing the Prophet-based model*
+![Predictions Pipeline — Per-SKU Forecasts](image13.png)
+> *Backend code showing the Prophet-based forecasting pipeline, demonstrating per-SKU processing and the 90-day horizon logic.*
  
-<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/6476ad4d-ffd5-407a-8476-5d6dc8b0e443" />
-
+![Predictions Dashboard](image14.png)
 > *The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate.*
  
 ---
@@ -638,16 +647,13 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
  
-<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/0f175c52-fdb1-4157-a28e-2b02e2a6f91e" />
-
+![Dashboard Chart — Aggregated View](image15.png)
 > *The main dashboard showing an aggregated demand forecast chart across all SKUs over the 90-day horizon.*
  
-<img width="1908" height="1036" alt="image" src="https://github.com/user-attachments/assets/94dcbe3f-0f33-466f-9eb1-c3078bbdefe7" />
-
+![Predictions Page — All SKUs Chart](image16.png)
 > *The Predictions page displaying the combined chart for all SKUs, including historical sales and model forecasts.*
  
-<img width="1908" height="1032" alt="image" src="https://github.com/user-attachments/assets/4b3476d0-994e-4aa5-8098-776b097cef51" />
-
+![Predictions Page — Per-SKU Chart](image17.png)
 > *The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
  
 ---
@@ -677,8 +683,7 @@ The Inventory page is partially implemented. The current version renders a respo
  
 These features are planned and will be implemented in **Sprint 2** as part of the inventory analysis module.
  
-<img width="1903" height="1030" alt="image" src="https://github.com/user-attachments/assets/f4a29333-fd85-48c1-aec9-32ca1bfcef6c" />> 
-
+![Inventory Table — Current Implementation](image18.png)
 > *The Inventory page showing all SKUs with current stock levels, real-time SKU filtering, and a responsive desktop layout. Forecasted demand column and highlight logic are not yet present.*
  
 ---
