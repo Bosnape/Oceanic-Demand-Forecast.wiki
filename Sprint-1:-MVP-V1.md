@@ -688,7 +688,7 @@ These features are planned and will be implemented in **Sprint 2** as part of th
  
 ---
  
-## Technical Management — Development Tools
+## 4.3 Technical Management — Development Tools
  
 ### Git & Version Control
  
@@ -729,9 +729,6 @@ The repository reflects the complete, deployable state of the Sprint 1 deliverab
 **3 of 6 user stories were fully implemented.** The remaining 3 are partially implemented, with specific gaps documented above and planned for resolution in Sprint 2.
 
 
-## 4.3 Technical Development Management
-
-*Description of how Git and other development tools were used throughout the sprint. Notes on repository structure, branch usage, pull requests, and any relevant technical decisions made during development.*
 
 # 5. Sprint Development
 
