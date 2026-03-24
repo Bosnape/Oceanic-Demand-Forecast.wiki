@@ -569,7 +569,7 @@ The file upload feature was successfully implemented. The application provides a
  
 The core data validation logic is functional. When a user uploads a file that is missing required columns (SKU, date, quantity, or sales), the system correctly rejects it and displays an appropriate error message. Missing values in required fields are handled during the data ingestion step by dropping affected rows, and any remaining NaN values in numeric columns are imputed with zero during model training. The validated dataset is automatically forwarded to the forecasting pipeline without any manual intervention.
  
-One criteria is not fully met:
+One criterion is not fully met:
  
 - **Row impact summary:** While missing values are handled internally, the frontend does not inform the user how many rows were dropped or modified during the validation step.
  
