@@ -508,6 +508,55 @@ Execution commands are included using nbQA to maintain static analysis consisten
 
 A strict configuration was applied using Black (default 88-character line limit). Flake8 is executed to flag critical import errors and style deviations, specifically targeting naming convention enforcement to ensure a clean and professional codebase prior to every delivery.
 
+## How to Use the Tools
+
+### 1. Manual Execution (Google Colab / Terminal)
+
+#### Step 1: Install Dependencies
+
+Before anything else, install the project dependencies:
+
+`pip install -r requirements.txt`
+
+#### Step 2: Install the Black Formatter Extension (VS Code)
+
+1. Open Visual Studio Code  
+2. Go to the Extensions panel (left sidebar or press `Ctrl + Shift + X`)  
+3. In the search bar, type **Black Formatter**  
+4. Install the extension published by **Microsoft**
+
+#### Step 3: Run Static Analysis and Formatting
+
+To run the tools across the repository, execute the following commands in your terminal or inside a notebook cell:
+
+**Automatic formatting (aesthetic correction):**
+
+`nbqa black .`
+
+**Check naming standards and logical errors:**
+
+`nbqa flake8 . --ignore=E402,E203`
+
+---
+
+### 2. Live Operation (Visual Studio Code)
+
+To maximize efficiency and ensure continuous compliance, the project relies on automatic correction during local development.
+
+By installing the official **Black Formatter** extension in VS Code and enabling the **Format On Save** setting, the code is automatically analyzed and reformatted every time a developer saves a file (`Ctrl + S`).
+
+---
+
+### Live Operation Demonstration
+
+When a poorly structured or messy file is saved, **Black** instantly reorganizes:
+
+- Spacing  
+- Line breaks  
+- Indentation  
+
+This ensures the code always meets the project's strict quality and style standards without requiring manual intervention.
+
 ## 3.3 Extras
 
 ### Branching Strategy
