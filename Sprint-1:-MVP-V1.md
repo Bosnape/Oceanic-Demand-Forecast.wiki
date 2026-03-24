@@ -743,7 +743,7 @@ The forecast chart view is fully implemented. The Predictions dashboard provides
  
 ### Explanation
  
-The Inventory page currently renders a responsive, desktop-friendly table that lists all SKUs with the required operational fields: item ID, store, current stock, available stock, reorder point, lead time (days), unit cost, and last updated date. The view also includes a stock status badge (OK/Low/Critical) to quickly identify items that need attention but this is still pending to be developed in sprint 02 . Real-time filtering by item ID is implemented, ensuring fast lookup of specific SKUs. The layout uses responsive breakpoints to hide non-critical columns on smaller widths while remaining fully readable on desktop.
+The Inventory page currently renders a responsive, desktop-friendly table that lists all SKUs with the required operational fields: item ID, store, current stock, available stock, reorder point, lead time (days), unit cost, and last updated date. The view also includes a stock status badge (OK/Low/Critical) to quickly identify items that need attention, but this is still pending to be developed in sprint 02 . Real-time filtering by item ID is implemented, ensuring fast lookup of specific SKUs. 
  
 
 | Order | Description | Result |
@@ -785,7 +785,7 @@ The team made use of **GitHub** to manage source code versioning and facilitate 
 - **Commits** were written with clear, descriptive messages to document the development progress.
 - **Pull Requests** and **merge reviews** were used to consolidate work and validate changes before they reached the main branch.
  
-> **Note:** No formal branching strategy convention (e.g., Gitflow or trunk-based development) was applied during Sprint 1. A standardized branching convention is planned for adoption starting in Sprint 2.
+> **Note:** No formal branching strategy convention (Gitflow or trunk-based development) was applied during Sprint 1. A standardized branching convention is planned for adoption starting in Sprint 2.
  
 ---
  
@@ -801,21 +801,6 @@ The repository reflects the complete, deployable state of the Sprint 1 deliverab
  
 ---
  
-## Sprint 1 Summary
- 
-| User Story | Description | Status |
-|---|---|---|
-| US-01 | File Upload | ✅ Implemented |
-| US-02 | Data Validation | ⚠️ Partially Implemented |
-| US-03 | Data Persistence | ✅ Implemented |
-| US-04 | Demand Prediction | ⚠️ Partially Implemented |
-| US-05 | Forecast Chart View | ✅ Implemented |
-| US-06 | Inventory Table View | ⚠️ Partially Implemented |
- 
-**3 of 6 user stories were fully implemented.** The remaining 3 are partially implemented, with specific gaps documented above and planned for resolution in Sprint 2.
-
-
-
 # 5. Sprint Development
 
 ## 5.1 Repository and Backlog
