@@ -576,8 +576,6 @@ Two criteria are not fully met:
  
 Data persistence is fully implemented. After a file passes validation, the API uses SQLAlchemy bulk inserts to write all valid records into the corresponding PostgreSQL tables (`SalesTransaction`, `InventorySnapshot`, and `Prediction`). The entire write operation is performed in a single transaction, which prevents partial writes and ensures data consistency. Previously uploaded data is replaced only upon a new successful validation cycle, preserving integrity at all times. Persisted data is accessible in subsequent sessions through dedicated read endpoints (`/api/sales`, `/api/inventory`, `/api/predictions`), eliminating the need for the user to re-upload files between sessions.
  
-![Database Schema — ERD Diagram](image9.png)
-> *Entity-Relationship diagram showing the database structure used to persist sales, inventory, and prediction data.*
  
 <img width="975" height="742" alt="image" src="https://github.com/user-attachments/assets/4cc81bde-8dad-434b-9990-22970a14568e" />
 
@@ -614,10 +612,11 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 - **Missing failure notifications:** When a SKU cannot be forecasted (e.g., due to insufficient data), no user-facing notification is generated. The user is not informed which SKUs were excluded from the forecast.
  
-![Predictions Pipeline — Per-SKU Forecasts](image13.png)
-> *Backend code showing the Prophet-based forecasting pipeline, demonstrating per-SKU processing and the 90-day horizon logic.*
+<img width="884" height="843" alt="image" src="https://github.com/user-attachments/assets/a94e0dfe-76b0-4b10-b365-ca1e8735d23b" />
+> *Backend code showing the Prophet-based model*
  
-![Predictions Dashboard](image14.png)
+<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/6476ad4d-ffd5-407a-8476-5d6dc8b0e443" />
+
 > *The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate.*
  
 ---
@@ -639,13 +638,16 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
  
-![Dashboard Chart — Aggregated View](image15.png)
+<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/0f175c52-fdb1-4157-a28e-2b02e2a6f91e" />
+
 > *The main dashboard showing an aggregated demand forecast chart across all SKUs over the 90-day horizon.*
  
-![Predictions Page — All SKUs Chart](image16.png)
+<img width="1908" height="1036" alt="image" src="https://github.com/user-attachments/assets/94dcbe3f-0f33-466f-9eb1-c3078bbdefe7" />
+
 > *The Predictions page displaying the combined chart for all SKUs, including historical sales and model forecasts.*
  
-![Predictions Page — Per-SKU Chart](image17.png)
+<img width="1908" height="1032" alt="image" src="https://github.com/user-attachments/assets/4b3476d0-994e-4aa5-8098-776b097cef51" />
+
 > *The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
  
 ---
@@ -675,7 +677,8 @@ The Inventory page is partially implemented. The current version renders a respo
  
 These features are planned and will be implemented in **Sprint 2** as part of the inventory analysis module.
  
-![Inventory Table — Current Implementation](image18.png)
+<img width="1903" height="1030" alt="image" src="https://github.com/user-attachments/assets/f4a29333-fd85-48c1-aec9-32ca1bfcef6c" />> 
+
 > *The Inventory page showing all SKUs with current stock levels, real-time SKU filtering, and a responsive desktop layout. Forecasted demand column and highlight logic are not yet present.*
  
 ---
