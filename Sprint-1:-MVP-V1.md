@@ -743,15 +743,37 @@ The forecast chart view is fully implemented. The Predictions dashboard provides
  
 ### Explanation
  
-The Inventory page currently renders a responsive, desktop-friendly table that lists all SKUs with the required operational fields: item ID, store, current stock, available stock, reorder point, lead time (days), unit cost, and last updated date. The view also includes a stock status badge (OK/Low/Critical) to quickly identify items that need attention . Real-time filtering by item ID is implemented via a search input that filters rows as the user types, ensuring fast lookup of specific SKUs. The layout uses responsive breakpoints to hide non-critical columns on smaller widths while remaining fully readable on desktop.
+The Inventory page currently renders a responsive, desktop-friendly table that lists all SKUs with the required operational fields: item ID, store, current stock, available stock, reorder point, lead time (days), unit cost, and last updated date. The view also includes a stock status badge (OK/Low/Critical) to quickly identify items that need attention but this is still pending to be developed in sprint 02 . Real-time filtering by item ID is implemented, ensuring fast lookup of specific SKUs. The layout uses responsive breakpoints to hide non-critical columns on smaller widths while remaining fully readable on desktop.
  
 
 | Order | Description | Result |
 |:-----:|:------------|:------:|
-| 1 | The Inventory page displaying all SKUs with operational fields such as item ID, store, inventory on hand, available stock, reorder point, lead time, unit cost, and last updated date. It includes real-time filtering by item ID and stock status indicators (OK/Low/Critical). | <img src="https://github.com/user-attachments/assets/4881d5fb-bafc-47b7-9be8-6f07a1965b51" width="1000"/> |
+| 1 | The Inventory page displaying all SKUs with operational fields such as item ID, store, inventory on hand, available stock, reorder point, lead time, unit cost, and last updated date. | <img src="https://github.com/user-attachments/assets/4881d5fb-bafc-47b7-9be8-6f07a1965b51" width="1000"/> |
  
 ---
  
+## US-07 — Executive Dashboard View
+ 
+> **As a business owner, I want to see a dashboard summarizing sales, inventory, and demand forecasts so that I can monitor business status and make informed decisions in one place.**
+ 
+### Acceptance Criteria
+ 
+- [x] The dashboard displays four KPI cards: current month sales, total units in stock, forecasted SKUs, and active alerts.
+- [x] The dashboard displays a “Top 5 SKUs by forecasted demand” chart and a “Top 8 SKUs by current stock” chart.
+- [x] The dashboard displays an inventory alerts table and a sales distribution by category chart.
+- [x] Sections with no data display guidance messages prompting users to upload the required files.
+ 
+### Implementation Status: ✅ Implemented
+ 
+### Explanation
+ 
+The dashboard provides a complete business overview through key components:
+ 
+- **KPI Cards:** The `KpiCardsGrid` component displays four key metrics: current month sales, total stock units, forecasted SKUs, and active alerts.
+- **Top SKUs Charts:** `SalesForecastChart` shows the top 5 SKUs by forecasted demand (based on 90-day predictions), while `InventoryChart` displays the top 8 SKUs by current stock vs reorder point.
+- **Alerts & Distribution:** `AlertsTable` lists inventory alerts (critical, low, excess), and `CategoryDistributionChart` visualizes sales distribution by category (Only the table is displayed; data will be shown in sprint02).
+- **No Data Handling:** Each section shows clear guidance messages (e.g., prompting users to upload sales or inventory data) when no data is available.
+
 ## 4.3 Technical Management — Development Tools
  
 ### Git & Version Control
