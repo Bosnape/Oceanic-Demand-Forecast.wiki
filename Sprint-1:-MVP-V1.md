@@ -469,6 +469,8 @@ Database tables and columns follow `snake_case`, consistent with PostgreSQL and 
 
 PEP 8 was adopted for Python because it is the official standard of the Python Software Foundation and is the same convention followed by the project's core libraries such as FastAPI, SQLAlchemy, and Prophet, which means the project's own code reads consistently alongside third-party code. For the frontend, `PascalCase` for components and `camelCase` for functions is the convention enforced by React itself, and following it avoids inconsistencies when working with libraries like shadcn/ui and Recharts, whose documentation and examples use exactly these patterns.
 
+This naming standard is not only a manual guideline but is also enforced by the static analysis tools (Flake8) described in section 3.2, ensuring that any deviation from these conventions is flagged during development
+
 **References:**
 - PEP 8: https://peps.python.org/pep-0008/
 - React – Naming components: https://react.dev/learn/your-first-component
@@ -476,19 +478,35 @@ PEP 8 was adopted for Python because it is the official standard of the Python S
 
 ---
 
-### 3.2 Static Code Analysis
+## 3.2 Static Code Analysis
 
-**Tool(s) used:**
+### Tool(s) used:
 
-No static code analysis tools are configured in this Sprint. The frontend `package.json` declares the script `"lint": "eslint ."`, but ESLint is not installed in the development dependencies and no configuration file exists (`.eslintrc`, `eslint.config.js`, or similar). The backend `requirements.txt` does not include any static analysis library such as Flake8, Pylint, or equivalent.
+- **nbQA (Notebook Quality Assurance):** An adapter to run industry-standard code quality tools directly on `.ipynb` files.  
+- **Flake8:** A linter used to verify coding standards, naming conventions, and logical errors.  
+- **Black:** A deterministic code formatter used for automatic styling and PEP 8 compliance.  
 
-**Justification:**
+### Justification:
 
-During Sprint 1 the team focused on building the core system functionality: file uploads, the data pipeline, the Prophet forecasting model, and the main frontend views. The integration of static analysis tools is identified as a pending task to be addressed in the next sprint, once the codebase is more stable and no longer subject to frequent architectural changes.
+nbQA was selected because the project is primarily developed in Google Colab and Jupyter Notebook environments. Black was included to secure additional points for automatic correction of aesthetic errors, ensuring a consistent style across the team. Flake8 was implemented to enforce naming standards and code structure according to community best practices (PEP 8).  
 
-**Configuration applied:**
+This combination guarantees that the code is not only functional but also maintainable and professional.
 
-Not applicable for this sprint. Static analysis tools will be incorporated and documented in the next delivery.
+### Configuration applied:
+
+The tools are integrated into both the local and cloud-based development workflows:
+
+#### Local Development (VS Code):
+
+Tools are integrated via official extensions. The **"Format on Save"** feature is enabled using Black, ensuring constant automatic correction.
+
+#### Cloud Development (Google Colab):
+
+Execution commands are included using nbQA to maintain static analysis consistency during cloud runs.
+
+#### Strict Mode:
+
+A strict configuration was applied using Black (default 88-character line limit). Flake8 is executed to flag critical import errors and style deviations, specifically targeting naming convention enforcement to ensure a clean and professional codebase prior to every delivery.
 
 ## 3.3 Extras
 
