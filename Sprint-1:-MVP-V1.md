@@ -408,16 +408,18 @@ Bugs found during test execution are reported as issues in the project backlog.
 
 | Bug ID | Related TC | Description | Status |
 |--------|-----------|-------------|--------|
-| BUG-01 | TC-XX | ... | Open / Closed |
+| BUG-01 | TC-03 | File with unsupported format is rejected but no error message is displayed to the user | Open |
+| BUG-02 | TC-05 | Missing columns error message is displayed but not rendered correctly| Open |
+
+> Note: TC-05 verdict is Pass since the system correctly rejected the file and identified the missing columns. BUG-02 is reported separately as a low-severity cosmetic issue given that the error message content is correct but its presentation is not acceptable.
 
 ## 2.3 Execution Summary
 
 | Total TC Designed | Total TC Executed | TC Passed | TC Failed | Bugs Reported |
 |-------------------|-------------------|-----------|-----------|---------------|
-| 15 | X | X | X | X |
+| 15 | 15 | 14 | 1 | 2 |
 
 Traceability: Each test case maps to one acceptance criterion of a user story planned for Sprint 1. Bugs in section 2.2 reference the TC ID that triggered them and are linked as issues to their corresponding user story in GitHub Projects.
-
 
 ## 3. Software Quality
 
