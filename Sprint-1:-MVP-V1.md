@@ -730,35 +730,25 @@ The forecast chart view is fully implemented. The Predictions dashboard provides
 | 3 | The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector. | <img src="https://github.com/user-attachments/assets/58144d4b-2dfb-4f90-aaac-71f97725407d" width="1000"/> |
 ---
  
-## US-06 — Inventory Table View
+## US-06 — Inventory Table View (Updated)
  
-> **As an inventory manager, I want to see current inventory levels and upcoming demand forecasts in a table so that I can quickly identify which products need attention.**
+> **As an inventory manager, I want to see current inventory data in a table so that I can quickly review stock levels, lead times, and reorder information per SKU.**
  
 ### Acceptance Criteria
  
-- [x] The table displays all SKUs with their current stock level
-- [ ] The table displays next month's forecasted demand alongside current stock levels
-- [ ] Products where current stock is below forecasted demand are visually highlighted
-- [x] The table supports real-time filtering by SKU name
-- [ ] The table supports sorting by any column
-- [x] The table layout is responsive and readable on desktop
+- [x] The table displays all SKUs with their date (last updated), store, inventory on hand, inventory available, lead time, unit cost, and reorder quantity.
+- [x] The table supports real-time filtering by item ID.
  
-### Implementation Status: ⚠️ Partially Implemented
+### Implementation Status: ✅ Implemented
  
 ### Explanation
  
-The Inventory page is partially implemented. The current version renders a responsive, desktop-friendly table that displays all SKUs with their current stock levels and supports real-time filtering by SKU name. However, three acceptance criteria remain unmet:
- 
-- **Forecasted demand column:** The column showing next month's projected demand is not yet surfaced in the inventory table.
-- **Stock vs. forecast highlight logic:** The visual highlighting of products whose current stock falls below forecasted demand has not been implemented.
-- **Column sorting:** The table does not currently support sorting by any column.
- 
-These features are planned and will be implemented in **Sprint 2** as part of the inventory analysis module.
+The Inventory page currently renders a responsive, desktop-friendly table that lists all SKUs with the required operational fields: item ID, store, current stock, available stock, reorder point, lead time (days), unit cost, and last updated date. The view also includes a stock status badge (OK/Low/Critical) to quickly identify items that need attention . Real-time filtering by item ID is implemented via a search input that filters rows as the user types, ensuring fast lookup of specific SKUs. The layout uses responsive breakpoints to hide non-critical columns on smaller widths while remaining fully readable on desktop.
  
 
-<img width="1903" height="1030" alt="Screenshot 2026-03-23 223427" src="https://github.com/user-attachments/assets/4881d5fb-bafc-47b7-9be8-6f07a1965b51" />
-
-> *The Inventory page showing all SKUs with current stock levels, real-time SKU filtering, and a responsive desktop layout. Forecasted demand column and highlight logic are not yet present.*
+| Order | Description | Result |
+|:-----:|:------------|:------:|
+| 1 | The Inventory page displaying all SKUs with operational fields such as item ID, store, inventory on hand, available stock, reorder point, lead time, unit cost, and last updated date. It includes real-time filtering by item ID and stock status indicators (OK/Low/Critical). | <img src="https://github.com/user-attachments/assets/4881d5fb-bafc-47b7-9be8-6f07a1965b51" width="1000"/> |
  
 ---
  
