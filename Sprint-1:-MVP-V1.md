@@ -630,14 +630,17 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
  
-![Dashboard Chart — Aggregated View](image15.png)
+<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/b02925a9-6d0a-41df-9995-c7c6bde3d70a" />
+
 > *The main dashboard showing an aggregated demand forecast chart across all SKUs over the 90-day horizon.*
  
-![Predictions Page — All SKUs Chart](image16.png)
-> *The Predictions page displaying the combined chart for all SKUs, including historical sales and model forecasts.*
+<img width="975" height="385" alt="image" src="https://github.com/user-attachments/assets/620c38ae-a511-4397-95ed-b98618326092" />
+
+> *Combined chart for all SKUs, including historical sales and model forecasts.*
  
-![Predictions Page — Per-SKU Chart](image17.png)
-> *The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
+<img width="975" height="380" alt="image" src="https://github.com/user-attachments/assets/5a8063db-5f33-4a8f-9442-7f563785d99e" />
+
+> *Filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
  
 ---
  
@@ -666,7 +669,8 @@ The Inventory page is partially implemented. The current version renders a respo
  
 These features are planned and will be implemented in **Sprint 2** as part of the inventory analysis module.
  
-![Inventory Table — Current Implementation](image18.png)
+<img width="975" height="525" alt="image" src="https://github.com/user-attachments/assets/fc7944da-f930-4b55-b041-4614c811ba75" />
+
 > *The Inventory page showing all SKUs with current stock levels, real-time SKU filtering, and a responsive desktop layout. Forecasted demand column and highlight logic are not yet present.*
  
 ---
