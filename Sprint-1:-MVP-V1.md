@@ -112,7 +112,7 @@ Evidence:
 | 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/ef0d7a7e-0dc6-4d93-a115-85fec7b21a07" width="1000"/> |
 | 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/a972fff0-e9f6-4967-ae9b-3778a902da9d" width="1000"/> |
 
-Verdict: Fail. The file is rejected, but there is no error message displayed.
+Verdict: Fail. The file is rejected, but no error message is displayed.
 
 ---
 
@@ -169,19 +169,23 @@ Verdict: Pass. However, the error message is not being displayed correctly.
 *Given a file that has passed validation, when the upload cycle completes, then the data is persisted and visible in the UI.*
 
 Steps:
-1. Upload a valid file and confirm validation passes
-2. Navigate to the appropriate page based on the uploaded file
+1. Upload valid sales and inventory data files
+2. Wait for the upload cycle to complete
+2. Navigate to the inventory page
+4. Navigate to the predictions page (where sales data is displayed)
+5. Check persisted data in the database (PostgreSQL)
 
 Expected Result: Data stored and visible in the UI.
 
 Evidence:
 
-| Order | Result|
-|:-----:|:-----:|
-| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/f7ddef0d-0414-4f3d-bb2f-09dec279be33" width="1000"/> |
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/1379d8c3-6ebf-48a5-b82d-e70c7167978a" width="1000"/> |
 | 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/93c89269-59b1-49c9-ab38-0574598ea48b" width="1000"/> |
-| 3 | <img alt="SS2" src="https://github.com/user-attachments/assets/217e0171-a254-43ec-adcb-46c475dd910f" width="1000"/> |
-| 4 | <img alt="SS2" src="https://github.com/user-attachments/assets/2904ba5c-5d66-4ab0-a184-e72d9d6770ac" width="1000"/> |
+| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/2904ba5c-5d66-4ab0-a184-e72d9d6770ac" width="1000"/> |
+| 4 | <img alt="SS4" src="https://github.com/user-attachments/assets/217e0171-a254-43ec-adcb-46c475dd910f" width="1000"/> |
+| 5 | <img alt="SS5" src="https://github.com/user-attachments/assets/f7ddef0d-0414-4f3d-bb2f-09dec279be33" width="1000"/> |
 
 Verdict: Pass
 
@@ -193,15 +197,23 @@ Verdict: Pass
 
 Steps:
 1. Ensure data was previously uploaded and stored in a prior session
-2. Log in and navigate to the inventory table without uploading any new file
+2. Run the frontend and backend servers
+3. Log in to the website
+4. Navigate to the inventory and predictions page without uploading any new files
 
 Expected Result: Previously stored data displayed correctly.
 
 Evidence:
 
-![TC-07 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/368ae661-b812-4ee7-a0f7-3bd2c0704682" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/0f83acfd-5d3a-47ad-805c-882eb0968d6e" width="1000"/> |
+| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/e54411c8-eab2-4b35-95e6-27002fcb7c3a" width="1000"/> |
+| 4 | <img alt="SS4" src="https://github.com/user-attachments/assets/93c89269-59b1-49c9-ab38-0574598ea48b" width="1000"/> |
+| 5 | <img alt="SS5" src="https://github.com/user-attachments/assets/2904ba5c-5d66-4ab0-a184-e72d9d6770ac" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
@@ -209,20 +221,24 @@ Verdict: Pass / Fail
 
 **TC-08 — Auto-generate predictions after successful upload**
 
-*Given a file that passes validation and contains sufficient sales records, when the upload cycle completes, then the system automatically generates predictions and they are accessible on the dashboard.*
+*Given a file that passes validation and contains sufficient sales records, when the upload cycle completes, then the system automatically generates predictions and they are accessible on the dashboard and predictions page.*
 
 Steps:
 1. Upload a valid file with sufficient sales records
-2. Wait for the upload and validation cycle to complete
-3. Navigate to the dashboard
+2. Wait for the upload, validation, and processing cycle to complete
+3. Navigate to the dashboard and predictions page
 
-Expected Result: Predictions generated and visible on dashboard without manual intervention.
+Expected Result: Predictions generated and visible on the dashboard and predictions page without manual intervention.
 
 Evidence:
 
-![TC-08 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/213785a0-9259-49d3-ad7b-71531870e54d" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/8b27e034-f00c-4d59-93d8-e431fc8e373b" width="1000"/> |
+| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/dad99981-3a40-4b3b-a4ec-65e509ed7321" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
@@ -238,9 +254,13 @@ Expected Result: Warning message displayed, no broken state.
 
 Evidence:
 
-![TC-09 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/b6918be6-89f8-4245-9db2-d8a1ae99248d" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/a4e1ce61-e5c0-49b8-b9c6-86f16e4d6333" width="1000"/> |
+| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/632993b2-e8c1-47bc-9d21-a126ac8c3a31" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass. However, the warning/error message is not explicit about what caused the problem when generating predictions.
 
 ---
 
@@ -259,9 +279,13 @@ Expected Result: Line chart rendered with correct data for selected SKU.
 
 Evidence:
 
-![TC-10 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/ef9f6fbd-e802-4afa-9a47-66f699079cd5" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/5335e8f0-a93a-4075-ad11-30977311c5ba" width="1000"/> |
+| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/c46afb93-b9d6-4e63-b719-d9de91e32002" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
