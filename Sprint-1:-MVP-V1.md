@@ -455,11 +455,257 @@ Not applicable for this sprint. Static analysis tools will be incorporated and d
 
 ## 4.1 Sprint Goal
 
-*Sprint 1 goal statement.*
+Deliver an end‑to‑end MVP that ingests sales and inventory data, validates and stores it in the database, automatically generates 90‑day SKU‑level demand forecasts, and exposes these results through interactive dashboard views (forecast chart and inventory table) so analysts and business users can explore data and predictions without manual configuration. 
 
-## 4.2 Functional Compliance
+## 4.2 Sprint 1 — Functional Compliance Report
+ 
+## Introduction
+ 
+This section summarizes the planned functionalities for **Sprint 1** of the MVP, evaluates the implementation status of each user story against its acceptance criteria, and reviews how development tools were used throughout the sprint. The MVP 1 focuses on building a demand forecasting platform that allows data analysts and business users to upload sales and inventory data, automatically validate it, persist it, generate predictions using a time-series model (Prophet), and visualize the results through an interactive dashboard and charts.
+ 
+---
+ 
+## Sprint 1 User Stories Overview
+ 
+![Sprint 1 User Stories Table](
+<img width="1894" height="340" alt="image" src="https://github.com/user-attachments/assets/0762d5b1-9f56-4b2d-952e-627b02fdedd9" />
+> *Overview table of all User Stories planned for Sprint 1, including their IDs, descriptions, and status.*
+ 
+---
+ 
+## US-01 — File Upload
+ 
+> **As a data analyst, I want to upload historical data files in CSV or Excel format so that the system can process and store them for prediction generation.**
+ 
+### Acceptance Criteria
+ 
+- [x] The system accepts both `.csv` and `.xlsx` file formats
+- [x] Uploaded data is correctly parsed and stored in the database
+- [x] The system returns a confirmation with the number of rows and columns successfully processed
+- [x] The system restricts file selection to supported formats (`.csv`, `.xlsx`, `.xls`) and displays a clear error message if the file is unsupported or empty
+ 
+### Implementation Status: ✅ Implemented
+ 
+### Explanation
+ 
+The file upload feature was successfully implemented. The application provides a dedicated upload interface where users can submit either a **Sales file** or an **Inventory file** in CSV or Excel format. Once a file is selected, the backend immediately begins parsing and processing the data, storing it in the database and initiating model training — all in the background, allowing the user to continue navigating the application without interruption. Upon completion of the processing pipeline, predictions become available on the Predictions page.
+ 
 
-*Description of which user stories planned for Sprint 1 were implemented and whether they were completed correctly in the MVP.*
+<img width="975" height="522" alt="image" src="https://github.com/user-attachments/assets/7014d262-bb2e-4f80-98bc-df4f5e9705f8" />
+
+> *The upload section of the application, where users can select and submit a Sales or Inventory file.*
+ 
+
+<img width="975" height="575" alt="image" src="https://github.com/user-attachments/assets/2e472630-d89c-4e47-9ad6-675b5b8d9981" />
+<img width="975" height="614" alt="image" src="https://github.com/user-attachments/assets/5ea8cc8a-37c2-4c40-a86e-0d0331db9288" />
+
+> *After a file is selected, the system displays the upload state and begins background processing.*
+ 
+
+<img width="975" height="614" alt="image" src="https://github.com/user-attachments/assets/a6e72739-7c59-476e-808e-e8abdecffe1e" />
+
+> *The backend parses the uploaded data, stores it in the database, and initiates model training asynchronously.*
+ 
+
+<img width="975" height="549" alt="image" src="https://github.com/user-attachments/assets/985c111d-7fbb-4d20-98b1-16cd342c2a99" />
+<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/f14a79b8-a6ab-4096-acb2-b6f6af0aa53a" />
+
+> *Once processing is complete, the Predictions page displays the generated forecasts.*
+ 
+
+<img width="975" height="527" alt="image" src="https://github.com/user-attachments/assets/8883a111-3955-4559-b3c2-385d6a67e677" />
+
+> *Detailed prediction results after a successful sales file upload.*
+ 
+
+---
+ 
+## US-02 — Data Validation
+ 
+> **As a data analyst, I want the system to automatically validate uploaded data so that only clean and complete data is used for predictions.**
+ 
+### Acceptance Criteria
+ 
+- [x] The system checks for required columns (SKU, date, quantity, sales) and rejects files where they are missing
+- [ ] Rows with incorrect data types or unparseable date formats are flagged and reported to the user
+- [x] Missing values are handled according to defined rules (filled or dropped) — **however**, the frontend does not currently display how many rows were affected
+- [x] Validated data is automatically passed to the model for processing without manual intervention
+ 
+### Implementation Status: ⚠️ Partially Implemented
+ 
+### Explanation
+ 
+The core data validation logic is functional. When a user uploads a file that is missing required columns (SKU, date, quantity, or sales), the system correctly rejects it and displays an appropriate error message. Missing values in required fields are handled during the data ingestion step by dropping affected rows, and any remaining NaN values in numeric columns are imputed with zero during model training. The validated dataset is automatically forwarded to the forecasting pipeline without any manual intervention.
+ 
+Two criteria are not fully met:
+ 
+- **Date format validation:** Rows containing incorrectly formatted or unparseable dates are not currently flagged or rejected; the system accepts them without notifying the user of the issue.
+- **Row impact summary:** While missing values are handled internally, the frontend does not inform the user how many rows were dropped or modified during the validation step.
+ 
+
+<img width="975" height="521" alt="image" src="https://github.com/user-attachments/assets/64dc7299-3e11-46ed-9ad0-7a14df90c12c" />
+
+> *Error message displayed when the uploaded file does not contain the required columns (SKU, date, quantity, sales).*
+ 
+---
+ 
+## US-03 — Data Persistence
+ 
+> **As a data analyst, I want validated data to be persisted in the database so that it can be reused across sessions without re-uploading.**
+ 
+### Acceptance Criteria
+ 
+- [x] Validated data is stored in the database after a successful upload and validation cycle
+- [x] Stored data can be retrieved correctly in subsequent sessions
+- [x] No data loss occurs during the storage process
+ 
+### Implementation Status: ✅ Implemented
+ 
+### Explanation
+ 
+Data persistence is fully implemented. After a file passes validation, the API uses SQLAlchemy bulk inserts to write all valid records into the corresponding PostgreSQL tables (`SalesTransaction`, `InventorySnapshot`, and `Prediction`). The entire write operation is performed in a single transaction, which prevents partial writes and ensures data consistency. Previously uploaded data is replaced only upon a new successful validation cycle, preserving integrity at all times. Persisted data is accessible in subsequent sessions through dedicated read endpoints (`/api/sales`, `/api/inventory`, `/api/predictions`), eliminating the need for the user to re-upload files between sessions.
+ 
+![Database Schema — ERD Diagram](image9.png)
+> *Entity-Relationship diagram showing the database structure used to persist sales, inventory, and prediction data.*
+ 
+![Database Models Overview](image10.png)
+> *Overview of the SQLAlchemy models used to define and manage the database tables.*
+ 
+![Database Creation Script](image11.png)
+> *Script responsible for initializing and creating the PostgreSQL database schema.*
+ 
+![Model Definitions — Code Examples](image12.png)
+> *Code examples illustrating the SQLAlchemy model definitions for SalesTransaction, InventorySnapshot, and Prediction.*
+ 
+---
+ 
+## US-04 — Demand Prediction
+ 
+> **As a data analyst, I want the system to automatically generate demand predictions after data is uploaded so that I can access forecasts without manual configuration.**
+ 
+### Acceptance Criteria
+ 
+- [x] The system triggers the prediction model automatically after a successful data upload and validation
+- [x] Predictions are generated per SKU with a 90-day horizon, grouped by month
+- [x] Results are stored and accessible through the dashboard once the process completes
+- [ ] The system handles SKUs with limited historical data without crashing, and notifies the user if a SKU could not be forecasted
+ 
+### Implementation Status: ⚠️ Partially Implemented
+ 
+### Explanation
+ 
+The demand prediction functionality is largely implemented. Immediately after a successful sales file upload and validation, the system automatically triggers a **Prophet-based** forecasting pipeline. The backend generates per-SKU demand forecasts covering a **90-day horizon** and stores the results in the `Prediction` table. These forecasts are then surfaced on the frontend predictions dashboard via the API.
+ 
+The training loop is robust to SKUs with limited or problematic historical data — failing SKUs are skipped without crashing the pipeline. However, one acceptance criterion is not yet met:
+ 
+- **Missing failure notifications:** When a SKU cannot be forecasted (e.g., due to insufficient data), no user-facing notification is generated. The user is not informed which SKUs were excluded from the forecast.
+ 
+![Predictions Pipeline — Per-SKU Forecasts](image13.png)
+> *Backend code showing the Prophet-based forecasting pipeline, demonstrating per-SKU processing and the 90-day horizon logic.*
+ 
+![Predictions Dashboard](image14.png)
+> *The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate.*
+ 
+---
+ 
+## US-05 — Forecast Chart View
+ 
+> **As a business owner, I want to visualize demand predictions in interactive charts so that I can identify trends and anticipate future sales performance.**
+ 
+### Acceptance Criteria
+ 
+- [x] The dashboard displays a line chart showing forecasted demand over the 90-day horizon
+- [x] The user can select a specific SKU from a dropdown and the chart updates accordingly
+- [x] The X-axis shows dates and the Y-axis shows forecasted quantity
+- [x] The chart displays a "No data available" message if no forecast exists for the selected SKU
+ 
+### Implementation Status: ✅ Implemented
+ 
+### Explanation
+ 
+The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
+ 
+![Dashboard Chart — Aggregated View](image15.png)
+> *The main dashboard showing an aggregated demand forecast chart across all SKUs over the 90-day horizon.*
+ 
+![Predictions Page — All SKUs Chart](image16.png)
+> *The Predictions page displaying the combined chart for all SKUs, including historical sales and model forecasts.*
+ 
+![Predictions Page — Per-SKU Chart](image17.png)
+> *The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
+ 
+---
+ 
+## US-06 — Inventory Table View
+ 
+> **As an inventory manager, I want to see current inventory levels and upcoming demand forecasts in a table so that I can quickly identify which products need attention.**
+ 
+### Acceptance Criteria
+ 
+- [x] The table displays all SKUs with their current stock level
+- [ ] The table displays next month's forecasted demand alongside current stock levels
+- [ ] Products where current stock is below forecasted demand are visually highlighted
+- [x] The table supports real-time filtering by SKU name
+- [ ] The table supports sorting by any column
+- [x] The table layout is responsive and readable on desktop
+ 
+### Implementation Status: ⚠️ Partially Implemented
+ 
+### Explanation
+ 
+The Inventory page is partially implemented. The current version renders a responsive, desktop-friendly table that displays all SKUs with their current stock levels and supports real-time filtering by SKU name. However, three acceptance criteria remain unmet:
+ 
+- **Forecasted demand column:** The column showing next month's projected demand is not yet surfaced in the inventory table.
+- **Stock vs. forecast highlight logic:** The visual highlighting of products whose current stock falls below forecasted demand has not been implemented.
+- **Column sorting:** The table does not currently support sorting by any column.
+ 
+These features are planned and will be implemented in **Sprint 2** as part of the inventory analysis module.
+ 
+![Inventory Table — Current Implementation](image18.png)
+> *The Inventory page showing all SKUs with current stock levels, real-time SKU filtering, and a responsive desktop layout. Forecasted demand column and highlight logic are not yet present.*
+ 
+---
+ 
+## Technical Management — Development Tools
+ 
+### Git & Version Control
+ 
+The team made use of **GitHub** to manage source code versioning and facilitate parallel development throughout Sprint 1. The workflow followed these practices:
+ 
+- **Feature branches** were used to separate backend and frontend development, allowing both workstreams to proceed simultaneously without conflicts.
+- A dedicated **full-stack integration branch** was used to merge both streams before a final Pull Request to `main`.
+- **Commits** were written with clear, descriptive messages to document the development progress.
+- **Pull Requests** and **merge reviews** were used to consolidate work and validate changes before they reached the main branch.
+ 
+> **Note:** No formal branching strategy convention (e.g., Gitflow or trunk-based development) was applied during Sprint 1. A standardized branching convention is planned for adoption starting in Sprint 2.
+ 
+---
+ 
+## MVP Code Completeness
+ 
+All source code corresponding to the Sprint 1 MVP is consolidated in the **`main` branch** of the repository. This includes:
+ 
+- The backend API (data ingestion, validation, persistence, and prediction pipeline)
+- The frontend application (upload interface, dashboard, predictions page, and inventory table)
+- Database schema and model definitions
+ 
+The repository reflects the complete, deployable state of the Sprint 1 deliverable.
+ 
+---
+ 
+## Sprint 1 Summary
+ 
+| User Story | Description | Status |
+|---|---|---|
+| US-01 | File Upload | ✅ Implemented |
+| US-02 | Data Validation | ⚠️ Partially Implemented |
+| US-03 | Data Persistence | ✅ Implemented |
+| US-04 | Demand Prediction | ⚠️ Partially Implemented |
+| US-05 | Forecast Chart View | ✅ Implemented |
+| US-06 | Inventory Table View | ⚠️ Partially Implemented |
+ 
+**3 of 6 user stories were fully implemented.** The remaining 3 are partially implemented, with specific gaps documented above and planned for resolution in Sprint 2.
+
 
 ## 4.3 Technical Development Management
 
