@@ -557,6 +557,11 @@ When a poorly structured or messy file is saved, **Black** instantly reorganizes
 
 This ensures the code always meets the project's strict quality and style standards without requiring manual intervention.
 
+<img width="976" height="440" alt="image" src="https://github.com/user-attachments/assets/f69e85ef-3dc8-4c08-a94f-f03602b002d4" />
+<img width="880" height="743" alt="image" src="https://github.com/user-attachments/assets/3b013286-24fd-49a9-b703-efa60f9d7dfc" />
+
+
+
 ## 3.3 Extras
 
 ### Branching Strategy
