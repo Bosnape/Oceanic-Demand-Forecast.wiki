@@ -266,7 +266,28 @@ Verdict: Pass. However, the warning/error message is not explicit about what cau
 
 ### US-05 — Forecast Chart View
 
-**TC-10 — Render forecast chart for a SKU with predictions**
+**TC-10 — Display aggregated forecast chart by default**
+
+*Given predictions exist, when the user opens the forecast chart, then the chart displays the aggregated demand forecast across all SKUs by default.*
+
+Steps:
+1. Ensure predictions have been generated
+2. Navigate to the forecast chart page
+
+Expected result: Chart displays the aggregated demand forecast across all SKUs without any SKU selection required.
+
+Evidence:
+
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/8b27e034-f00c-4d59-93d8-e431fc8e373b" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/d4834915-c8c1-455e-8849-6955b71ddfb1" width="1000"/> |
+
+Verdict: Pass
+
+---
+
+**TC-11 — Render forecast chart for a SKU with predictions**
 
 *Given predictions exist, when the user opens the forecast chart and selects a SKU from the dropdown, then a line chart showing forecasted demand over 90 days is displayed.*
 
@@ -281,34 +302,9 @@ Evidence:
 
 | Order | Result |
 |:-----:|:------:|
-| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/ef9f6fbd-e802-4afa-9a47-66f699079cd5" width="1000"/> |
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/8b27e034-f00c-4d59-93d8-e431fc8e373b" width="1000"/> |
 | 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/5335e8f0-a93a-4075-ad11-30977311c5ba" width="1000"/> |
 | 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/c46afb93-b9d6-4e63-b719-d9de91e32002" width="1000"/> |
-
-Verdict: Pass
-
----
-
-**TC-11 — Update forecast chart when switching SKU**
-
-*Given predictions exist for multiple SKUs, when the user selects a different SKU from the dropdown, then the chart updates and displays the correct forecast data for the newly selected SKU.*
-
-Steps:
-1. Ensure predictions have been generated for at least two SKUs
-2. Navigate to the forecast chart page
-3. Select a SKU from the dropdown and note the chart data
-4. Select a different SKU from the dropdown
-
-Expected result: Chart updates and displays the correct forecast data for the newly selected SKU.
-
-Evidence:
-
-| Order | Result |
-|:-----:|:------:|
-| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/ef9f6fbd-e802-4afa-9a47-66f699079cd5" width="1000"/> |
-| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/c46afb93-b9d6-4e63-b719-d9de91e32002" width="1000"/> |
-| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/75288726-fa07-4a7e-ab54-07d0420283a5" width="1000"/> |
-| 4 | <img alt="SS4" src="https://github.com/user-attachments/assets/95d13bd6-1952-405d-9af9-589bf7823966" width="1000"/> |
 
 Verdict: Pass
 
