@@ -723,18 +723,11 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
  
-<img width="1905" height="1022" alt="OC01" src="https://github.com/user-attachments/assets/99b3ae2b-7db3-4080-8591-77e25a8b460c" />
-
-> *The main dashboard showing an aggregated demand forecast chart across all SKUs over the 90-day horizon.*
- 
-<img width="1909" height="1036" alt="OC02" src="https://github.com/user-attachments/assets/bbecfc43-bb89-4f03-967f-2f3955b17f9d" />
-
-> *The Predictions page displaying the combined chart for all SKUs, including historical sales and model forecasts.*
- 
-<img width="1909" height="1036" alt="OC03" src="https://github.com/user-attachments/assets/58144d4b-2dfb-4f90-aaac-71f97725407d" />
-
-> *The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
- 
+| Order | Description | Result |
+|:-----:|:------------|:------:|
+| 1 | The main dashboard showing an aggregated demand forecast chart across all SKUs over the 90-day horizon. | <img src="https://github.com/user-attachments/assets/99b3ae2b-7db3-4080-8591-77e25a8b460c" width="1000"/> |
+| 2 | The Predictions page displaying the combined chart for all SKUs, including historical sales and model forecasts. | <img src="https://github.com/user-attachments/assets/bbecfc43-bb89-4f03-967f-2f3955b17f9d" width="1000"/> |
+| 3 | The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector. | <img src="https://github.com/user-attachments/assets/58144d4b-2dfb-4f90-aaac-71f97725407d" width="1000"/> |
 ---
  
 ## US-06 — Inventory Table View
