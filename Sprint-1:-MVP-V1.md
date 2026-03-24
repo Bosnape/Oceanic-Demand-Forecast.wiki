@@ -621,10 +621,12 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 - **Missing failure notifications:** When a SKU cannot be forecasted (e.g., due to insufficient data), no user-facing notification is generated. The user is not informed which SKUs were excluded from the forecast.
  
-![Predictions Pipeline — Per-SKU Forecasts](image13.png)
+<img width="840" height="879" alt="image" src="https://github.com/user-attachments/assets/712ae806-7cac-48e2-9a04-842c9d0cc379" />
+
 > *Backend code showing the Prophet-based forecasting pipeline, demonstrating per-SKU processing and the 90-day horizon logic.*
  
-![Predictions Dashboard](image14.png)
+<img width="1905" height="1022" alt="Screenshot 2026-03-23 195251" src="https://github.com/user-attachments/assets/be8561c2-e365-4929-8a23-04fcf46808fa" />
+
 > *The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate.*
  
 ---
@@ -646,13 +648,16 @@ The training loop is robust to SKUs with limited or problematic historical data 
  
 The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
  
-![Dashboard Chart — Aggregated View](image15.png)
+<img width="1905" height="1022" alt="OC01" src="https://github.com/user-attachments/assets/99b3ae2b-7db3-4080-8591-77e25a8b460c" />
+
 > *The main dashboard showing an aggregated demand forecast chart across all SKUs over the 90-day horizon.*
  
-![Predictions Page — All SKUs Chart](image16.png)
+<img width="1909" height="1036" alt="OC02" src="https://github.com/user-attachments/assets/bbecfc43-bb89-4f03-967f-2f3955b17f9d" />
+
 > *The Predictions page displaying the combined chart for all SKUs, including historical sales and model forecasts.*
  
-![Predictions Page — Per-SKU Chart](image17.png)
+<img width="1909" height="1036" alt="OC03" src="https://github.com/user-attachments/assets/58144d4b-2dfb-4f90-aaac-71f97725407d" />
+
 > *The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector.*
  
 ---
@@ -682,7 +687,9 @@ The Inventory page is partially implemented. The current version renders a respo
  
 These features are planned and will be implemented in **Sprint 2** as part of the inventory analysis module.
  
-![Inventory Table — Current Implementation](image18.png)
+
+<img width="1903" height="1030" alt="Screenshot 2026-03-23 223427" src="https://github.com/user-attachments/assets/4881d5fb-bafc-47b7-9be8-6f07a1965b51" />
+
 > *The Inventory page showing all SKUs with current stock levels, real-time SKU filtering, and a responsive desktop layout. Forecasted demand column and highlight logic are not yet present.*
  
 ---
