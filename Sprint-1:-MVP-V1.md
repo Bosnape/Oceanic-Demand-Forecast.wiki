@@ -61,8 +61,8 @@ Expected Result: File accepted, confirmation shown with correct row and column c
 
 Evidence:
 
-| Order | Result|
-|:-----:|:-----:|
+| Order | Result |
+|:-----:|:------:|
 | 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/7fed72fe-03be-4288-a2cb-22405f3e67f8" width="1000"/> |
 | 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/329100c4-df7f-45c3-8050-652e5a0ac09c" width="1000"/> |
 | 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/b531e0a2-9017-421c-8171-5cdab92c419d" width="1000"/> |
@@ -84,8 +84,13 @@ Expected Result: File accepted, confirmation shown with correct row and column c
 
 Evidence:
 
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/ef0d7a7e-0dc6-4d93-a115-85fec7b21a07" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/8035f913-72dd-4a6b-976a-a1282b8faead" width="1000"/> |
+| 3 | <img alt="SS3" src="https://github.com/user-attachments/assets/b3c91c9c-645d-4cad-b596-e6cea8523ef7" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
@@ -102,9 +107,12 @@ Expected Result: File rejected, error message displayed.
 
 Evidence:
 
-![TC-03 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/ef0d7a7e-0dc6-4d93-a115-85fec7b21a07" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/a972fff0-e9f6-4967-ae9b-3778a902da9d" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Fail. The file is rejected, but there is no error message displayed.
 
 ---
 
@@ -123,9 +131,12 @@ Expected Result: Validation passes, data marked as ready for processing.
 
 Evidence:
 
-![TC-04 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/7fed72fe-03be-4288-a2cb-22405f3e67f8" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/70709aa1-99d2-47c5-8c98-4dbc1c5e61f4" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
@@ -142,9 +153,12 @@ Expected Result: File rejected, missing columns listed in error message.
 
 Evidence:
 
-![TC-05 screenshot](#)
+| Order | Result |
+|:-----:|:------:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/7fed72fe-03be-4288-a2cb-22405f3e67f8" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/7ed49677-5245-4557-afa5-54559d7b410f" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass. However, the error message is not being displayed correctly.
 
 ---
 
@@ -152,19 +166,24 @@ Verdict: Pass / Fail
 
 **TC-06 — Persist validated data after upload**
 
-*Given a file that has passed validation, when the upload cycle completes, then the data is persisted and visible in the dashboard or inventory table.*
+*Given a file that has passed validation, when the upload cycle completes, then the data is persisted and visible in the UI.*
 
 Steps:
 1. Upload a valid file and confirm validation passes
-2. Navigate to the inventory table or dashboard
+2. Navigate to the appropriate page based on the uploaded file
 
 Expected Result: Data stored and visible in the UI.
 
 Evidence:
 
-![TC-06 screenshot](#)
+| Order | Result|
+|:-----:|:-----:|
+| 1 | <img alt="SS1" src="https://github.com/user-attachments/assets/f7ddef0d-0414-4f3d-bb2f-09dec279be33" width="1000"/> |
+| 2 | <img alt="SS2" src="https://github.com/user-attachments/assets/93c89269-59b1-49c9-ab38-0574598ea48b" width="1000"/> |
+| 3 | <img alt="SS2" src="https://github.com/user-attachments/assets/217e0171-a254-43ec-adcb-46c475dd910f" width="1000"/> |
+| 4 | <img alt="SS2" src="https://github.com/user-attachments/assets/2904ba5c-5d66-4ab0-a184-e72d9d6770ac" width="1000"/> |
 
-Verdict: Pass / Fail
+Verdict: Pass
 
 ---
 
