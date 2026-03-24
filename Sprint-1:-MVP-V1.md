@@ -568,14 +568,17 @@ Data persistence is fully implemented. After a file passes validation, the API u
 ![Database Schema — ERD Diagram](image9.png)
 > *Entity-Relationship diagram showing the database structure used to persist sales, inventory, and prediction data.*
  
-![Database Models Overview](image10.png)
+<img width="975" height="742" alt="image" src="https://github.com/user-attachments/assets/4cc81bde-8dad-434b-9990-22970a14568e" />
+
 > *Overview of the SQLAlchemy models used to define and manage the database tables.*
  
-![Database Creation Script](image11.png)
+<img width="975" height="617" alt="image" src="https://github.com/user-attachments/assets/173a1067-335e-4dbc-b960-c321d0232b25" />
+
 > *Script responsible for initializing and creating the PostgreSQL database schema.*
  
-![Model Definitions — Code Examples](image12.png)
-> *Code examples illustrating the SQLAlchemy model definitions for SalesTransaction, InventorySnapshot, and Prediction.*
+<img width="975" height="933" alt="image" src="https://github.com/user-attachments/assets/7bc88a16-75c7-4432-a1aa-e278cfa5ef84" />
+
+> *Code example: Upload sales endpoint, parsing file into dataframe, validating and cleaning and storing it in the table DataSource.*
  
 ---
  
