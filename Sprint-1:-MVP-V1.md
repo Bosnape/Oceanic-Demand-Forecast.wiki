@@ -727,7 +727,7 @@ Data persistence is fully implemented. After a file passes validation, the API u
 ### Acceptance Criteria
  
 - [x] The system triggers the prediction model automatically after a successful data upload and validation
-- [x] Predictions are generated per SKU with a 90-day horizon, grouped by week
+- [x] Predictions are generated per SKU with a 90-day horizon, grouped by day and week
 - [x] Results are stored and accessible through the dashboard once the process completes
 - [ ] The system handles SKUs with limited historical data without crashing, and notifies the user if a SKU could not be forecasted
  
