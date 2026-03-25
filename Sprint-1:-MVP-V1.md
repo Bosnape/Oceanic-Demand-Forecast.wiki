@@ -676,7 +676,7 @@ The file upload feature was successfully implemented. The application provides a
 ### Acceptance Criteria
  
 - [x] The system checks for required columns (SKU, date, quantity, sales) and rejects files where they are missing
-- [x] Missing values are handled according to defined rules (filled or dropped) — **however**, the frontend does not currently display how many rows were affected
+- [] Missing values are handled according to defined rules (filled or dropped) This works — **however**, the frontend does not currently display how many rows were affected
 - [x] Validated data is automatically passed to the model for processing without manual intervention
  
 ### Implementation Status: ⚠️ Almost Fully Implemented
@@ -727,11 +727,11 @@ Data persistence is fully implemented. After a file passes validation, the API u
 ### Acceptance Criteria
  
 - [x] The system triggers the prediction model automatically after a successful data upload and validation
-- [x] Predictions are generated per SKU with a 90-day horizon, grouped by month
+- [x] Predictions are generated per SKU with a 90-day horizon, grouped by week
 - [x] Results are stored and accessible through the dashboard once the process completes
 - [ ] The system handles SKUs with limited historical data without crashing, and notifies the user if a SKU could not be forecasted
  
-### Implementation Status: ⚠️ Partially Implemented
+### Implementation Status: ⚠️ Almost Fully Implemented
  
 ### Explanation
  
@@ -772,7 +772,7 @@ The forecast chart view is fully implemented. The Predictions dashboard provides
 | 3 | The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector. | <img src="https://github.com/user-attachments/assets/58144d4b-2dfb-4f90-aaac-71f97725407d" width="1000"/> |
 ---
  
-## US-06 — Inventory Table View (Updated)
+## US-06 — Inventory Table View
  
 > **As an inventory manager, I want to see current inventory data in a table so that I can quickly review stock levels, lead times, and reorder information per SKU.**
  
@@ -794,7 +794,7 @@ The Inventory page currently renders a responsive, desktop-friendly table that l
  
 ---
  
-## US-07 — Executive Dashboard View
+## US-07 — Decision Dashboard
  
 > **As a business owner, I want to see a dashboard summarizing sales, inventory, and demand forecasts so that I can monitor business status and make informed decisions in one place.**
  
