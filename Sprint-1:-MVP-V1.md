@@ -676,7 +676,7 @@ The file upload feature was successfully implemented. The application provides a
 ### Acceptance Criteria
  
 - [x] The system checks for required columns (SKU, date, quantity, sales) and rejects files where they are missing
-- [] Missing values are handled according to defined rules (filled or dropped) This works — **however**, the frontend does not currently display how many rows were affected
+- [ ] Missing values are handled according to defined rules (filled or dropped) This works — **however**, the frontend does not currently display how many rows were affected
 - [x] Validated data is automatically passed to the model for processing without manual intervention
  
 ### Implementation Status: ⚠️ Almost Fully Implemented
@@ -745,6 +745,10 @@ The training loop is robust to SKUs with limited or problematic historical data,
 |:-----:|:------------|:------:|
 | 1 | Backend code showing the Prophet-based model and evaluation| <img width="1000" alt="image" src="https://github.com/user-attachments/assets/712ae806-7cac-48e2-9a04-842c9d0cc379" /> |
 | 2 |The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate. | <img width="1000" alt="Screenshot 2026-03-23 195251" src="https://github.com/user-attachments/assets/be8561c2-e365-4929-8a23-04fcf46808fa" /> |
+|3 | Chart covering the 90 day horizon grouped by week | 
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/ae7614ab-8db1-457e-ba77-8ab9d0efd3ab" />
+
+|
  
 ---
  
@@ -763,7 +767,7 @@ The training loop is robust to SKUs with limited or problematic historical data,
  
 ### Explanation
  
-The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
+The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available, for example, before any file has been uploaded, the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
  
 | Order | Description | Result |
 |:-----:|:------------|:------:|
