@@ -566,7 +566,7 @@ This ensures the code always meets the project's strict quality and style standa
 
 ## 3.3 Extras 
 
-## 3.3 Branching Strategy
+## Branching Strategy
 
 ### Sprint 1 Context
 During the initial sprint, branching naming was flexible to facilitate rapid backend and frontend integration[cite: 21]. Branches like 'fullstack-v1' were merged directly into main to establish the core architecture[cite: 7].
