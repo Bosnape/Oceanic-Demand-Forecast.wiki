@@ -564,7 +564,34 @@ This ensures the code always meets the project's strict quality and style standa
 
 
 
-## 3.3 Extras — CI/CD Pipeline Enhancement
+## 3.3 Extras 
+
+## 3.3 Branching Strategy
+
+### Sprint 1 Context
+During the initial sprint, branching naming was flexible to facilitate rapid backend and frontend integration[cite: 21]. Branches like 'fullstack-v1' were merged directly into main to establish the core architecture[cite: 7].
+
+### GitHub Flow (Effective Sprint 2)
+Starting from Sprint 2, the team officially adopts GitHub Flow to ensure the 'main' branch remains stable[cite: 23, 28].
+
+#### Core Principles:
+* Main Branch: Always contains production-ready, stable code[cite: 28].
+* Short-lived Branches: All work occurs in dedicated branches created from main[cite: 29].
+* Pull Requests (PR): Integration requires at least one peer review and approval before merging[cite: 38, 39].
+
+#### Naming Conventions:
+* feature/short-description: For new functionalities[cite: 31].
+* fix/short-description: For bug fixes[cite: 32].
+* chore/short-description: For non-functional tasks like configuration or documentation[cite: 33].
+
+#### Standard Workflow:
+1. Update local 'main' before creating a branch[cite: 35].
+2. Create branch following the naming convention[cite: 36].
+3. Commit with descriptive messages[cite: 37].
+4. Open a PR to 'main' when work is complete[cite: 38].
+5. Merge and delete the branch after approval[cite: 40].
+
+##CI/CD Pipeline Enhancement
 
 As part of the project evolution, a Continuous Integration (CI) pipeline was enhanced using GitHub Actions to ensure automated validation of both backend and frontend components on every code update.
 
