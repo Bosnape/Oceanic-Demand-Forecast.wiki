@@ -52,25 +52,53 @@ Regional scale (LATAM) | Reference platform for Latin American SMEs | Cloud arch
 
 ### Market Research
 
-*...*
+Colombia's business landscape is dominated by SMEs. The vast majority of registered companies in the country are micro, small, or medium-sized enterprises, and they represent the backbone of the national economy in terms of employment and GDP contribution. Most of these businesses already operate with some form of ERP or digital system, meaning the data exists — but the tools to extract predictive value from it do not.
+At the regional level, the opportunity scales significantly. Latin America is home to tens of millions of SMEs, and the adoption of cloud-based SaaS tools is accelerating across the region, driven by businesses moving away from manual processes and spreadsheets for the first time.
 
 ### Market Segmentation
 
-*...*
+The market breaks down into three segments based on digital maturity:
+
+- **ERP-connected SMEs** — businesses already using an ERP like Oceanic with structured transactional data but no predictive layer on top. This is the immediate target with zero onboarding friction.
+- **CSV-ready SMEs** — businesses managing operations in spreadsheets or basic systems that can export and upload their data directly into the platform.
+- **Broader LATAM SMEs** — the long-term growth segment, where cloud adoption is accelerating and the infrastructure gap is closing fast.
+
+The most relevant industries within Colombia are retail, wholesale trade, food and beverages, and manufacturing — the sectors most exposed to the inventory and demand planning problems the platform solves.
 
 ### Target Customers
 
-*...*
+The ideal customer is a Colombian SME owner or operations manager in the retail or distribution sector, working with an ERP but making inventory and purchasing decisions reactively — after a stockout happens, not before. They typically manage dozens to hundreds of SKUs and feel the financial pressure of capital locked in unsold inventory or revenue lost to empty shelves.
+Key behaviors and needs:
+
+- They trust their ERP data but don't know how to act on it predictively.
+- They lack the budget or expertise to hire a data analyst.
+- They need a tool that takes their existing data and tells them, in plain terms, what to order and when.
+- They are not looking for a complex BI platform — they need simplicity and immediate actionable output.
 
 ## 1.4 Product / Service
 
 ### Product / Service Description
 
-*...*
+Oceanic Demand Forecast is a web platform that connects to the data SMEs already have — through the Oceanic ERP API or a simple CSV upload — and produces 90-day demand forecasts per SKU using Meta's Prophet algorithm. Once the sales data is uploaded, an automated background pipeline trains a predictive model per product, stores the results, and surfaces them through an interactive dashboard.
+The platform has three core components:
+
+- **Data Ingestion** — dual module accepting CSV/Excel file uploads and direct API integration with the Oceanic ERP, covering both sales history and current inventory snapshots.
+- **Predictive Engine** — built on Prophet with multiplicative seasonality, price as an external regressor, and holiday effects. Forecasts are generated at a 90-day horizon per SKU with upper and lower confidence bounds.
+- **Decision Dashboard** — overlays historical sales with forward-looking projections, displays current stock levels per SKU, and is designed to surface critical stock alerts in the next development sprint.
 
 ### Value Proposition
 
-*...*
+The core promise is simple: stop making inventory decisions based on instinct and start making them based on what the data says is actually going to happen.
+
+
+|Pain Point | What the platform delivers|
+| -- | -- |
+Stockouts causing lost sales | 90-day demand forecasts per SKU with proactive reorder alerts
+Capital tied up in slow-moving inventory | Identification of low-rotation products to free up working capital
+Reactive purchasing decisions | Forward-looking visibility to plan purchases before the problem arrives
+No access to data science tools | Enterprise-grade ML engine with no technical expertise required
+
+What makes the value proposition distinct is the combination of three things rarely found together in a single tool for SMEs: native ERP integration that eliminates manual data work, a production-grade ML engine that delivers real forecast accuracy, and a simplicity level designed for a business owner — not a data scientist.
 
 # 2. Manual Functional Testing
 
@@ -676,7 +704,7 @@ The file upload feature was successfully implemented. The application provides a
 ### Acceptance Criteria
  
 - [x] The system checks for required columns (SKU, date, quantity, sales) and rejects files where they are missing
-- [ ] Missing values are handled according to defined rules (filled or dropped) This works — **however**, the frontend does not currently display how many rows were affected
+- [x] Missing values are handled according to defined rules (filled or dropped) — **however**, the frontend does not currently display how many rows were affected
 - [x] Validated data is automatically passed to the model for processing without manual intervention
  
 ### Implementation Status: ⚠️ Almost Fully Implemented
@@ -727,11 +755,11 @@ Data persistence is fully implemented. After a file passes validation, the API u
 ### Acceptance Criteria
  
 - [x] The system triggers the prediction model automatically after a successful data upload and validation
-- [x] Predictions are generated per SKU with a 90-day horizon, grouped by day and week
+- [x] Predictions are generated per SKU with a 90-day horizon, grouped by month
 - [x] Results are stored and accessible through the dashboard once the process completes
 - [ ] The system handles SKUs with limited historical data without crashing, and notifies the user if a SKU could not be forecasted
  
-### Implementation Status: ⚠️ Almost Fully Implemented
+### Implementation Status: ⚠️ Partially Implemented
  
 ### Explanation
  
@@ -745,9 +773,6 @@ The training loop is robust to SKUs with limited or problematic historical data,
 |:-----:|:------------|:------:|
 | 1 | Backend code showing the Prophet-based model and evaluation| <img width="1000" alt="image" src="https://github.com/user-attachments/assets/712ae806-7cac-48e2-9a04-842c9d0cc379" /> |
 | 2 |The dashboard displaying generated demand forecasts per SKU after a successful data upload and processing cycle. Note: both a sales CSV and an inventory CSV must be uploaded for the full dashboard to populate. | <img width="1000" alt="Screenshot 2026-03-23 195251" src="https://github.com/user-attachments/assets/be8561c2-e365-4929-8a23-04fcf46808fa" /> |
-| 3 | Chart covering the 90 day horizon grouped by week | <img width="1000" alt="image" src="https://github.com/user-attachments/assets/ae7614ab-8db1-457e-ba77-8ab9d0efd3ab" /> | 
-
-
  
 ---
  
@@ -766,7 +791,7 @@ The training loop is robust to SKUs with limited or problematic historical data,
  
 ### Explanation
  
-The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available, for example, before any file has been uploaded, the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
+The forecast chart view is fully implemented. The Predictions dashboard provides an interactive line chart that combines historical sales data and model-generated forecasts in a single view, covering the full 90-day prediction horizon. Users can switch between an **aggregated view** of all SKUs and a **per-SKU view** using a dropdown selector; selecting a SKU immediately updates the chart to display only that product's forecast. The X-axis displays calendar dates, and the Y-axis represents forecasted quantities, making it straightforward to identify demand peaks, trends, and seasonal patterns. When no forecast data is available — for example, before any file has been uploaded — the page displays a clear **"No predictions available"** message, guiding the user to upload data before accessing visualizations.
  
 | Order | Description | Result |
 |:-----:|:------------|:------:|
@@ -775,7 +800,7 @@ The forecast chart view is fully implemented. The Predictions dashboard provides
 | 3 | The Predictions page showing a filtered chart for a single selected SKU, updated dynamically via the dropdown selector. | <img src="https://github.com/user-attachments/assets/58144d4b-2dfb-4f90-aaac-71f97725407d" width="1000"/> |
 ---
  
-## US-06 — Inventory Table View
+## US-06 — Inventory Table View (Updated)
  
 > **As an inventory manager, I want to see current inventory data in a table so that I can quickly review stock levels, lead times, and reorder information per SKU.**
  
@@ -797,7 +822,7 @@ The Inventory page currently renders a responsive, desktop-friendly table that l
  
 ---
  
-## US-07 — Decision Dashboard
+## US-07 — Executive Dashboard View
  
 > **As a business owner, I want to see a dashboard summarizing sales, inventory, and demand forecasts so that I can monitor business status and make informed decisions in one place.**
  
