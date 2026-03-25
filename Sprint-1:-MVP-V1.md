@@ -591,7 +591,7 @@ Starting from Sprint 2, the team officially adopts GitHub Flow to ensure the 'ma
 4. Open a PR to 'main' when work is complete[cite: 38].
 5. Merge and delete the branch after approval[cite: 40].
 
-##CI/CD Pipeline Enhancement
+## CI/CD Pipeline Enhancement
 
 As part of the project evolution, a Continuous Integration (CI) pipeline was enhanced using GitHub Actions to ensure automated validation of both backend and frontend components on every code update.
 
