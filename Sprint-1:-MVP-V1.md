@@ -564,17 +564,32 @@ This ensures the code always meets the project's strict quality and style standa
 
 
 
-## 3.3 Extras
+## 3.3 Extras — CI/CD Pipeline Enhancement
 
-### Branching Strategy
+As part of the project evolution, a Continuous Integration (CI) pipeline was enhanced using GitHub Actions to ensure automated validation of both backend and frontend components on every code update.
 
-**Strategy adopted:** *...*
+### Enhancement Description
 
-**Justification:** *...*
+The CI pipeline was improved to support the current project architecture and technology stack, ensuring compatibility and correct dependency management across all modules.
 
-### Continuous Integration Pipeline
+### Improvements Implemented
 
-*Description of the pipeline, what it automates, and how it is connected to the repository.*
+* Backend integration: Dependency management was standardized by aligning the requirements.txt file with the backend structure, enabling proper installation and validation of Python services.
+* Frontend integration: The execution environment was upgraded to Node.js 20 to ensure full compatibility with Next.js 16 and modern frontend tooling.
+* End-to-end validation: The pipeline now verifies:
+  - Backend application initialization (FastAPI)
+  - Dependency installation
+  - Frontend build process (Next.js)
+
+### Results
+
+* Automated validation of the full stack on each push.
+* Increased reliability of deployments by detecting issues early.
+* Consistent execution environment between local development and CI.
+
+### Value Added
+
+This enhancement strengthens the development workflow by introducing a robust CI process that improves code quality, reduces integration errors, and supports scalable team collaboration.
 
 # 4. Sprint 1 Development
 
