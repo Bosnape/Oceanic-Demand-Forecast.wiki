@@ -3,11 +3,6 @@
 
 Welcome to the **Oceanic Demand Forecast** wiki! This project leverages machine learning to predict product demand, optimize inventory levels, and provide actionable insights for better decision-making.
 
-## Table of Contents
-- [Project Overview](#project-overview)
-- [Sprints](#sprints)
-- [Meetings](#meetings)
-
 ## Project Overview
 
 The **Oceanic Demand Forecast** is designed to help Colombian SMEs:
@@ -28,7 +23,7 @@ Track our development progress through our sprint planning and execution:
 - System architecture design and domain modeling
 - Interactive prototype (Uizard)
 
-### [Sprint 1: MVP V1](https://github.com/Bosnape/Oceanic-Demand-Forecast/wiki/Sprint-1)
+### [Sprint 1: MVP V1](https://github.com/Bosnape/Oceanic-Demand-Forecast/wiki/Sprint-1%3A-MVP-V1)
 - Business case: mission, vision, market analysis, and value proposition
 - Manual functional testing: 15 test cases, bug reports, and execution summary
 - Software quality: naming standards, static code analysis, branching strategy, and CI pipeline
