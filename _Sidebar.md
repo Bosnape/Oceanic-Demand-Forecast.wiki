@@ -5,3 +5,5 @@
 ## Reports
 * [[Weekly meetings]]
 
+## Documentation Style Guide
+* [[Documentation Style Guide]]
