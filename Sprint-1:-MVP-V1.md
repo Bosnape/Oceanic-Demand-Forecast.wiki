@@ -589,9 +589,6 @@ This ensures the code always meets the project's strict quality and style standa
 
 <img width="846" height="759" alt="image" src="https://github.com/user-attachments/assets/468276eb-c78e-4da9-b1a9-db92f37aca4f" />
 
-
-
-
 ## 3.3 Extras 
 
 ## Branching Strategy
@@ -871,7 +868,7 @@ The repository reflects the complete, deployable state of the Sprint 1 deliverab
  
 ---
  
-# 5. Sprint Development
+# 5. Project Management
 
 ## 5.1 Repository and Backlog
 
