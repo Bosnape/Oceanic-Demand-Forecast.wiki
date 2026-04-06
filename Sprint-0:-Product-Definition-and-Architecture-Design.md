@@ -559,7 +559,7 @@ The architecture effectively supports the system’s functional requirements, in
 **Final User Feedback**
 - User accepted the design and found it intuitive.
 
-# 6. Sprint Development
+# 6. Project Management
 
 ## 6.1 Repositories and Backlog
 
