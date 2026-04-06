@@ -479,9 +479,9 @@ Bugs found during test execution are reported as issues in the project backlog.
 
 Traceability: Each test case maps to one acceptance criterion of a user story planned for Sprint 1. Bugs in section 2.2 reference the TC ID that triggered them and are linked as issues to their corresponding user story in GitHub Projects.
 
-## 3. Software Quality
+# 3. Software Quality
 
-### 3.1 Naming Standards
+## 3.1 Naming Standards
 
 **Standard adopted:**
 
@@ -649,7 +649,7 @@ This enhancement strengthens the development workflow by introducing a robust CI
 
 Deliver an end‑to‑end MVP that ingests sales and inventory data, validates and stores it in the database, automatically generates 90‑day SKU‑level demand forecasts, and exposes these results through interactive dashboard views (forecast chart and inventory table) so analysts and business users can explore data and predictions without manual configuration. 
 
-## 4.2 Sprint 1 — Functional Compliance Report
+## 4.2 Functional Compliance Report
  
 ## Introduction
  
@@ -841,7 +841,7 @@ The dashboard provides a complete business overview through key components:
 - **Alerts & Distribution:** `AlertsTable` lists inventory alerts (critical, low, excess), and `CategoryDistributionChart` visualizes sales distribution by category (Only the table is displayed; data will be shown in sprint02).
 - **No Data Handling:** Each section shows clear guidance messages (e.g., prompting users to upload sales or inventory data) when no data is available.
 
-## 4.3 Technical Management — Development Tools
+## 4.3 Technical Management
  
 ### Git & Version Control
  
@@ -854,9 +854,7 @@ The team made use of **GitHub** to manage source code versioning and facilitate 
  
 > **Note:** No formal branching strategy convention (Gitflow or trunk-based development) was applied during Sprint 1. A standardized branching convention is planned for adoption starting in Sprint 2.
  
----
- 
-## MVP Code Completeness
+### MVP Code Completeness
  
 All source code corresponding to the Sprint 1 MVP is consolidated in the **`main` branch** of the repository. This includes:
  
@@ -865,8 +863,6 @@ All source code corresponding to the Sprint 1 MVP is consolidated in the **`main
 - Database schema and model definitions
  
 The repository reflects the complete, deployable state of the Sprint 1 deliverable.
- 
----
  
 # 5. Project Management
 
