@@ -40,19 +40,19 @@ created from `main` and merged back via Pull Request.
 ---
 
 ## 2. Commit Messages
-
+ 
 A good commit message answers: *what changed*, not *how*.
-
+ 
 ### Format
-
+ 
 ```
-<type>(<scope>): <short description>
-
+<type>: <short description>
+ 
 [optional body]
 ```
-
+ 
 ### Types
-
+ 
 | Type | Use case |
 |------|----------|
 | `feat` | New feature or user-facing functionality |
@@ -61,90 +61,75 @@ A good commit message answers: *what changed*, not *how*.
 | `docs` | Documentation only |
 | `chore` | Tooling, dependencies, configuration |
 | `style` | Formatting, linting (no logic change) |
-
-### Scope (optional but recommended)
-
-Use the layer or module affected: `backend`, `frontend`, `ml`, `db`, `ci`,
-`api`, `validation`.
-
+ 
 ### Examples
-
+ 
 ```
-feat(ml): add per-SKU Prophet training with multiplicative seasonality
-
-fix(frontend): show error message when unsupported file format is uploaded
-
-chore(ci): upgrade Node.js to v20 for Next.js 16 compatibility
+feat: add per-SKU Prophet training with multiplicative seasonality
+ 
+fix: show error message when unsupported file format is uploaded
+ 
+chore: upgrade Node.js to v20 for Next.js 16 compatibility
 ```
-
+ 
 ### Rules
-
+ 
 - Use the imperative mood: *add*, *fix*, *update*, not *added*, *fixed*,
   *updated*.
 - Keep the subject line under 72 characters.
 - Do not use generic messages like `fix stuff`, `update`, or `wip` in
   commits that go into `main`.
-
+ 
 ### Multi-module changes
-
+ 
 When a single feature touches multiple layers (e.g. a new backend endpoint
 plus its corresponding frontend integration), use one commit per layer with
 the same type and a consistent description. For example:
-
+ 
 ```
-feat(backend): add slow-moving inventory detection endpoint
-feat(frontend): add slow-moving inventory table to dashboard
+feat: add slow-moving inventory detection endpoint
+feat: add slow-moving inventory table to dashboard
 ```
-
+ 
 Do not bundle changes from different layers into a single commit.
-
+ 
 ---
-
+ 
 ## 3. Pull Requests
-
+ 
 A Pull Request is the only path to merge code into `main`. It is also the
 primary space for code review and knowledge sharing within the team.
-
+ 
 ### Title
-
-Follow the same format as commit messages: `<type>(<scope>): <short description>`.
-
+ 
+Follow the same format as commit messages: `<type>: <short description>`.
+ 
 ```
-feat(frontend): add date range filter to forecast chart
-fix(backend): handle empty sales file without crashing pipeline
+feat: add date range filter to forecast chart
+fix: handle empty sales file without crashing pipeline
 ```
-
+ 
 ### Description
-
+ 
 Every PR must include:
+ 
+- **What:** A brief summary of what was changed. For example:
 
-- **What:** A brief summary of what was changed.
-- **Related issue:** Reference the GitHub issue or the User Story it resolves (e.g. `Closes #12`).
+```
+- Backend: new /api/inventory/slow-moving endpoint with detection logic.
+- Frontend: new table component consuming the endpoint.
+```
 
+- **Related issue:** Reference the User Story or the GitHub issue it resolves (e.g. `Closes US-12`, `Closes issue #12`, etc.).
+ 
 ### Rules
-
+ 
 - At least one team member must review and approve before merging.
 - The author does not merge their own PR unless no reviewer is available and
   the deadline is imminent — in that case, leave a note in the PR.
 - Resolve all review comments before merging, or explicitly document why a
   comment was dismissed.
 - Do not open a PR with broken CI. Fix the pipeline first.
-
-### Multi-module PRs
-
-A PR may span multiple layers if the changes are part of the same user story
-and cannot be tested independently. In that case, the PR title should reflect
-the user story scope rather than a single layer, using the user story ID as
-the scope. For example:
-
-```
-feat(us-08): slow-moving inventory detection
-```
-
-And the description must list what changed per layer:
-
-- **Backend:** new `/api/inventory/slow-moving` endpoint with detection logic.
-- **Frontend:** new table component consuming the endpoint.
 
 ---
 
