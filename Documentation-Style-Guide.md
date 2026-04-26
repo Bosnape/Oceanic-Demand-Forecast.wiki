@@ -1,5 +1,3 @@
-# Documentation Style Guide
-
 This guide establishes the standards the Oceanic Demand Forecast team follows
 for commits, branching, pull requests, and code quality. Its purpose is to
 keep the project history readable, the codebase consistent, and onboarding
