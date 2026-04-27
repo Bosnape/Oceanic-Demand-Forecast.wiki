@@ -36,15 +36,179 @@
 
 # 2. Usability Testing Protocol
 
-## 2.1 Tasks
+# 2.1 Tasks
 
-...
+### T1. User Authentication (US-16)
+- “As a user, I want to register and log into the platform with secure credentials so that my data and access are protected.”
+- Expected flow: Login → Access dashboard
 
-## 2.2 Hypotheses and Research Questions
+---
 
-...
+### T2. Oceanic ERP Integration (US-14)
+- “As a data analyst, I want the platform to synchronize automatically with Oceanic ERP so that sales and inventory data stays current without manual uploads.”
+- Expected flow: Connect to ERP → Validate upload
 
-## 2.3 Evaluation Criteria
+---
+
+### T3.  Sales View (US-15)
+- “As a business owner, I want to explore historical sales data in a dedicated view so that I can analyze past performance by product, store, and time period.”
+- Expected flow: Open dashboard → Select metrics → Interpret visualizations
+
+---
+
+### T4. Demand Prediction Alerts (US-17)
+- “As a business owner, I want to receive automated alerts when predicted demand deviates significantly from expected levels so that I can respond proactively.”
+- Expected flow: Recibe notification → Select product/SKU → View forecast
+
+---
+
+### T5. Future Inventory Projection (US-18)
+- “As an inventory manager, I want the system to recommend future inventory levels based on demand forecasts so that I can plan replenishment more accurately.”
+- Expected flow: View projections → Identify shortages or overstock
+
+---
+
+### T6. Export report (US-19)
+- “As a data analyst, I want to export dashboard results in PDF or Excel format so that I can share findings and support planning meetings outside the platform.”
+- Expected flow: Select report → Export file
+
+---
+
+### T7. Audit logs (US-20)
+- “As a data analyst, I want to review logs of data loads and model execution history so that I can monitor system activity and diagnose issues.”
+- Expected flow: Access logs → Filter/search events
+
+---
+
+# 2.2 Hypotheses and Research Questions
+
+## General Hypotheses
+- H1: Users can complete key tasks without assistance on their first attempt.
+- H2: Data visualizations improve user understanding and decision-making.
+- H3: Predictions are understandable for non-technical users.
+- H4: Data upload does not create significant friction.
+
+---
+
+## Hypotheses and Questions by User Story
+
+### US-16: Authentication
+- Hypothesis: The login flow is clear and efficient.
+- Research Questions:
+  - Can users log in without guidance?
+  - Do users encounter errors during login?
+
+---
+
+### US-14: Data Upload
+- Hypothesis: Users can connet their ERP without assistance.
+- Research Questions:
+  - Is the ERP able to connet?
+  - Are upload errors understandable?
+
+---
+
+### US-15: Visualization
+- Hypothesis: Dashboards are intuitive and easy to interpret.
+- Research Questions:
+  - Do users understand the charts?
+  - Can they identify trends easily?
+
+---
+
+### US-17: Demand Prediction
+- Hypothesis: Users understand and trust the forecast results.
+- Research Questions:
+  - Do users understand what the prediction represents?
+  - Do they trust the output?
+
+---
+
+### US-18: Inventory Projection
+- Hypothesis: Inventory projections support planning decisions.
+- Research Questions:
+  - Can users identify shortages or overstock?
+  - Can they make decisions based on this information?
+
+---
+
+### US-19: Report Export
+- Hypothesis: Exporting reports is straightforward.
+- Research Questions:
+  - Can users easily find the export option?
+  - Is the exported format useful?
+
+---
+
+### US-20: Audit Logs
+- Hypothesis: Logs are understandable and usable.
+- Research Questions:
+  - Do users understand the information displayed?
+  - Can they trace system activity?
+
+---
+
+# 2.3 Evaluation Criteria
+
+## 1. Success Rate
+- Percentage of users who complete the task without assistance
+- Target: ≥ 85%
+
+---
+
+## 2. Task Completion Time
+- Average time to complete each task
+- Targets:
+  - Login: < 30 seconds  
+  - Data upload: < 1 minutes  
+  - View prediction: < 3 minute  
+
+---
+
+## 3. Error Rate
+- Number of errors per task
+- Types:
+  - Critical error (blocks task completion)
+  - Minor error (causes confusion)
+- Target:
+  - ≤ 1 critical error per task
+
+---
+
+## 4. Efficiency
+- Steps taken vs expected steps
+- Target: ≤ 20% deviation
+
+---
+
+## 5. User Satisfaction
+- Measured using Likert scale (1–5)
+- Evaluation dimensions:
+  - Ease of use
+  - Clarity of information
+  - Trust in the system
+- Target: ≥ 4/5
+
+---
+
+## 6. Results Comprehension
+- Percentage of users who correctly interpret:
+  - Predictions
+  - Visualizations
+- Target: ≥ 90%
+
+---
+
+## 7. Qualitative Observations
+- Common doubts
+- Friction points
+- User comments and feedback
+
+---
+
+## Note
+This protocol defines only the **usability testing plan**.  
+Execution, data collection, and analysis will be conducted during **Sprint 3**.
 
 ...
 
