@@ -75,7 +75,7 @@ The backend tests use **pytest** with a real PostgreSQL test database for integr
 
 ## 3.2 Implemented Tests
 
-The following 30 automated tests were implemented and passed successfully in the local environment. CI results are documented in section 3.3.
+The following 30 automated tests were implemented and passed successfully in both the local environment and CI. CI results are documented in section 3.3.
 
 | ID | File | Test | Functionality (US) | Type | Result |
 |----|------|------|--------------------|------|--------|
