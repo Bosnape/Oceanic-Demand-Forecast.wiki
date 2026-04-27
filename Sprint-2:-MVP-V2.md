@@ -20,62 +20,103 @@
 
 ### 1.2.1 Risk Inventory
 
-...
+| Code | Name | Description |
+|------|------|-------------|
+| R1 | Insufficient or low-quality data | Historical data uploaded by SMEs may be incomplete, inconsistent, or not representative of real demand patterns, directly affecting the accuracy of Prophet forecasts. |
+| R2 | Poor model selection | The Prophet model may not adjust well to the real demand behavior of certain SKUs, particularly those with irregular or very short sales history. |
+| R3 | Development delays | Coordination problems, academic workload, or lack of time among team members may delay sprint deliverables. |
+| R4 | Misalignment with the Product Owner | Poorly defined requirements or frequent changes may generate rework and affect the stability of the backlog. |
+| R5 | Technical issues (infrastructure or tools) | Errors in libraries (Prophet, FastAPI, Next.js), local environments, or deployment configuration may block development progress. |
+| R6 | Model overfitting | The Prophet model may perform well on training data but fail when applied to new or unseen data, producing unreliable forecasts. |
+| R7 | Dependency on a single team member | If a key person is unavailable, critical parts of the system — such as the Prophet pipeline or the inventory analysis logic — cannot be maintained or extended by the rest of the team. |
+
+---
 
 ### 1.2.2 Probability and Impact Matrix
 
-...
+| Risk | Probability | Impact | Level |
+|------|-------------|--------|-------|
+| R1 | High | High | Critical |
+| R2 | Medium | High | High |
+| R3 | High | Medium | High |
+| R4 | Medium | Medium | Medium |
+| R5 | Medium | Medium | Medium |
+| R6 | Medium | High | High |
+| R7 | Low | High | Medium |
+
+> Probability and impact are assessed on a three-point scale: High / Medium / Low. Level is determined by the combination of both dimensions.
+
+---
 
 ### 1.2.3 RACI Matrix
 
-...
+| Activity | Scrum Master (Pablo) | Backend Dev (Martin) | UX Designer (Valentina) | Tester / QA (Juan Felipe) | Frontend Dev (Maria) | Product Owner |
+|----------|----------------------|----------------------|--------------------------|---------------------------|----------------------|---------------|
+| Risk identification | A | C | C | R | C | I |
+| Risk analysis | A | C | C | R | C | C |
+| Mitigation execution | A | R | R | R | R | I |
+| Risk monitoring | A | C | C | R | C | I |
+
+> R = Responsible · A = Accountable · C = Consulted · I = Informed
+
+---
 
 ### 1.2.4 Mitigation Strategies
 
-...
+| Risk | Strategy | Responsible |
+|------|----------|-------------|
+| R1 – Insufficient or low-quality data | Implement input validation at upload time that rejects files with missing required columns, drops rows with null values in critical fields, and warns the user about data quality issues before processing begins. Provide reference CSV templates so clients upload data in the correct format. | Tester / QA (Juan Felipe) |
+| R2 – Poor model selection | Evaluate multiple forecasting models (Prophet, ETS, ARIMA) using the same dataset and compare accuracy metrics (MAE, RMSE, MAPE). Select the model with the best aggregate performance and document the decision. A baseline comparison script (`compare_models.py`) is already present in the repository. | Backend Dev (Martin) |
+| R3 – Development delays | Follow GitHub Flow strictly — short-lived branches, pull requests with peer review, and weekly sprint ceremonies. Use GitHub Projects to track backlog items and detect blockers early. | Scrum Master (Pablo) |
+| R4 – Misalignment with the Product Owner | Hold weekly meetings with the Product Owner to review progress, validate acceptance criteria before implementation starts, and refine the backlog collaboratively. All user story criteria must be read before coding. | Scrum Master (Pablo) / Product Owner |
+| R5 – Technical issues | Use isolated Python virtual environments (`venv`) for the backend and a pinned `package.json` for the frontend to ensure reproducible environments. Document setup steps in the README. Back up the PostgreSQL database regularly. | Backend Dev (Martin) |
+| R6 – Model overfitting | Apply time-series cross-validation using Prophet's built-in `cross_validation` utility with a sliding window approach. Evaluate model performance on a held-out validation window and report MAPE per SKU so users can identify unreliable forecasts. | Backend Dev (Martin) |
+| R7 – Dependency on a single team member | Document all critical modules — particularly the Prophet pipeline (`prophet_demand_forecast.py`) and inventory analysis (`inventory_analysis.py`) — with inline comments and architecture notes in the wiki. Conduct at least one knowledge-sharing session per sprint so more than one person can maintain each component. | Scrum Master (Pablo) |
+
+---
 
 # 2. Usability Testing Protocol
 
 # 2.1 Tasks
 
 ### T1. User Authentication (US-16)
-- “As a user, I want to register and log into the platform with secure credentials so that my data and access are protected.”
+- "As a user, I want to register and log into the platform with secure credentials so that my data and access are protected."
 - Expected flow: Login → Access dashboard
 
 ---
 
 ### T2. Oceanic ERP Integration (US-14)
-- “As a data analyst, I want the platform to synchronize automatically with Oceanic ERP so that sales and inventory data stays current without manual uploads.”
+- "As a data analyst, I want the platform to synchronize automatically with Oceanic ERP so that sales and inventory data stays current without manual uploads."
 - Expected flow: Connect to ERP → Validate upload
 
 ---
 
 ### T3.  Sales View (US-15)
-- “As a business owner, I want to explore historical sales data in a dedicated view so that I can analyze past performance by product, store, and time period.”
+- "As a business owner, I want to explore historical sales data in a dedicated view so that I can analyze past performance by product, store, and time period."
 - Expected flow: Open dashboard → Select metrics → Interpret visualizations
 
 ---
 
 ### T4. Demand Prediction Alerts (US-17)
-- “As a business owner, I want to receive automated alerts when predicted demand deviates significantly from expected levels so that I can respond proactively.”
+- "As a business owner, I want to receive automated alerts when predicted demand deviates significantly from expected levels so that I can respond proactively."
 - Expected flow: Recibe notification → Select product/SKU → View forecast
 
 ---
 
 ### T5. Future Inventory Projection (US-18)
-- “As an inventory manager, I want the system to recommend future inventory levels based on demand forecasts so that I can plan replenishment more accurately.”
+- "As an inventory manager, I want the system to recommend future inventory levels based on demand forecasts so that I can plan replenishment more accurately."
 - Expected flow: View projections → Identify shortages or overstock
 
 ---
 
 ### T6. Export report (US-19)
-- “As a data analyst, I want to export dashboard results in PDF or Excel format so that I can share findings and support planning meetings outside the platform.”
+- "As a data analyst, I want to export dashboard results in PDF or Excel format so that I can share findings and support planning meetings outside the platform."
 - Expected flow: Select report → Export file
 
 ---
 
 ### T7. Audit logs (US-20)
-- “As a data analyst, I want to review logs of data loads and model execution history so that I can monitor system activity and diagnose issues.”
+- "As a data analyst, I want to review logs of data loads and model execution history so that I can monitor system activity and diagnose issues."
 - Expected flow: Access logs → Filter/search events
 
 ---
