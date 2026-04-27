@@ -25,3 +25,17 @@ Purpose: Demonstrate front-end and back-end capabilities to the PO and gather fe
 ![SS](https://github.com/user-attachments/assets/a97a1262-aff0-486f-a7d3-896f4b90f5cb)
 
 Purpose: Update the PO on Sprint 1 progress — covering APIs and key features — to consolidate the initial MVP version.
+
+## Sprint 2 Meetings
+
+### Weekly 5: 10-04-2026
+
+![SS](https://github.com/user-attachments/assets/768ebecb-2f68-4b4c-b9f5-f6095ed00733)
+
+Purpose: Talk about the Sprint 2 user stories and organize their development by the importance of each user story.
+
+### Weekly 6: 24-04-2026
+
+![SS](https://github.com/user-attachments/assets/ac773908-6088-4a72-afc3-a73a67c47109)
+
+Purpose: Discuss the PO's feedback regarding the Sprint 1 overall implementation and update the PO about the Sprint 2 functionalities development.
