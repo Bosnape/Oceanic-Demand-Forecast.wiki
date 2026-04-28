@@ -573,12 +573,143 @@ Dashboard alerts table: displays a prioritized list ordered by urgency (Critical
 
 ### Explanation
 
+Every time a new sales file is uploaded, the system automatically triggers the Prophet training pipeline in the background, no manual action required. The pipeline transitions the data source status from `uploaded` → `processing` → `ready`, and the frontend polls this status every 10 seconds, updating the UI in real time without a page reload. Once training completes, all forecast views refresh automatically and the timestamp of the last prediction run becomes visible in the top right of the Predictions page.
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Predictions page showing forecast and last run timestamp after uploading the first sales file. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/e6cf9718-2229-4cbb-9d79-cd48499b5b93" /> |
+| 2 | Predictions page after uploading a second sales file — timestamp updated and forecast refreshed automatically. |<img width="1200" alt="image" src="https://github.com/user-attachments/assets/987594ab-dd39-48e0-808b-d237354e005c" />|
+
+## US-13 - Model Accuracy Metrics
+
+> **As a data analyst, I want to see prediction accuracy metrics so that I can assess the reliability of the forecasting models.**
+
+### Acceptance Criteria
+
+- [x] The system displays MAE, RMSE, and MAPE for each SKU's prediction model
+- [x] Actual vs. predicted values are visualized with variance percentages
+- [x] The system displays the accuracy metrics corresponding to the last prediction run
+
+### Implementation Status: ✅ Implemented
+
+### Explanation
+
+After each Prophet training run, the system automatically computes five accuracy metrics per SKU using the last ~20% of historical data as a validation window, and persists them in the `model_metrics` table. These are exposed through `GET /api/predictions/metrics` and displayed in the **"Ver métricas del modelo"** modal on the Predictions page.
+
+The button includes a reliability banner summarizing how many SKUs meet the quality threshold, five aggregate metric cards (MAE, RMSE, MAPE, Confidence Interval Coverage, and Bias) with color-coded quality tiers and contextual hover guides, and a per-SKU table sorted from best to worst MAPE so analysts can immediately identify which products have the least reliable forecasts.
+
+MAPE thresholds are labeled as Excellent / Good / Moderate / High Uncertainty rather than tied to a specific sector, making the system applicable beyond retail.
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Predictions page showing the "Ver métricas del modelo" button. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/3e73bd00-4233-4e11-8d2c-214b17c408c5" /> |
+| 2 | Metrics mbutton open — reliability banner, aggregate cards with color coding, and per-SKU table. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/ef71c231-6b01-4593-bbed-d7f58f9551c5" /> |
+
+## BUG - No error message displayed when uploading unsupported file format
 
 
+| Field | Detail |
+|---|---|
+| **ID** | Bug #28 |
+| **Title** | Unsupported file format uploaded — no feedback shown to user |
+| **Reported In** | Sprint 1 |
+| **Status** | ✅ Resolved |
 
+
+### Description
+
+When uploading a file with an unsupported format (`.docx`, `.pdf`, etc.) on the Data Ingestion page, the backend correctly rejected the file, but the frontend did not display any error message to the user. The interface remained silent, giving no indication of what went wrong.
+
+### Root Cause
+
+The upload component did not render the `message` field from the error response when the status code was different from 200. The validation message existed in the backend but never reached the UI.
+
+### Implemented Fix
+
+The frontend now captures the backend error message and displays it in red below the file selector, with the text:
+
+> *"Format not supported: .docx. Use .csv, .xlsx or .xls"*
+
+The error becomes visible immediately without requiring a page refresh.
+
+### Evidence
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Red message showing invalid format and supported file types  | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/1c8ddeed-f196-4def-ad9e-03b73ac560a4" />
+
+
+## Bug #30 — Missing Columns Error: Message Not Rendered Correctly
+
+| Field | Detail |
+|---|---|
+| **ID** | Bug #30 |
+| **Related TC** | TC-05 |
+| **Related US** | US-02 — Data Validation |
+| **Status** | ✅ Resolved |
+
+### Description
+
+When uploading a file with missing required columns, the system correctly rejected the file, but the error message was not rendered in a readable or user-friendly format.
+
+### Fix
+The error message is now properly rendered, clearly listing the missing columns.
+
+### Evidence
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Missing columns displayed clearly | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/7eea35c3-0c51-418a-a0d8-b8694689d4fa" />|
+
+---
 
 ## 4.3 Technical Management
 
+### Git & Version Control
+
+The team continued using GitHub for source code versioning and parallel development throughout Sprint 2, applying the standardized branching convention planned at the end of Sprint 1.
+
+The workflow followed these practices:
+
+- **Feature branching** was enforced for every User Story, bug fix, and technical task. No direct commits to `main` were made.
+- A consistent **naming convention** was applied across all branches: `feat/` for new functionality, `fix/` for bug corrections, and `chore/` for technical or CI tasks.
+- All changes were integrated into `main` exclusively through **Pull Requests**, enabling peer review before merging.
+- Commits were written with clear, descriptive messages following a `type(scope): description` format to document development progress.
+
+### Pull Requests — Sprint 2
+
+| PR | Branch | Description |
+|---|---|---|
+| #35 | `feature/update-historical-data` | US-09 — Upsert on upload endpoints |
+| #36 | `feature/auto-prediction-refresh` | US-12 — Prophet pipeline as background task |
+| #38 | `feature/reorder-point-calculation` | US-10 — Reorder point calculation |
+| #39 | `feat/slow-moving-inventory` | US-08 — Slow-moving detection and immobilized capital |
+| #41 | `fix/upload-error-messages` | Bug #28 & #30 — Upload error message rendering |
+| #42 | `feature/stockout-alerts` | US-11 — Stockout alerts and risk identification |
+| #44 | `fix/inventory-analysis-regression` | Fix DOH regression, dead stock tier, date anchoring |
+| #47 | `feat/inventory-ux` | Alerts redesign, global notifications, badges |
+| #49 | `feat/inventory-analysis-panel` | Expandable per-SKU analysis panel |
+| #50 | `feat/model-accuracy-metrics` | US-13 — MAE, RMSE, MAPE metrics modal |
+| #51 | `chore/automatic-tests` | CI pipeline — pytest (backend) and Jest (frontend) |
+| #52 | `fix/ets-comparison-prophet-tuning` | Fix bias in Prophet evaluation and ETS comparison plots |
+
+### CI/CD Pipeline
+
+A continuous integration pipeline (GitHub Actions) was introduced in Sprint 2 (PR #51). It runs automatically on every Pull Request before merging to `main` and executes:
+
+- **Backend:** `pytest` — unit and integration tests covering validation, inventory analysis, and API endpoints.
+- **Frontend:** `Jest` — component tests for the inventory, alerts, and predictions pages.
+
+### Sprint 2 Code Completeness
+
+All source code corresponding to the Sprint 2 deliverables is consolidated in the `main` branch of the repository. This includes:
+
+- The backend API with all Sprint 2 endpoints (inventory analysis, stockout alerts, model metrics, upsert support)
+- The frontend application (inventory page with expandable analysis panel, global alert notifications, predictions page with accuracy metrics modal)
+- Database schema updates (ModelMetrics table, functional unique indexes for upsert)
+- The Prophet ML pipeline with background execution, in-sample validation metrics, and automatic inventory analysis refresh
+
+The repository reflects the complete, deployable state of the Sprint 2 deliverable.
 ...
 
 # 5. Project Management
