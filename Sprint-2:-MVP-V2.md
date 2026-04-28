@@ -88,7 +88,7 @@ If the file ingestion process is clear and the status messages are understandabl
 
 ### Task #1
 
-**Scenario:** You have just accessed Oceanic Predict for the first time. You have two files ready on your computer: one with historical sales (`ventas_202csv`) and another with current inventory (`inventario_2025.csv`). You need to upload them so the platform can generate demand forecasts for your business.
+**Scenario:** You have just accessed Oceanic Predict for the first time. You have two files ready on your computer: one with historical sales (`reference_sales.csv`) and another with current inventory (`reference_inventory.csv`). You need to upload them so the platform can generate demand forecasts for your business.
 
 **Instruction:** Upload both files on the platform using the corresponding section and verify that the system has received them correctly.
 
