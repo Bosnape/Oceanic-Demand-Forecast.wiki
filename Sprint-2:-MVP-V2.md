@@ -2,7 +2,7 @@
 
 ## 1.1 Finances
 
-### 1 Pre-Operational Budget
+### 1. Pre-Operational Budget
 
 The pre-operational budget for the **Oceanic Demand Forecast** project is estimated at **$55,527,200 COP**, based on junior development hours.
 
