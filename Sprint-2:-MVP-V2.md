@@ -4,28 +4,41 @@
 
 ### 1. Pre-Operational Budget
 
-The pre-operational budget for the **Oceanic Demand Forecast** project is estimated at **$55,527,200 COP**, based on junior development hours.
+The pre-operational budget for the **Oceanic Demand Forecast** project is estimated at **$31,444,000 COP**, based on junior development hours.
 
-#### Estimated Hours by Role
+#### Step 1: Estimate hours per module
 
-| Role | Hour Type | Estimated Hours |
-|-----|--------------|-----------------|
-| 4 Junior Fullstack Developers x 2 months | Junior | 1,408 hours |
-| **Total development hours** | | **1,408 hours** |
+| Module | Estimated Hours (Junior) |
+|--------|--------------------------|
+| Machine Learning (Prophet, models) | 160 hours |
+| Backend (API, DB, validation) | 200 hours |
+| Frontend (Next.js, UI components) | 200 hours |
+| Integration and testing | 100 hours |
+| **Total development hours** | **560 hours** |
+
+#### Step 2: Calculate required personnel
+
+| Concept | Calculation |
+|-----------|-------------|
+| Total hours | 560 hours |
+| Project duration | 2 months (352 hrs/person) |
+| Required personnel | 560 ÷ 352 = **1.59** → **2 people** |
+
+> *Note: For safety and to meet deadlines, we use 4 developers working in parallel.*
 
 #### Junior Hourly Cost Calculation
 
 | Role | Cost/hour | Hours | Subtotal |
 |-----|------------|-------|----------|
-| 4 Fullstack Developers (2 months) | $28,400 | 1,408 | $39,987,200 |
-| **Total Personnel** | | 1,408 | **$39,987,200** |
+| Development (560 hrs) | $28,400 | 560 | $15,904,000 |
+| **Total Personnel** | | 560 | **$15,904,000** |
 
-> **Note:** 4 people x 2 months x 22 days/month x 8 hours/day = 1,408 hours.
+> *With 4 people working for 2 months (704 available hours), the project is completed faster.*
 
 | CATEGORY | UNIT | UNIT COST | QUANTITY | SUBTOTAL |
 |--------|--------|-----------------|----------|----------|
-| **PERSONNEL** | hour | | 1,408 | $39,987,200 |
-| 4 Junior Fullstack Developers x 2 months | hour | $28,400 | 1,408 | $39,987,200 |
+| **PERSONNEL** | hour | | 560 | $15,904,000 |
+| Development (ML + Backend + Frontend + Testing) | hour | $28,400 | 560 | $15,904,000 |
 | **EQUIPMENT** | unit | | 4 | $8,000,000 |
 | Development laptops | unit | $2,000,000 | 4 | $8,000,000 |
 | **DIGITAL LICENSES** | package | | | $3,500,000 |
@@ -37,7 +50,7 @@ The pre-operational budget for the **Oceanic Demand Forecast** project is estima
 | **MARKETING** | campaign | $700,000 | 2 | $1,400,000 |
 | Launch campaigns | campaign | $700,000 | 2 | $1,400,000 |
 | | | | | |
-| **TOTAL** | | | | **$55,527,200** |
+| **TOTAL** | | | | **$31,444,000** |
 
 > **Note:** The largest investment corresponds to personnel, as the project requires analysis, design, development, testing, documentation, and system validation activities.  
 >  
@@ -73,15 +86,15 @@ An approximate variable cost of **$90,000 COP per client** is projected.
 | Client onboarding or training | $40,000 |
 | **Estimated variable cost per client** | **$90,000** |
 
-This structure allows estimating financial behavior as the number of clients grows.
+This structure allows estimating financial behavior as the number of clients increases.
 
 ---
 
-### 4 Financial Summary
+### 4. Financial Summary
 
 | Concept | Value |
 |----------|-------|
-| Pre-Operational Investment | $55,527,200 COP |
+| Pre-Operational Investment | $31,444,000 COP |
 | Monthly Fixed Costs | $5,150,000 COP |
 | Variable Cost per Client | $90,000 COP |
 
@@ -93,11 +106,13 @@ Considering a subscription price of **$250,000 COP/month per client**:
 
 ---
 
-## 5. Conclusions
+## 6. Conclusions
 
-The pre-operational budget of **$55,527,200 COP** enables the development of a functional MVP with full demand forecasting capabilities.
+The pre-operational budget of **$31,444,000 COP** enables the development of a functional MVP with full demand forecasting capabilities.
 
-Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP** per client position the product with a scalable and profitable business model starting from client number 21.
+Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP** per client position the product with a scalable and profitable business model starting from client number 32.
+
+---
 
 ## 1.2 Risks
 
