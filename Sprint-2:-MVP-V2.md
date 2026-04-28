@@ -1,6 +1,8 @@
 # 1. Business Case - Oceanic Demand Forecast
 
-### 1. Pre-Operational Budget
+## 1.1 Finance
+
+### 1.1.1 Pre-Operational Budget
 
 The pre-operational budget for the **Oceanic Demand Forecast** project is estimated at **$42,216,000 COP**, based on junior development hours.
 
@@ -56,7 +58,7 @@ The pre-operational budget for the **Oceanic Demand Forecast** project is estima
 
 ---
 
-### 2. Fixed Costs
+### 1.1.2. Fixed Costs
 
 For the operational phase of Oceanic Demand Forecast, estimated monthly fixed costs are **$5,150,000 COP**.
 
@@ -72,7 +74,7 @@ For the operational phase of Oceanic Demand Forecast, estimated monthly fixed co
 
 ---
 
-### 3. Variable Costs
+### 1.1.3 Variable Costs
 
 An approximate variable cost of **$90,000 COP per client** is projected.
 
@@ -88,7 +90,7 @@ This structure allows estimating the financial behavior of the project as the nu
 
 ---
 
-### 4. Financial Summary
+### 1.1.4. Financial Summary
 
 | Concept | Value |
 |----------|-------|
@@ -104,7 +106,7 @@ Considering a subscription price of **$250,000 COP/month per client**:
 
 ---
 
-## 5. Conclusions
+## 1.1.5 Conclusions
 
 The pre-operational budget of **$42,216,000 COP** enables the development of a functional MVP with full demand forecasting capabilities.
 
