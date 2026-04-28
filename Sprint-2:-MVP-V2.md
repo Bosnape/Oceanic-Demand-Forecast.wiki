@@ -354,11 +354,228 @@ Line coverage measures the percentage of lines of code that were actually execut
 
 ## 4.1 Sprint Goal
 
+Building on the end-to-end MVP delivered in Sprint 1, Sprint 2 focused on transforming the platform from a basic data pipeline into a decision-support system that any business user, not just a data analyst, can act on.
+
+This sprint targeted four key areas: 
+1. Upgrading the **inventory module** from hardcoded logic into a fully dynamic analytical engine 
+2. Adding model **accuracy metrics** so users can assess how reliable the forecasts are before acting on them. 
+3. Improving the **data update flow** so that re-uploading files refreshes records intelligently instead of overwriting history.
+4. Build a layer of **contextual guidance** like alerts, status badges, hover-based explanations, and step-by-step reasoning panels, so that a business owner, inventory manager, data analyst, or account manager can look at the dashboard and know exactly what to do next, without needing to interpret raw numbers on their own.
+
+The sprint goal was to make the system genuinely useful in production, not just displaying data, but guiding the user toward the right decision at the right time.
+
 ...
 
 ## 4.2 Functional Compliance Report
 
-...
+### Introduction
+
+This section summarizes the planned functionalities for **Sprint 2**, evaluates the implementation status of each user story against its acceptance criteria, and documents key technical decisions made during development. Sprint 2 built upon the data foundation established in Sprint 1, extending the platform with advanced inventory intelligence, model reliability metrics, and a guided user experience layer designed to support decision-making across different business roles.
+
+---
+
+## Sprint 02 User Stories Overview
+
+|  |  |
+|:-----:|:------:|
+|  | <img width="1000" alt="image" src="https://github.com/user-attachments/assets/2b0bd050-5029-4b84-938d-daee8696e6fe" />|
+
+> *Overview table of all User Stories planned for Sprint 02, including their IDs, descriptions, and status.*
+
+---
+
+## US-08 — Slow-Moving Inventory Detection
+
+> **As an inventory manager, I want the system to identify slow-moving products with immobilized capital so that I can take action to reduce excess stock.**
+
+### Acceptance Criteria
+
+- [x] The system calculates and displays the Days of Holding (DOH) per SKU  
+- [x] Products below a defined turnover threshold are flagged as slow-moving  
+- [x] The inventory dashboard shows the total capital value tied up in slow-moving inventory  
+
+### Implementation Status: ✅ Implemented
+
+### Explanation
+
+The slow-moving inventory detection feature is fully implemented within the `inventory_analysis.py` engine. This process runs automatically after every inventory upload and after each Prophet forecasting model retraining.
+
+The system calculates **Days of Holding (DOH)** for each SKU based on its historical sales velocity rather than using a fixed generic period. This ensures fair and accurate results for both newly launched and mature products.
+
+```python
+sku_effective_days = min(days_since_first_sale_for_sku, 365)
+avg_daily_sales = total_units_sold / sku_effective_days
+days_of_stock = inventory_on_hand / avg_daily_sales (DOH)
+```
+
+Using the SKU’s own historical activity window prevents recently introduced products from being penalized with artificially low demand averages.
+
+### Classification Logic
+
+After calculating DOH, each SKU is automatically classified into one of three inventory health categories:
+
+| DOH Range | Classification | Status |
+|-----------|---------------|--------|
+| ≤ 90 days | Normal rotation | OK (Green) |
+| 91 – 180 days | Slow-moving | Mov. Lento (Yellow) |
+| > 180 days | Dead stock | Stock Muerto (Red) |
+
+These thresholds reflect commonly used inventory management points. For the MVP scope, they are applied universally across products, although the architecture supports future category-specific customization.
+
+### Immobilized Capital Calculation
+
+For every SKU classified as **Slow-moving** or **Dead stock**, the system also calculates the capital trapped in inventory:
+
+```python
+immobilized_capital = inventory_on_hand * unit_cost
+```
+ 
+### Frontend Visibility
+
+The Inventory dashboard displays this analysis through:
+
+- **Capital Inmovilizado** stat card showing total value tied up in flagged products  
+- **Movimiento Lento** stat card showing number of affected SKUs  
+- Color-coded status badges in the inventory table  
+- Quick filter tabs:
+  - Movimiento Lento  
+  - Stock Muerto  
+
+### Evidence
+
+| Order | Description | Result |
+|------:|------------|--------|
+| 1 | Inventory table showing a SKU flagged as slow-moving with its DOH value and yellow status badge. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/844076ca-9790-453d-a0b2-f277dae5e0c0" /> |
+| 2 | Stat cards highlighting total immobilized capital and slow-moving SKU count on the inventory page. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/650f2bce-2761-454c-883f-f09281eae221" /> |
+
+---
+## US-09 — Update Historical Data
+
+> **As a data analyst, I want to update previously uploaded historical data so that the prediction models reflect the most recent information.**
+
+### Acceptance Criteria
+
+- [x] The system allows uploading a new file that replaces or appends to existing historical data
+- [x] Updates are persisted correctly in the database
+
+### Implementation Status: ✅ Implemented
+
+### Explanation
+
+Data updates are handled through an **upsert strategy** on both the sales and inventory upload endpoints. When a new file is uploaded, the system inserts new records and updates existing ones, it never creates duplicates or silently overwrites unrelated data.
+
+```python
+# Unique conflict key for sales
+ON CONFLICT (company_id, item_id, COALESCE(store_id, ''), date)
+DO UPDATE SET units_sold = EXCLUDED.units_sold, sell_price = EXCLUDED.sell_price, ...
+```
+This means uploading a second file with overlapping dates will update those records, while new dates are simply appended, preserving the full historical accumulation that Prophet needs for accurate forecasting. Unsupported file formats (.txt, .pdf, etc.) are rejected with a clear error message before any processing begins.
+
+### Evidence
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | PostgreSQL row count after uploading the first sales CSV — initial records persisted correctly. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/3ba87ba8-4445-45fc-8a86-391e70ac2bd1" /> |
+| 2 | PostgreSQL row count after uploading a second sales CSV with additional dates — rows accumulated via upsert with no duplicates. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/d621d985-b8eb-4616-be7f-e77cded80a47" /> |
+| 3 | Frontend confirmation view showing both uploads processed successfully, with their respective row counts displayed. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/a4049a26-0600-4cf0-98a1-dd51fda497fe" /> |
+
+--- 
+
+## US-10 — Reorder Point Calculation
+
+> **As an inventory manager, I want the system to calculate the reorder point per SKU so that I know exactly at what stock level I should place a new order.**
+
+### Acceptance Criteria
+
+- [x] The system calculates the reorder point per SKU based on lead time and projected demand from the forecast
+- [x] The reorder point is displayed in the inventory table alongside existing stock fields
+- [x] SKUs where current inventory is at or below the reorder point are visually flagged
+
+### Implementation Status: ✅ Implemented
+
+### Explanation
+
+The reorder point is calculated per SKU using the **Prophet forecast** as the demand source, not historical averages, so the threshold adapts to the projected sales trend rather than past behavior.
+
+```python
+avg_daily_forecast = AVG(predicted_demand) over next 30 days from MIN(forecast_date)
+reorder_point      = avg_daily_forecast × lead_time_days
+safety_stock       = avg_daily_forecast × (lead_time_days × 0.25)
+```
+The logic answers one question: "If I place an order today, do I have enough stock to last until it arrives?" The reorder point marks exactly the stock level at which the answer becomes no. A 25% safety stock buffer is also computed to account for demand variability during the lead time window.
+
+When a SKU's current stock falls at or below its reorder point, it is immediately flagged with a Reordenar badge (red) in the inventory table, flagged as the highest priority status in the system. The reorder point value is also displayed as a dedicated column alongside current stock, available stock, and lead time, so the manager can see at a glance how close each SKU is to the threshold.
+
+If no forecast exists for a SKU (Prophet has not run yet), the reorder point is stored as null and the column displays, without breaking the view.
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Inventory table displaying the reorder point column alongside stock fields. |<img width="1200" alt="image" src="https://github.com/user-attachments/assets/0cf32624-4455-4b6e-8475-1de69c67d76f" /> |
+| 2 | SKU flagged with Reordenar badge when current stock is at or below the reorder point. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/5c59c627-e32a-41ff-9b05-6610f3b3bb9d" />|
+
+--- 
+
+## US-11 - Stockout Alerts & Risk Identification
+
+> **As an inventory manager, I want the system to identify SKUs at risk of stockout and alert me when inventory levels are critically low so that I can prioritize reorder decisions before stock runs out.**
+
+### Acceptance Criteria
+
+- [x] The system identifies SKUs where projected demand exceeds available inventory within the lead time window
+- [x] At-risk SKUs are flagged with estimated days until stockout
+- [x] The dashboard displays a prioritized list of at-risk SKUs and their alerts ordered by urgency
+
+### Implementation Status: ✅ Implemented
+
+### Explanation
+
+Stockout risk is evaluated per SKU by comparing available stock against the projected demand during the supplier lead time window. The system operates in two modes depending on data availability.
+
+```python
+demand_during_lead_time = avg_daily_demand × lead_time_days
+```
+### Classification
+```
+if available_stock <= demand_during_lead_time:           → "critical"
+elif available_stock <= demand_during_lead_time × 1.25:  → "low"
+```
+When Prophet forecasts are available, avg_daily_demand is sourced from the model predictions, making the alert forward-looking. If no forecast exists yet, the system automatically falls back to historical sales averages so alerts are still generated without requiring a completed training run.
+
+For each at-risk SKU, the system also computes the suggested order quantity to cover the lead time with a 25% safety margin:
+
+```python
+units_to_order = max(ceil(demand_during_lead_time × 1.25 − available_stock), reorder_quantity)
+```
+
+Alerts are surfaced in two places:
+
+Global notification toast: appears automatically on every page when at-risk SKUs are detected, with a numeric badge on the notification bell showing the total alert count
+
+Dashboard alerts table: displays a prioritized list ordered by urgency (Critical first, then Low), showing each SKU's status, days until stockout, stock vs projected demand, and suggested order quantity
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Global notification toast showing stockout alert on page load. |<img width="1200" alt="image" src="https://github.com/user-attachments/assets/551c5407-7b25-4a34-8110-3820807e7e36" /> |
+| 2 | Dashboard alerts table with SKUs ordered by urgency, including days until stockout and suggested order quantity. |<img width="1200" alt="image" src="https://github.com/user-attachments/assets/d280f46e-4a0e-4683-ba5f-85461a747b44" />|
+| 3 | Inventory table showing "Atención" badge on every at-risk SKU| <img width="1200" alt="image" src="https://github.com/user-attachments/assets/720cd257-27c1-4eba-94ed-00804e1dcc3a" />|
+
+## US-12 - Automatic Prediction Refresh
+
+> **As a data analyst, I want predictions to refresh automatically when new data is available so that the dashboard always reflects the latest forecasts.**
+
+### Acceptance Criteria
+
+- [x] The system detects when new data has been loaded and triggers a prediction refresh automatically
+- [x] The dashboard reflects updated predictions without requiring manual intervention
+- [x] The timestamp of the last prediction run is visible to the user
+
+### Implementation Status: ✅ Implemented
+
+### Explanation
+
+
+
+
 
 ## 4.3 Technical Management
 
