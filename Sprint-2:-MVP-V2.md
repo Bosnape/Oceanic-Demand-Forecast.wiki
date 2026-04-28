@@ -88,7 +88,7 @@ If the file ingestion process is clear and the status messages are understandabl
 
 ### Task #1
 
-**Scenario:** You have just accessed Oceanic Predict for the first time. You have two files ready on your computer: one with historical sales (`ventas_2025.csv`) and another with current inventory (`inventario_2025.csv`). You need to upload them so the platform can generate demand forecasts for your business.
+**Scenario:** You have just accessed Oceanic Predict for the first time. You have two files ready on your computer: one with historical sales (`ventas_202csv`) and another with current inventory (`inventario_2025.csv`). You need to upload them so the platform can generate demand forecasts for your business.
 
 **Instruction:** Upload both files on the platform using the corresponding section and verify that the system has received them correctly.
 
@@ -130,6 +130,89 @@ If the Predictions view presents the model results in a visual and understandabl
 - 4 out of 5 users correctly identify the projected demand range (point value or interval) for the requested period.
 - 4 out of 5 users complete the task in a time between 1:00 min and 2:00 min.
 - At least 3 out of 5 users verbally express that they would trust the results to make a replenishment decision (without the moderator suggesting the answer).
+
+## Hypothesis #3: Inventory Alert Identification with Efficacy and Efficiency
+
+If the Inventory view clearly surfaces stockout alerts and critical SKU statuses, users will be able to identify products at risk of running out of stock without errors (efficacy) and in under 90 seconds (efficiency), allowing them to prioritize restocking decisions before a stockout occurs.
+
+### Pre-task Questions
+
+1. How do you currently find out when a product is about to run out of stock in your store?
+2. What information would you expect a platform to show you when a product is at critical inventory levels?
+
+### Task #3
+
+**Scenario:** You are the operations manager and just received a complaint from one of your store locations that two products were out of stock last weekend, causing lost sales. You want to check which products in your inventory are currently at the highest risk of stocking out so you can act before it happens again.
+
+**Instruction:** Using the platform, find all products currently flagged as critical stock risk and tell the moderator which one you would reorder first and why.
+
+### Post-task Questions
+
+1. Was it clear to you what "critical" meant in the context of this platform? Did the labels and colors help you understand the severity?
+2. Was there any information you expected to see that was missing from the inventory view?
+
+### Evaluation Criteria
+
+- 4 out of 5 users locate the critical stockout alerts without navigating to the wrong section first.
+- 4 out of 5 users complete the task in 30 s to 90 s.
+- At least 3 out of 5 users can explain unprompted what action they would take based on the alert information shown.
+
+---
+
+## Hypothesis #4: Dashboard Overview Comprehension with Efficacy and Efficiency
+
+If the main dashboard presents KPI cards, trend indicators, and alert summaries in a clear and consistent layout, users will be able to obtain a complete snapshot of their business performance without errors (efficacy) and in under 2 minutes (efficiency), reducing the need to navigate to multiple sections to understand the current state of their operation.
+
+### Pre-task Questions
+
+1. When you start your workday, what is the first thing you check to understand how your business is performing?
+2. What three numbers or metrics would you consider essential to see on a single summary screen?
+
+### Task #4
+
+**Scenario:** You are starting your Monday morning and have 5 minutes before a meeting with your team. You want to quickly understand how the business performed last week: whether sales were up or down, if there are any inventory problems to address, and whether the demand forecasts are running correctly.
+
+**Instruction:** Without navigating away from the main Dashboard, gather enough information to give your team a 3-sentence verbal summary of the current state of the business.
+
+### Post-task Questions
+
+1. Were you able to answer all three questions (sales performance, inventory health, forecast status) from the dashboard alone, or did you feel you needed to go elsewhere?
+2. Was there any card, chart, or number on the dashboard whose meaning was unclear or confusing to you?
+
+### Evaluation Criteria
+
+- 4 out of 5 users produce a verbal summary that correctly reflects at least 2 of the 3 requested dimensions (sales, inventory, forecasts).
+- 4 out of 5 users complete the task in 1:00 min to 2:00 min without leaving the dashboard page.
+- At least 3 out of 5 users correctly interpret the delta indicators (e.g., +9.2% vs. prior period) without asking the moderator for clarification.
+
+---
+
+## Hypothesis #5: Platform Navigation and Feature Discovery with Efficacy and Efficiency
+
+If the sidebar navigation uses clear labels and recognizable icons, users will be able to locate any major feature of the platform without errors (efficacy) and in under 30 seconds (efficiency), demonstrating that the information architecture matches users' mental models of a business analytics tool.
+
+### Pre-task Questions
+
+1. When you use a new software tool for the first time, what do you usually look at first to understand how it is organized?
+2. What section names would you expect to find in a platform that helps you manage inventory and forecast sales demand?
+
+### Task #5
+
+**Scenario:** A colleague told you the platform has a section where you can see a bar chart of your best-selling products ranked by volume. You have never used this section before and need to find it on your own.
+
+**Instruction:** Without asking the moderator for help, navigate to the section of the platform that shows historical sales data with a ranking of top-selling products, and tell the moderator when you have found it.
+
+### Post-task Questions
+
+1. Was the name and icon of the section you were looking for intuitive, or did you check other sections first before finding it?
+2. Are there any section names in the sidebar that you find confusing or that you would rename to make them clearer?
+
+### Evaluation Criteria
+
+- 4 out of 5 users navigate directly to the correct section (Ventas Históricas) on their first or second attempt.
+- 4 out of 5 users complete the task in under 30 seconds from the moment the instruction is given.
+- At least 3 out of 5 users confirm that the sidebar label matched what they expected the section to be called.
+
 
 ---
 
