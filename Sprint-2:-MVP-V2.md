@@ -314,7 +314,7 @@ If the sidebar navigation uses clear labels and recognizable icons, users will b
 
 ## General evaluation scale (post-session)
 
-At the end of both tasks, ask the participant to rate each statement from 1 to 5:
+At the end ask the person this question: 
 
 | # | Statement | 1 — Strongly disagree → 5 — Strongly agree |
 |---|-----------|-------------------------------------------|
