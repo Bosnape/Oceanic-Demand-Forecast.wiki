@@ -1,4 +1,4 @@
-# 1. Business Case - Oceanic demand forecast
+# 1. Business Case - Oceanic Demand Forecast
 
 ## 1.1 Finances
 
