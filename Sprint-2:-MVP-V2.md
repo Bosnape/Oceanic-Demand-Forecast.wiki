@@ -77,15 +77,6 @@
 
 # 2. Usability Testing Protocol
 
-**Product:** Oceanic Predict  
-**Version:** MVP v0.4  
-**Date:** April 2026  
-**Moderator:** _________________________________  
-**Participant #:** _____  
-**Target profile:** Manager or owner of a retail SME with basic computer skills
-
----
-
 ## Hypothesis #1: Historical data upload with effectiveness and efficiency
 
 If the file ingestion process is clear and the status messages are understandable, users will be able to upload their sales and inventory files without errors (effectiveness) and in less than 3 minutes (efficiency), enabling the system to successfully start the prediction processing.
