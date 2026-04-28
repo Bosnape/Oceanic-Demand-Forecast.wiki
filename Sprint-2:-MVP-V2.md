@@ -77,175 +77,85 @@
 
 # 2. Usability Testing Protocol
 
-# 2.1 Tasks
-
-### T1. User Authentication (US-16)
-- "As a user, I want to register and log into the platform with secure credentials so that my data and access are protected."
-- Expected flow: Login → Access dashboard
-
----
-
-### T2. Oceanic ERP Integration (US-14)
-- "As a data analyst, I want the platform to synchronize automatically with Oceanic ERP so that sales and inventory data stays current without manual uploads."
-- Expected flow: Connect to ERP → Validate upload
+**Product:** Oceanic Predict  
+**Version:** MVP v0.4  
+**Date:** April 2026  
+**Moderator:** _________________________________  
+**Participant #:** _____  
+**Target profile:** Manager or owner of a retail SME with basic computer skills
 
 ---
 
-### T3.  Sales View (US-15)
-- "As a business owner, I want to explore historical sales data in a dedicated view so that I can analyze past performance by product, store, and time period."
-- Expected flow: Open dashboard → Select metrics → Interpret visualizations
+## Hypothesis #1: Historical data upload with effectiveness and efficiency
+
+If the file ingestion process is clear and the status messages are understandable, users will be able to upload their sales and inventory files without errors (effectiveness) and in less than 3 minutes (efficiency), enabling the system to successfully start the prediction processing.
+
+### Pre-questions
+
+1. How do you currently manage your historical sales and inventory data (Excel, paper, system)?
+2. If you had to upload that data to a web platform, what information would you expect to see after uploading it?
+
+### Task #1
+
+**Scenario:** You have just accessed Oceanic Predict for the first time. You have two files ready on your computer: one with historical sales (`ventas_2025.csv`) and another with current inventory (`inventario_2025.csv`). You need to upload them so the platform can generate demand forecasts for your business.
+
+**Instruction:** Upload both files on the platform using the corresponding section and verify that the system has received them correctly.
+
+### Post-questions
+
+1. Did you always understand what the platform was doing after uploading the files?
+2. Was there any step that caused confusion or that you couldn’t easily find? Which one?
+
+### Evaluation Criteria
+
+- 4 out of 5 users upload both files correctly without needing help from the moderator.
+- 4 out of 5 users complete the task in a time between 1:30 min and 3:00 min.
+- At least 3 out of 5 users correctly identify the processing status indicator (queued, processing, ready).
 
 ---
 
-### T4. Demand Prediction Alerts (US-17)
-- "As a business owner, I want to receive automated alerts when predicted demand deviates significantly from expected levels so that I can respond proactively."
-- Expected flow: Recibe notification → Select product/SKU → View forecast
+## Hypothesis #2: Exploration of predictions with effectiveness and efficiency
+
+If the Predictions view presents the model results in a visual and understandable way, users will be able to interpret the demand forecast of a specific SKU without errors (effectiveness) and in less than 2 minutes (efficiency), generating enough confidence in the results to make replenishment decisions.
+
+### Pre-questions
+
+1. How do you currently decide how much product to order or when to restock your inventory?
+2. Have you used any tool before that makes predictions or projections? Did you trust its results?
+
+### Task #2
+
+**Scenario:** The system has already processed your data and has predictions available. Next week you must place an order with your supplier and need to know how many units of the product **FOODS_3_090** are expected to be sold in the next 30 days to avoid running out of stock or overstocking.
+
+**Instruction:** Using the Predictions section, find the demand forecast for that product for the next month and tell the moderator what decision you would make based on what you see on the screen.
+
+### Post-questions
+
+1. Were the charts and numbers shown by the platform easy to understand? What was the most difficult to interpret?
+2. Would you trust these results to make a real purchasing decision in your business? Why or why not?
+
+### Evaluation Criteria
+
+- 4 out of 5 users correctly identify the projected demand range (point value or interval) for the requested period.
+- 4 out of 5 users complete the task in a time between 1:00 min and 2:00 min.
+- At least 3 out of 5 users verbally express that they would trust the results to make a replenishment decision (without the moderator suggesting the answer).
 
 ---
 
-### T5. Future Inventory Projection (US-18)
-- "As an inventory manager, I want the system to recommend future inventory levels based on demand forecasts so that I can plan replenishment more accurately."
-- Expected flow: View projections → Identify shortages or overstock
+## General evaluation scale (post-session)
 
----
+At the end of both tasks, ask the participant to rate each statement from 1 to 5:
 
-### T6. Export report (US-19)
-- "As a data analyst, I want to export dashboard results in PDF or Excel format so that I can share findings and support planning meetings outside the platform."
-- Expected flow: Select report → Export file
+| # | Statement | 1 — Strongly disagree → 5 — Strongly agree |
+|---|-----------|-------------------------------------------|
+| 1 | I always knew where I was within the platform. | |
+| 2 | The information presented was clear and understandable. | |
+| 3 | I would use this platform regularly to manage my business. | |
+| 4 | I consider the time to complete the tasks reasonable. | |
+| 5 | I would feel comfortable using this platform without additional training. | |
 
----
-
-### T7. Audit logs (US-20)
-- "As a data analyst, I want to review logs of data loads and model execution history so that I can monitor system activity and diagnose issues."
-- Expected flow: Access logs → Filter/search events
-
----
-
-# 2.2 Hypotheses and Research Questions
-
-## General Hypotheses
-- H1: Users can complete key tasks without assistance on their first attempt.
-- H2: Data visualizations improve user understanding and decision-making.
-- H3: Predictions are understandable for non-technical users.
-- H4: Data upload does not create significant friction.
-
----
-
-## Hypotheses and Questions by User Story
-
-### US-16: Authentication
-- Hypothesis: The login flow is clear and efficient.
-- Research Questions:
-  - Can users log in without guidance?
-  - Do users encounter errors during login?
-
----
-
-### US-14: Data Upload
-- Hypothesis: Users can connet their ERP without assistance.
-- Research Questions:
-  - Is the ERP able to connet?
-  - Are upload errors understandable?
-
----
-
-### US-15: Visualization
-- Hypothesis: Dashboards are intuitive and easy to interpret.
-- Research Questions:
-  - Do users understand the charts?
-  - Can they identify trends easily?
-
----
-
-### US-17: Demand Prediction
-- Hypothesis: Users understand and trust the forecast results.
-- Research Questions:
-  - Do users understand what the prediction represents?
-  - Do they trust the output?
-
----
-
-### US-18: Inventory Projection
-- Hypothesis: Inventory projections support planning decisions.
-- Research Questions:
-  - Can users identify shortages or overstock?
-  - Can they make decisions based on this information?
-
----
-
-### US-19: Report Export
-- Hypothesis: Exporting reports is straightforward.
-- Research Questions:
-  - Can users easily find the export option?
-  - Is the exported format useful?
-
----
-
-### US-20: Audit Logs
-- Hypothesis: Logs are understandable and usable.
-- Research Questions:
-  - Do users understand the information displayed?
-  - Can they trace system activity?
-
----
-
-# 2.3 Evaluation Criteria
-
-## 1. Success Rate
-- Percentage of users who complete the task without assistance
-- Target: ≥ 85%
-
----
-
-## 2. Task Completion Time
-- Average time to complete each task
-- Targets:
-  - Login: < 30 seconds  
-  - Data upload: < 1 minutes  
-  - View prediction: < 3 minute  
-
----
-
-## 3. Error Rate
-- Number of errors per task
-- Types:
-  - Critical error (blocks task completion)
-  - Minor error (causes confusion)
-- Target:
-  - ≤ 1 critical error per task
-
----
-
-## 4. Efficiency
-- Steps taken vs expected steps
-- Target: ≤ 20% deviation
-
----
-
-## 5. User Satisfaction
-- Measured using Likert scale (1–5)
-- Evaluation dimensions:
-  - Ease of use
-  - Clarity of information
-  - Trust in the system
-- Target: ≥ 4/5
-
----
-
-## 6. Results Comprehension
-- Percentage of users who correctly interpret:
-  - Predictions
-  - Visualizations
-- Target: ≥ 90%
-
----
-
-## 7. Qualitative Observations
-- Common doubts
-- Friction points
-- User comments and feedback
-
----
+**Final open question:**  
+> Is there anything you would change or add to the platform so that it better fits your way of working?
 
 ## Note
 This protocol defines only the **usability testing plan**.  
