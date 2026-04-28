@@ -146,13 +146,14 @@ At the end of both tasks, ask the participant to rate each statement from 1 to 5
 | 5 | I would feel comfortable using this platform without additional training. | |
 
 **Final open question:**  
-> Is there anything you would change or add to the platform so that it better fits your way of working?
+Is there anything you would change or add to the platform so that it better fits your way of working?
 
 ## Note
-This protocol defines only the **usability testing plan**.  
-Execution, data collection, and analysis will be conducted during **Sprint 3**.
+> This protocol defines only the **usability testing plan**.  
+> Execution, data collection, and analysis will be conducted during **Sprint 3**.
 
-...
+
+---
 
 # 3. Automatic Software Testing
 
