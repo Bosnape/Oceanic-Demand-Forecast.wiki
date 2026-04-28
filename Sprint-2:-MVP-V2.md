@@ -1,28 +1,26 @@
 # 1. Business Case - Oceanic Demand Forecast
 
-## 1.1 Finances
-
 ### 1. Pre-Operational Budget
 
-The pre-operational budget for the **Oceanic Demand Forecast** project is estimated at **$31,444,000 COP**, based on junior development hours.
+The pre-operational budget for the **Oceanic Demand Forecast** project is estimated at **$42,216,000 COP**, based on junior development hours.
 
 #### Step 1: Estimate hours per module
 
 | Module | Estimated Hours (Junior) |
 |--------|--------------------------|
-| Machine Learning (Prophet, models) | 160 hours |
-| Backend (API, DB, validation) | 200 hours |
-| Frontend (Next.js, UI components) | 200 hours |
-| Integration and testing | 100 hours |
-| **Total development hours** | **560 hours** |
+| Machine Learning (Prophet, models) | 220 hours |
+| Backend (API, DB, validation) | 280 hours |
+| Frontend (Next.js, UI components) | 260 hours |
+| Integration and testing | 180 hours |
+| **Total development hours** | **940 hours** |
 
 #### Step 2: Calculate required personnel
 
 | Concept | Calculation |
 |-----------|-------------|
-| Total hours | 560 hours |
+| Total hours | 940 hours |
 | Project duration | 2 months (352 hrs/person) |
-| Required personnel | 560 ÷ 352 = **1.59** → **2 people** |
+| Required personnel | 940 ÷ 352 = **2.67** → **3 people** |
 
 > *Note: For safety and to meet deadlines, we use 4 developers working in parallel.*
 
@@ -30,15 +28,15 @@ The pre-operational budget for the **Oceanic Demand Forecast** project is estima
 
 | Role | Cost/hour | Hours | Subtotal |
 |-----|------------|-------|----------|
-| Development (560 hrs) | $28,400 | 560 | $15,904,000 |
-| **Total Personnel** | | 560 | **$15,904,000** |
+| Development (940 hrs) | $28,400 | 940 | $26,676,000 |
+| **Total Personnel** | | 940 | **$26,676,000** |
 
-> *With 4 people working for 2 months (704 available hours), the project is completed faster.*
+> *With 4 people working for 2 months (704 available hours), the project is completed in less time.*
 
 | CATEGORY | UNIT | UNIT COST | QUANTITY | SUBTOTAL |
 |--------|--------|-----------------|----------|----------|
-| **PERSONNEL** | hour | | 560 | $15,904,000 |
-| Development (ML + Backend + Frontend + Testing) | hour | $28,400 | 560 | $15,904,000 |
+| **PERSONNEL** | hour | | 940 | $26,676,000 |
+| Development (ML + Backend + Frontend + Testing) | hour | $28,400 | 940 | $26,676,000 |
 | **EQUIPMENT** | unit | | 4 | $8,000,000 |
 | Development laptops | unit | $2,000,000 | 4 | $8,000,000 |
 | **DIGITAL LICENSES** | package | | | $3,500,000 |
@@ -50,7 +48,7 @@ The pre-operational budget for the **Oceanic Demand Forecast** project is estima
 | **MARKETING** | campaign | $700,000 | 2 | $1,400,000 |
 | Launch campaigns | campaign | $700,000 | 2 | $1,400,000 |
 | | | | | |
-| **TOTAL** | | | | **$31,444,000** |
+| **TOTAL** | | | | **$42,216,000** |
 
 > **Note:** The largest investment corresponds to personnel, as the project requires analysis, design, development, testing, documentation, and system validation activities.  
 >  
@@ -86,7 +84,7 @@ An approximate variable cost of **$90,000 COP per client** is projected.
 | Client onboarding or training | $40,000 |
 | **Estimated variable cost per client** | **$90,000** |
 
-This structure allows estimating financial behavior as the number of clients increases.
+This structure allows estimating the financial behavior of the project as the number of clients increases.
 
 ---
 
@@ -94,7 +92,7 @@ This structure allows estimating financial behavior as the number of clients inc
 
 | Concept | Value |
 |----------|-------|
-| Pre-Operational Investment | $31,444,000 COP |
+| Pre-Operational Investment | $42,216,000 COP |
 | Monthly Fixed Costs | $5,150,000 COP |
 | Variable Cost per Client | $90,000 COP |
 
@@ -106,12 +104,11 @@ Considering a subscription price of **$250,000 COP/month per client**:
 
 ---
 
-## 6. Conclusions
+## 5. Conclusions
 
-The pre-operational budget of **$31,444,000 COP** enables the development of a functional MVP with full demand forecasting capabilities.
+The pre-operational budget of **$42,216,000 COP** enables the development of a functional MVP with full demand forecasting capabilities.
 
 Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP** per client position the product with a scalable and profitable business model starting from client number 32.
-
 ---
 
 ## 1.2 Risks
