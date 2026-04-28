@@ -107,7 +107,6 @@ Considering a subscription price of **$250,000 COP/month per client**:
 ## 5. Conclusions
 
 The pre-operational budget of **$42,216,000 COP** enables the development of a functional MVP with full demand forecasting capabilities.
-
 Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP** per client position the product with a scalable and profitable business model starting from client number 32.
 ---
 
