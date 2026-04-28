@@ -1,20 +1,103 @@
-# 1. Business Case
+# 1. Business Case - Oceanic demand forecast
 
 ## 1.1 Finances
 
-### 1.1.1 Pre-Operation Budget
+### 1 Pre-Operational Budget
 
-...
+The pre-operational budget for the **Oceanic Demand Forecast** project is estimated at **$55,527,200 COP**, based on junior development hours.
 
-### 1.1.2 Operation Budget
+#### Estimated Hours by Role
 
-#### Fixed Costs
+| Role | Hour Type | Estimated Hours |
+|-----|--------------|-----------------|
+| 4 Junior Fullstack Developers x 2 months | Junior | 1,408 hours |
+| **Total development hours** | | **1,408 hours** |
 
-...
+#### Junior Hourly Cost Calculation
 
-#### Variable Costs
+| Role | Cost/hour | Hours | Subtotal |
+|-----|------------|-------|----------|
+| 4 Fullstack Developers (2 months) | $28,400 | 1,408 | $39,987,200 |
+| **Total Personnel** | | 1,408 | **$39,987,200** |
 
-...
+> **Note:** 4 people x 2 months x 22 days/month x 8 hours/day = 1,408 hours.
+
+| CATEGORY | UNIT | UNIT COST | QUANTITY | SUBTOTAL |
+|--------|--------|-----------------|----------|----------|
+| **PERSONNEL** | hour | | 1,408 | $39,987,200 |
+| 4 Junior Fullstack Developers x 2 months | hour | $28,400 | 1,408 | $39,987,200 |
+| **EQUIPMENT** | unit | | 4 | $8,000,000 |
+| Development laptops | unit | $2,000,000 | 4 | $8,000,000 |
+| **DIGITAL LICENSES** | package | | | $3,500,000 |
+| Development and design tools | package | $3,500,000 | 1 | $3,500,000 |
+| **TRANSPORTATION** | trip/meeting | $70,000 | 12 | $840,000 |
+| In-person meetings and travel | trip | $70,000 | 12 | $840,000 |
+| **INTELLECTUAL PROPERTY REGISTRATION** | process | $1,800,000 | 1 | $1,800,000 |
+| Trademark registration | process | $1,800,000 | 1 | $1,800,000 |
+| **MARKETING** | campaign | $700,000 | 2 | $1,400,000 |
+| Launch campaigns | campaign | $700,000 | 2 | $1,400,000 |
+| | | | | |
+| **TOTAL** | | | | **$55,527,200** |
+
+> **Note:** The largest investment corresponds to personnel, as the project requires analysis, design, development, testing, documentation, and system validation activities.  
+>  
+> **Hours detail:** 2 months x 22 days/month x 8 hours/day = 352 hours per person (full-time).
+
+---
+
+### 2. Fixed Costs
+
+For the operational phase of Oceanic Demand Forecast, estimated monthly fixed costs are **$5,150,000 COP**.
+
+| Item | Monthly Value |
+|-------|---------------|
+| Cloud hosting and server | $400,000 |
+| Maintenance and technical support | $2,500,000 |
+| Renewal of licenses and digital tools | $350,000 |
+| Internet and operational services | $200,000 |
+| Advertising and digital marketing | $500,000 |
+| Administration and operations | $1,200,000 |
+| **Total monthly fixed costs** | **$5,150,000** |
+
+---
+
+### 3. Variable Costs
+
+An approximate variable cost of **$90,000 COP per client** is projected.
+
+| Item | Value per unit or client |
+|-------|---------------------------|
+| Additional customer support | $25,000 |
+| Additional data storage | $15,000 |
+| Notifications and automated reminders | $10,000 |
+| Client onboarding or training | $40,000 |
+| **Estimated variable cost per client** | **$90,000** |
+
+This structure allows estimating financial behavior as the number of clients grows.
+
+---
+
+### 4 Financial Summary
+
+| Concept | Value |
+|----------|-------|
+| Pre-Operational Investment | $55,527,200 COP |
+| Monthly Fixed Costs | $5,150,000 COP |
+| Variable Cost per Client | $90,000 COP |
+
+### Break-even Point
+
+Considering a subscription price of **$250,000 COP/month per client**:
+- **Minimum clients to cover fixed costs:** 32  
+- **Margin per client after variable costs:** $160,000  
+
+---
+
+## 5. Conclusions
+
+The pre-operational budget of **$55,527,200 COP** enables the development of a functional MVP with full demand forecasting capabilities.
+
+Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP** per client position the product with a scalable and profitable business model starting from client number 21.
 
 ## 1.2 Risks
 
