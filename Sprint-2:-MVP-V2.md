@@ -720,7 +720,7 @@ The error becomes visible immediately without requiring a page refresh.
 | 1 | Red message showing invalid format and supported file types  | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/1c8ddeed-f196-4def-ad9e-03b73ac560a4" />
 
 
-### Bug #30 — Missing Columns Error: Message Not Rendered Correctly
+### Bug — Missing Columns Error: Message Not Rendered Correctly
 
 | Field | Detail |
 |---|---|
