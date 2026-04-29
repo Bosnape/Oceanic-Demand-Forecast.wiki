@@ -445,7 +445,7 @@ This sprint targeted four key areas:
 
 The sprint goal was to make the system genuinely useful in production, not just displaying data, but guiding the user toward the right decision at the right time.
 
-...
+---
 
 ## 4.2 Functional Compliance Report
 
@@ -455,7 +455,7 @@ This section summarizes the planned functionalities for **Sprint 2**, evaluates 
 
 ---
 
-## Sprint 02 User Stories Overview
+### Sprint 02 User Stories Overview
 
 |  |  |
 |:-----:|:------:|
@@ -465,19 +465,19 @@ This section summarizes the planned functionalities for **Sprint 2**, evaluates 
 
 ---
 
-## US-08 — Slow-Moving Inventory Detection
+### US-08 — Slow-Moving Inventory Detection
 
 > **As an inventory manager, I want the system to identify slow-moving products with immobilized capital so that I can take action to reduce excess stock.**
 
-### Acceptance Criteria
+#### Acceptance Criteria
 
 - [x] The system calculates and displays the Days of Holding (DOH) per SKU  
 - [x] Products below a defined turnover threshold are flagged as slow-moving  
 - [x] The inventory dashboard shows the total capital value tied up in slow-moving inventory  
 
-### Implementation Status: ✅ Implemented
+#### Implementation Status: ✅ Implemented
 
-### Explanation
+#### Explanation
 
 The slow-moving inventory detection feature is fully implemented within the `inventory_analysis.py` engine. This process runs automatically after every inventory upload and after each Prophet forecasting model retraining.
 
@@ -491,7 +491,7 @@ days_of_stock = inventory_on_hand / avg_daily_sales (DOH)
 
 Using the SKU’s own historical activity window prevents recently introduced products from being penalized with artificially low demand averages.
 
-### Classification Logic
+#### Classification Logic
 
 After calculating DOH, each SKU is automatically classified into one of three inventory health categories:
 
@@ -503,7 +503,7 @@ After calculating DOH, each SKU is automatically classified into one of three in
 
 These thresholds reflect commonly used inventory management points. For the MVP scope, they are applied universally across products, although the architecture supports future category-specific customization.
 
-### Immobilized Capital Calculation
+#### Immobilized Capital Calculation
 
 For every SKU classified as **Slow-moving** or **Dead stock**, the system also calculates the capital trapped in inventory:
 
@@ -511,7 +511,7 @@ For every SKU classified as **Slow-moving** or **Dead stock**, the system also c
 immobilized_capital = inventory_on_hand * unit_cost
 ```
  
-### Frontend Visibility
+#### Frontend Visibility
 
 The Inventory dashboard displays this analysis through:
 
@@ -522,7 +522,7 @@ The Inventory dashboard displays this analysis through:
   - Movimiento Lento  
   - Stock Muerto  
 
-### Evidence
+#### Evidence
 
 | Order | Description | Result |
 |------:|------------|--------|
@@ -530,18 +530,18 @@ The Inventory dashboard displays this analysis through:
 | 2 | Stat cards highlighting total immobilized capital and slow-moving SKU count on the inventory page. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/650f2bce-2761-454c-883f-f09281eae221" /> |
 
 ---
-## US-09 — Update Historical Data
+### US-09 — Update Historical Data
 
 > **As a data analyst, I want to update previously uploaded historical data so that the prediction models reflect the most recent information.**
 
-### Acceptance Criteria
+#### Acceptance Criteria
 
 - [x] The system allows uploading a new file that replaces or appends to existing historical data
 - [x] Updates are persisted correctly in the database
 
-### Implementation Status: ✅ Implemented
+#### Implementation Status: ✅ Implemented
 
-### Explanation
+#### Explanation
 
 Data updates are handled through an **upsert strategy** on both the sales and inventory upload endpoints. When a new file is uploaded, the system inserts new records and updates existing ones, it never creates duplicates or silently overwrites unrelated data.
 
@@ -552,7 +552,7 @@ DO UPDATE SET units_sold = EXCLUDED.units_sold, sell_price = EXCLUDED.sell_price
 ```
 This means uploading a second file with overlapping dates will update those records, while new dates are simply appended, preserving the full historical accumulation that Prophet needs for accurate forecasting. Unsupported file formats (.txt, .pdf, etc.) are rejected with a clear error message before any processing begins.
 
-### Evidence
+#### Evidence
 
 | Order | Description | Result |
 |------:|:------------|:------:|
@@ -562,19 +562,19 @@ This means uploading a second file with overlapping dates will update those reco
 
 --- 
 
-## US-10 — Reorder Point Calculation
+### US-10 — Reorder Point Calculation
 
 > **As an inventory manager, I want the system to calculate the reorder point per SKU so that I know exactly at what stock level I should place a new order.**
 
-### Acceptance Criteria
+#### Acceptance Criteria
 
 - [x] The system calculates the reorder point per SKU based on lead time and projected demand from the forecast
 - [x] The reorder point is displayed in the inventory table alongside existing stock fields
 - [x] SKUs where current inventory is at or below the reorder point are visually flagged
 
-### Implementation Status: ✅ Implemented
+#### Implementation Status: ✅ Implemented
 
-### Explanation
+#### Explanation
 
 The reorder point is calculated per SKU using the **Prophet forecast** as the demand source, not historical averages, so the threshold adapts to the projected sales trend rather than past behavior.
 
@@ -596,26 +596,26 @@ If no forecast exists for a SKU (Prophet has not run yet), the reorder point is 
 
 --- 
 
-## US-11 - Stockout Alerts & Risk Identification
+### US-11 - Stockout Alerts & Risk Identification
 
 > **As an inventory manager, I want the system to identify SKUs at risk of stockout and alert me when inventory levels are critically low so that I can prioritize reorder decisions before stock runs out.**
 
-### Acceptance Criteria
+#### Acceptance Criteria
 
 - [x] The system identifies SKUs where projected demand exceeds available inventory within the lead time window
 - [x] At-risk SKUs are flagged with estimated days until stockout
 - [x] The dashboard displays a prioritized list of at-risk SKUs and their alerts ordered by urgency
 
-### Implementation Status: ✅ Implemented
+#### Implementation Status: ✅ Implemented
 
-### Explanation
+#### Explanation
 
 Stockout risk is evaluated per SKU by comparing available stock against the projected demand during the supplier lead time window. The system operates in two modes depending on data availability.
 
 ```python
 demand_during_lead_time = avg_daily_demand × lead_time_days
 ```
-### Classification
+#### Classification
 ```
 if available_stock <= demand_during_lead_time:           → "critical"
 elif available_stock <= demand_during_lead_time × 1.25:  → "low"
@@ -640,19 +640,19 @@ Dashboard alerts table: displays a prioritized list ordered by urgency (Critical
 | 2 | Dashboard alerts table with SKUs ordered by urgency, including days until stockout and suggested order quantity. |<img width="1200" alt="image" src="https://github.com/user-attachments/assets/d280f46e-4a0e-4683-ba5f-85461a747b44" />|
 | 3 | Inventory table showing "Atención" badge on every at-risk SKU| <img width="1200" alt="image" src="https://github.com/user-attachments/assets/720cd257-27c1-4eba-94ed-00804e1dcc3a" />|
 
-## US-12 - Automatic Prediction Refresh
+### US-12 - Automatic Prediction Refresh
 
 > **As a data analyst, I want predictions to refresh automatically when new data is available so that the dashboard always reflects the latest forecasts.**
 
-### Acceptance Criteria
+#### Acceptance Criteria
 
 - [x] The system detects when new data has been loaded and triggers a prediction refresh automatically
 - [x] The dashboard reflects updated predictions without requiring manual intervention
 - [x] The timestamp of the last prediction run is visible to the user
 
-### Implementation Status: ✅ Implemented
+#### Implementation Status: ✅ Implemented
 
-### Explanation
+#### Explanation
 
 Every time a new sales file is uploaded, the system automatically triggers the Prophet training pipeline in the background, no manual action required. The pipeline transitions the data source status from `uploaded` → `processing` → `ready`, and the frontend polls this status every 10 seconds, updating the UI in real time without a page reload. Once training completes, all forecast views refresh automatically and the timestamp of the last prediction run becomes visible in the top right of the Predictions page.
 
@@ -661,19 +661,19 @@ Every time a new sales file is uploaded, the system automatically triggers the P
 | 1 | Predictions page showing forecast and last run timestamp after uploading the first sales file. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/e6cf9718-2229-4cbb-9d79-cd48499b5b93" /> |
 | 2 | Predictions page after uploading a second sales file — timestamp updated and forecast refreshed automatically. |<img width="1200" alt="image" src="https://github.com/user-attachments/assets/987594ab-dd39-48e0-808b-d237354e005c" />|
 
-## US-13 - Model Accuracy Metrics
+### US-13 - Model Accuracy Metrics
 
 > **As a data analyst, I want to see prediction accuracy metrics so that I can assess the reliability of the forecasting models.**
 
-### Acceptance Criteria
+#### Acceptance Criteria
 
 - [x] The system displays MAE, RMSE, and MAPE for each SKU's prediction model
 - [x] Actual vs. predicted values are visualized with variance percentages
 - [x] The system displays the accuracy metrics corresponding to the last prediction run
 
-### Implementation Status: ✅ Implemented
+#### Implementation Status: ✅ Implemented
 
-### Explanation
+#### Explanation
 
 After each Prophet training run, the system automatically computes five accuracy metrics per SKU using the last ~20% of historical data as a validation window, and persists them in the `model_metrics` table. These are exposed through `GET /api/predictions/metrics` and displayed in the **"Ver métricas del modelo"** modal on the Predictions page.
 
@@ -684,9 +684,9 @@ MAPE thresholds are labeled as Excellent / Good / Moderate / High Uncertainty ra
 | Order | Description | Result |
 |------:|:------------|:------:|
 | 1 | Predictions page showing the "Ver métricas del modelo" button. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/3e73bd00-4233-4e11-8d2c-214b17c408c5" /> |
-| 2 | Metrics mbutton open — reliability banner, aggregate cards with color coding, and per-SKU table. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/ef71c231-6b01-4593-bbed-d7f58f9551c5" /> |
+| 2 | Metrics button open — reliability banner, aggregate cards with color coding, and per-SKU table. | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/ef71c231-6b01-4593-bbed-d7f58f9551c5" /> |
 
-## BUG - No error message displayed when uploading unsupported file format
+### BUG - No error message displayed when uploading unsupported file format
 
 
 | Field | Detail |
@@ -697,15 +697,15 @@ MAPE thresholds are labeled as Excellent / Good / Moderate / High Uncertainty ra
 | **Status** | ✅ Resolved |
 
 
-### Description
+#### Description
 
 When uploading a file with an unsupported format (`.docx`, `.pdf`, etc.) on the Data Ingestion page, the backend correctly rejected the file, but the frontend did not display any error message to the user. The interface remained silent, giving no indication of what went wrong.
 
-### Root Cause
+#### Root Cause
 
 The upload component did not render the `message` field from the error response when the status code was different from 200. The validation message existed in the backend but never reached the UI.
 
-### Implemented Fix
+#### Implemented Fix
 
 The frontend now captures the backend error message and displays it in red below the file selector, with the text:
 
@@ -713,14 +713,14 @@ The frontend now captures the backend error message and displays it in red below
 
 The error becomes visible immediately without requiring a page refresh.
 
-### Evidence
+#### Evidence
 
 | Order | Description | Result |
 |------:|:------------|:------:|
 | 1 | Red message showing invalid format and supported file types  | <img width="1200" alt="image" src="https://github.com/user-attachments/assets/1c8ddeed-f196-4def-ad9e-03b73ac560a4" />
 
 
-## Bug #30 — Missing Columns Error: Message Not Rendered Correctly
+### Bug #30 — Missing Columns Error: Message Not Rendered Correctly
 
 | Field | Detail |
 |---|---|
@@ -729,14 +729,14 @@ The error becomes visible immediately without requiring a page refresh.
 | **Related US** | US-02 — Data Validation |
 | **Status** | ✅ Resolved |
 
-### Description
+#### Description
 
 When uploading a file with missing required columns, the system correctly rejected the file, but the error message was not rendered in a readable or user-friendly format.
 
-### Fix
+#### Fix
 The error message is now properly rendered, clearly listing the missing columns.
 
-### Evidence
+#### Evidence
 
 | Order | Description | Result |
 |------:|:------------|:------:|
