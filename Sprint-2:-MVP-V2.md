@@ -130,18 +130,6 @@ Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP*
 
 ### 1.2.2 Probability and Impact Matrix
 
-| Risk | Probability | Impact |
-|------|-------------|--------|
-| R1 | High | High |
-| R2 | Medium | High |
-| R3 | High | Medium |
-| R4 | Medium | Medium |
-| R5 | Medium | Medium |
-| R6 | Medium | High |
-| R7 | Low | High |
-
-> Probability and impact are assessed on a three-point scale: High / Medium / Low.
-
 ![Matrix](https://github.com/user-attachments/assets/d4572b0c-37f6-41ce-a921-154a729ecc93)
 
 ---
