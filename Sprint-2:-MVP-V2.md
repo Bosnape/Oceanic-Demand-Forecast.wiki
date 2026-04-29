@@ -142,6 +142,8 @@ Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP*
 
 > Probability and impact are assessed on a three-point scale: High / Medium / Low.
 
+<img width="1972" height="732" alt="image" src="https://github.com/user-attachments/assets/d4572b0c-37f6-41ce-a921-154a729ecc93" />
+
 ---
 
 ### 1.2.3 RACI Matrix
@@ -159,17 +161,15 @@ Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP*
 
 ### 1.2.4 Mitigation Strategies
 
-| Code | Probability | Impact | Responsible | Action |
-|------|-------------|--------|-------------|--------|
-| R1 | High | High | Tester / QA (Juan Felipe) | Implement input validation at upload time that rejects files with missing required columns, drops rows with null values in critical fields, and warns the user about data quality issues before processing begins. Provide reference CSV templates so clients upload data in the correct format. |
-| R2 | Medium | High | Backend Dev (Martin) | Evaluate multiple forecasting models (Prophet, ETS, ARIMA) using the same dataset and compare accuracy metrics (MAE, RMSE, MAPE). Select the model with the best aggregate performance and document the decision. A baseline comparison script (`compare_models.py`) is already present in the repository. |
-| R3 | High | Medium | Scrum Master (Pablo) | Follow GitHub Flow strictly — short-lived branches, pull requests with peer review, and weekly sprint ceremonies. Use GitHub Projects to track backlog items and detect blockers early. |
-| R4 | Medium | Medium | Scrum Master (Pablo) / Product Owner | Hold weekly meetings with the Product Owner to review progress, validate acceptance criteria before implementation starts, and refine the backlog collaboratively. All user story criteria must be read before coding. |
-| R5 | Medium | Medium | Backend Dev (Martin) | Use isolated Python virtual environments (`venv`) for the backend and a pinned `package.json` for the frontend to ensure reproducible environments. Document setup steps in the README. Back up the PostgreSQL database regularly. |
-| R6 | Medium | High | Backend Dev (Martin) | Apply time-series cross-validation using Prophet's built-in `cross_validation` utility with a sliding window approach. Evaluate model performance on a held-out validation window and report MAPE per SKU so users can identify unreliable forecasts. |
-| R7 | Low | High | Scrum Master (Pablo) | Document all critical modules — particularly the Prophet pipeline (`prophet_demand_forecast.py`) and inventory analysis (`inventory_analysis.py`) — with inline comments and architecture notes in the wiki. Conduct at least one knowledge-sharing session per sprint so more than one person can maintain each component. |
-
-<img width="1972" height="732" alt="image" src="https://github.com/user-attachments/assets/d4572b0c-37f6-41ce-a921-154a729ecc93" />
+| Risk | Strategy | Responsible |
+|------|----------|-------------|
+| R1 – Insufficient or low-quality data | Implement input validation at upload time that rejects files with missing required columns, drops rows with null values in critical fields, and warns the user about data quality issues before processing begins. Provide reference CSV templates so clients upload data in the correct format. | Tester / QA (Juan Felipe) |
+| R2 – Poor model selection | Evaluate multiple forecasting models (Prophet, ETS, ARIMA) using the same dataset and compare accuracy metrics (MAE, RMSE, MAPE). Select the model with the best aggregate performance and document the decision. A baseline comparison script (`compare_models.py`) is already present in the repository. | Backend Dev (Martin) |
+| R3 – Development delays | Follow GitHub Flow strictly — short-lived branches, pull requests with peer review, and weekly sprint ceremonies. Use GitHub Projects to track backlog items and detect blockers early. | Scrum Master (Pablo) |
+| R4 – Misalignment with the Product Owner | Hold weekly meetings with the Product Owner to review progress, validate acceptance criteria before implementation starts, and refine the backlog collaboratively. All user story criteria must be read before coding. | Scrum Master (Pablo) / Product Owner |
+| R5 – Technical issues | Use isolated Python virtual environments (`venv`) for the backend and a pinned `package.json` for the frontend to ensure reproducible environments. Document setup steps in the README. Back up the PostgreSQL database regularly. | Backend Dev (Martin) |
+| R6 – Model overfitting | Apply time-series cross-validation using Prophet's built-in `cross_validation` utility with a sliding window approach. Evaluate model performance on a held-out validation window and report MAPE per SKU so users can identify unreliable forecasts. | Backend Dev (Martin) |
+| R7 – Dependency on a single team member | Document all critical modules — particularly the Prophet pipeline (`prophet_demand_forecast.py`) and inventory analysis (`inventory_analysis.py`) — with inline comments and architecture notes in the wiki. Conduct at least one knowledge-sharing session per sprint so more than one person can maintain each component. | Scrum Master (Pablo) |
 
 
 ---
