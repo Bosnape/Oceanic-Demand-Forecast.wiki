@@ -169,6 +169,8 @@ Monthly operating costs of **$5,150,000 COP** in fixed costs plus **$90,000 COP*
 | R6 | Medium | High | Backend Dev (Martin) | Apply time-series cross-validation using Prophet's built-in `cross_validation` utility with a sliding window approach. Evaluate model performance on a held-out validation window and report MAPE per SKU so users can identify unreliable forecasts. |
 | R7 | Low | High | Scrum Master (Pablo) | Document all critical modules — particularly the Prophet pipeline (`prophet_demand_forecast.py`) and inventory analysis (`inventory_analysis.py`) — with inline comments and architecture notes in the wiki. Conduct at least one knowledge-sharing session per sprint so more than one person can maintain each component. |
 
+<img width="1972" height="732" alt="image" src="https://github.com/user-attachments/assets/d4572b0c-37f6-41ce-a921-154a729ecc93" />
+
 
 ---
 
