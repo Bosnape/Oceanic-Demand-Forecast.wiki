@@ -29,10 +29,18 @@ Track our development progress through our sprint planning and execution:
 - Software quality: naming standards, static code analysis, branching strategy, and CI pipeline
 - Sprint development: functional compliance report per user story and technical management
 
-### Upcoming Sprints
+### [Sprint 2: MVP V2](https://github.com/Bosnape/Oceanic-Demand-Forecast/wiki/Sprint-2%3A-MVP-V2)
+- Business case: pre-operational budget, fixed/variable costs, break-even analysis, and risk inventory
+- Usability testing protocol: 5 hypotheses covering upload, predictions, inventory alerts, dashboard, and navigation
+- Automatic testing: 30 automated tests (19 backend with pytest, 11 frontend with Jest), CI pipeline via GitHub Actions
+- Sprint development: functional compliance report per user story and technical management
 
-- **Sprint 2: MVP V2** *(In progress)*
-- **Sprint 3: Final Product** *(Planned)*
+### [Sprint 3: Final Product](https://github.com/Bosnape/Oceanic-Demand-Forecast/wiki/Sprint-3%3A-Final-Product) *(In progress)*
+- Business case: project viability analysis and final conclusions
+- Usability testing execution: results, analysis, and UI adjustments
+- User manual
+- Application deployment on public cloud
+- Sprint development: functional compliance report per user story and technical management
 
 ## Meetings
 
