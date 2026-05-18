@@ -208,7 +208,9 @@ Below both alert tables, a **Distribución por Categoría** chart shows a breakd
 
 Navigate to **Predicciones** in the sidebar. This page shows the statistical forecast for each product for the next 90 days, generated automatically after each sales data upload.
 
-![Predictions page overview](https://github.com/user-attachments/assets/faf6eaf2-ef0c-4410-a060-97224350d3ea)
+![Predictions page overview 1](https://github.com/user-attachments/assets/0ee3ead6-88be-4e62-870b-23a80fe93131)
+
+![Predictions page overview 2](https://github.com/user-attachments/assets/6f73809c-2e46-45b4-bc13-35bd7ddea78d)
 
 ### 5.1 Summary Cards
 
