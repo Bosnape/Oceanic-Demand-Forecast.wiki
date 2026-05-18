@@ -42,7 +42,7 @@ Purpose: Discuss the PO's feedback regarding the Sprint 1 overall implementation
 
 ## Sprint 3 Meetings
 
-### Weekly 6: 08-05-2026
+### Weekly 7: 08-05-2026
 
 ![SS](https://github.com/user-attachments/assets/7d39d650-33ed-42dc-b397-0fab1e51f35f)
 
