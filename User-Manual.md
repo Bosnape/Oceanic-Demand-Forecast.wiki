@@ -30,8 +30,7 @@ This manual covers every section of the platform. Whether you are logging in for
 
 Open a web browser and navigate to the platform URL. You will land on the login page.
 
-![Login page](screenshots/login.png)
-<!-- Captura: pantalla de login mostrando el formulario con campos de email y contraseña a la derecha y el panel visual de la marca a la izquierda -->
+![Login page](https://github.com/user-attachments/assets/42e279b3-b594-4fea-8db1-321bc2971199)
 
 Enter your email address and password, then click **Ingresar al Dashboard**. If your credentials are correct, you will be redirected to the Dashboard automatically.
 
@@ -50,8 +49,7 @@ Once logged in, a sidebar menu appears on the left side of every page. It contai
 | **Ingesta de Datos** | Upload your sales and inventory files |
 | **Audit Logs** | History of data uploads and model executions |
 
-![Sidebar navigation](screenshots/sidebar.png)
-<!-- Captura: sidebar expandido mostrando todos los items del menú con sus iconos y el nombre del usuario logueado en la parte inferior -->
+![Sidebar navigation](https://github.com/user-attachments/assets/eeae5a68-3adb-4a9f-b882-a02010c94349)
 
 Click any item to navigate to that section. The sidebar can be collapsed to a narrow icon-only view by clicking the arrow at the top — useful on smaller screens or when you want more space for charts.
 
@@ -65,8 +63,7 @@ Your name and role appear at the bottom of the sidebar. Click **Cerrar sesión**
 
 Navigate to **Ingesta de Datos** in the sidebar.
 
-![Data ingestion page](screenshots/data-ingestion-upload.png)
-<!-- Captura: página de Ingesta de Datos mostrando el selector de tipo (Ventas/Inventario), la zona de drag-and-drop y la checklist de campos requeridos a la derecha -->
+![Data ingestion page](https://github.com/user-attachments/assets/e222fb0e-455e-4dca-9915-808b0ea52615)
 
 ### 3.1 Uploading Sales Data
 
@@ -79,8 +76,7 @@ Sales data is required for the platform to generate demand forecasts.
 5. A green **"Procesado exitosamente"** badge with the row count confirms the upload succeeded. If an error occurred, a red message will appear explaining the reason.
 6. To verify your file looks correct, click the **eye icon** next to a successfully processed file to preview the first 10 rows.
 
-![Upload success](screenshots/data-ingestion-success.png)
-<!-- Captura: panel de archivos cargados mostrando un archivo con badge verde "Procesado exitosamente" y el conteo de filas procesadas, con el ícono de ojo visible -->
+![Upload success](https://github.com/user-attachments/assets/d78ec16a-bedc-4014-8422-0324312c24b5)
 
 **Required columns for sales files:**
 
@@ -122,8 +118,7 @@ You can upload updated files at any time. The platform uses a smart update strat
 
 Click the **Historial de Cargas** tab to see a full list of previously uploaded files, including their status, number of records processed, and any error messages.
 
-![Upload history tab](screenshots/data-ingestion-history.png)
-<!-- Captura: tab "Historial de Cargas" mostrando una tabla con archivos previos, fechas, tipos, número de filas y badges de estado (Exitoso/Error) -->
+![Upload history tab](https://github.com/user-attachments/assets/6ca29af8-f14c-471f-a9ea-803645a07a3e)
 
 ### 3.5 Error Messages
 
@@ -139,8 +134,9 @@ If a file is rejected, the platform displays a red error message below the file 
 
 The Dashboard is the first page you see after logging in. It provides a real-time snapshot of your business: sales performance, demand alerts, and inventory health — all in one view.
 
-![Dashboard overview](screenshots/dashboard-overview.png)
-<!-- Captura: pantalla completa del dashboard mostrando los 4 KPI cards en la parte superior, los dos paneles de alertas (Stockout Alerts y Demand Alerts) debajo lado a lado, y los charts de resumen en la parte inferior -->
+![Dashboard overview 1](https://github.com/user-attachments/assets/ab31b39a-acfd-469f-b5e7-0abf12d7bf44)
+
+![Dashboard overview 2](https://github.com/user-attachments/assets/c0c44426-75d2-4468-b248-7338a138584a)
 
 ### 4.1 KPI Cards
 
@@ -185,8 +181,7 @@ Each row shows:
 
 A question mark icon next to the table header opens a help tooltip explaining how to interpret the figures.
 
-![Demand alerts table](screenshots/dashboard-demand-alerts.png)
-<!-- Captura: tabla de alertas de demanda con al menos una alerta "Crítico" visible, mostrando el badge de Tipo con severidad y dirección, el % de desviación y los valores de Histórico → Pronóstico -->
+![Demand alerts table](https://github.com/user-attachments/assets/e7cec1e4-3be9-43c0-a2b6-bba6b8a58b08)
 
 > **How to act on alerts:** For a surge alert, go to **Inventario** to confirm you have enough stock to meet higher demand. For a decline alert, consider placing a smaller order next time to avoid overstocking.
 
