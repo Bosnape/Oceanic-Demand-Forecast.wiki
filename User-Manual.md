@@ -11,6 +11,7 @@
 - [7. Inventory (Inventario)](#7-inventory-inventario)
 - [8. Audit Logs](#8-audit-logs)
 - [9. Frequently Asked Questions](#9-frequently-asked-questions)
+- [10. Glossary](#10-glossary)
 
 ---
 
@@ -69,7 +70,7 @@ Navigate to **Ingesta de Datos** in the sidebar.
 
 Sales data is required for the platform to generate demand forecasts.
 
-1. Make sure **Ventas** is selected at the top of the page (it is selected by default).
+1. In the **Cargar Archivos** card, make sure **Ventas** is selected (it is selected by default).
 2. Drag your file into the upload area, or click the area to open a file picker.
 3. The platform accepts **CSV, XLSX, and XLS** files up to 10 MB.
 4. Once the file is selected, it appears in the list and begins uploading. You will see a progress bar followed by a **"Procesando datos..."** message while the server validates and stores the records. This is normal — wait for it to complete before navigating away.
@@ -95,7 +96,7 @@ Optional columns such as `store_id`, `cat_id`, and `dept_id` are accepted and wi
 
 Inventory data allows the platform to calculate reorder points, flag slow-moving stock, and project when stock levels will fall below safe thresholds.
 
-1. Click the **Inventario** button at the top of the page to switch the upload type.
+1. In the **Cargar Archivos** card, click the **Inventario** button to switch the upload type.
 2. Drag and drop your inventory file or click to browse.
 3. The same format rules apply (CSV, XLSX, XLS, up to 10 MB).
 
@@ -153,20 +154,32 @@ The percentage change indicator on **Ventas del Mes** uses green for improvement
 
 > **What to do:** A declining **Ventas del Mes** is a signal to investigate further — check the **Predicciones** page to see if the drop is expected or if a demand alert explains it. A rising **Alertas Activas** means products need restocking attention; go to the alert tables below or the **Inventario** page to act.
 
-### 4.2 Stockout Alerts Table
+### 4.2 Summary Charts
 
-The left alert panel shows all products currently at risk of running out of stock before the next supplier delivery arrives. Each row displays:
+Below the KPI cards, two charts provide an immediate visual overview of demand and inventory health:
 
-- **SKU** — product identifier
-- **Status** — Critical or Low; Critical means stock will run out within the lead time window (the days needed to receive a new order)
-- **Days until stockout** — how many days of stock remain at current demand rates
-- **Pedir** — suggested quantity to order, including a 25% safety margin on top of forecasted demand during the lead time
+| Chart | What it shows |
+|-------|--------------|
+| **Top 5 SKUs — Demanda Pronosticada** | The five products with the highest forecast demand over the next 90 days — useful for prioritizing purchasing budgets |
+| **Top SKUs por Stock** | Current stock levels compared to the reorder point for each product, making it easy to spot which SKUs are running closest to their threshold |
+
+### 4.3 Stockout Alerts Table
+
+Below the charts, the left alert panel lists all products currently at risk of running out of stock before the next supplier delivery arrives:
+
+| Column | Meaning |
+|--------|---------|
+| **Estado** | Alert severity — **Critical** means stock will run out within the lead time window; **Low** means stock is running low but not immediately at risk |
+| **SKU** | Product identifier |
+| **Días hasta sin stock** | How many days of stock remain at the current demand rate |
+| **Stock / Demanda** | Current stock level compared to average daily demand |
+| **Pedir** | Suggested quantity to order, including a 25% safety margin on top of forecasted demand during the lead time |
 
 Alerts are sorted from most urgent to least, so the first row always represents the product requiring immediate action.
 
 > **Forecast vs. historical data:** A banner at the top of the alert table indicates whether reorder quantities are based on the demand forecast (more accurate) or on historical sales averages (used as a fallback when no forecast is available yet). If you see a warning banner, upload sales data and wait for the model to finish training to get forecast-based recommendations.
 
-### 4.3 Demand Alerts Table
+### 4.4 Demand Alerts Table
 
 The right alert panel surfaces products whose **predicted demand** deviates significantly from their recent historical behavior. A demand alert does not mean stock is currently low — it means that sales volume is expected to change substantially.
 
@@ -185,13 +198,9 @@ A question mark icon next to the table header opens a help tooltip explaining ho
 
 > **How to act on alerts:** For a surge alert, go to **Inventario** to confirm you have enough stock to meet higher demand. For a decline alert, consider placing a smaller order next time to avoid overstocking.
 
-### 4.4 Summary Charts
+### 4.5 Category Distribution
 
-Below the alert panels, the dashboard displays three supporting charts:
-
-- **Top 5 SKUs — Demanda Pronosticada:** A horizontal bar chart of the five products with the highest forecast demand over the next 90 days — useful for prioritizing purchasing budgets.
-- **Top SKUs por Stock:** A bar chart comparing current stock levels against the reorder point for each product, making it easy to spot which SKUs are running closest to their threshold.
-- **Distribución por Categoría:** A breakdown of sales by product category (FOODS, HOUSEHOLD, HOBBIES), giving a quick sense of where revenue is concentrated.
+Below both alert tables, a **Distribución por Categoría** chart shows a breakdown of sales by product category (FOODS, HOUSEHOLD, HOBBIES), giving a quick sense of where revenue is concentrated.
 
 ---
 
@@ -348,7 +357,7 @@ Status badges communicate priority at a glance:
 | Badge | Color | Meaning |
 |-------|-------|---------|
 | **Reordenar** | Red | Stock is at or below the reorder point — place an order now |
-| **Atención** | Orange | Stock is within 25% of the reorder point — monitor closely |
+| **Atención** | Orange | Stock will cover the lead time period but falls short of the recommended 25% safety buffer — consider placing an order soon |
 | **Mov. Lento** | Yellow | More than 90 days of stock at the current sales rate |
 | **Stock Muerto** | Red | More than 180 days of stock — consider promotions or writedowns |
 | **OK** | Green | Stock levels are healthy |
@@ -363,7 +372,7 @@ Click **Vista Proyección** to switch to the stock forecast grid. This view show
 
 Each card shows the SKU, store, status badge, and a miniature line chart of the projected stock level declining over 30 days. A dashed orange line marks the reorder point. Use the **SKU dropdown** at the top of the grid to filter down to a single product and see a larger view.
 
-Click any card to open a detailed modal:
+Click any card to open a detail dialog:
 
 ![Inventory projection detail](https://github.com/user-attachments/assets/542df3ee-c21b-49df-aab6-ea0b2c0c87fa)
 
@@ -409,7 +418,9 @@ The **Ejecuciones del modelo** tab lists every time the forecast model was retra
 | **Fecha** | When the training run started |
 | **SKUs** | Number of products trained |
 | **Estado** | Success or Error |
-| **MAE / RMSE / MAPE** | Accuracy metrics from that run |
+| **MAE prom.** | Average Mean Absolute Error across all modeled SKUs for that run |
+| **RMSE prom.** | Average Root Mean Square Error across all modeled SKUs |
+| **MAPE prom.** | Average Mean Absolute Percentage Error across all modeled SKUs |
 | **Coverage prom.** | Average prediction interval coverage across all modeled SKUs |
 | **Duración (s)** | Training time in seconds |
 | **Error** | Error message if the training run failed |
@@ -420,32 +431,55 @@ Reviewing these logs over time lets you track whether forecast accuracy is impro
 
 ## 9. Frequently Asked Questions
 
-**What is a SKU?**
-SKU stands for Stock Keeping Unit — it is the unique code that identifies each product you sell. Throughout the platform, "SKU" and "product" are used interchangeably.
-
-**What is lead time?**
-Lead time is the number of days between placing an order with your supplier and receiving the goods. You provide this value when uploading inventory data, and the platform uses it to calculate when you need to reorder each product before stock runs out.
-
 **What is the difference between Stockout Alerts and Demand Alerts?**
+
 They signal different problems. **Stockout alerts** (left panel on the Dashboard) warn you that a product's physical stock is running low and may run out before your next delivery arrives — the action is to place an order now. **Demand alerts** (right panel) warn you that predicted sales volume for a product will be significantly higher or lower than usual — the action is to adjust your next order quantity accordingly. Both types are important, but they require different responses.
 
 **How long does the model take to train after I upload data?**
+
 Training can take several minutes depending on the size of your dataset. The **Predicciones** page shows a processing notice while the model is running — once it finishes, forecasts and inventory analysis update automatically.
 
 **Can I upload data more than once?**
+
 Yes. Re-uploading does not create duplicates. Existing records for the same product and date are refreshed, and new records are added. Upload updated data as often as you need.
 
 **The Predictions page shows no data. What should I do?**
+
 First confirm that you have uploaded at least one sales file on the **Ingesta de Datos** page. If data was uploaded and nothing appears, check the **Audit Logs** for errors on the last upload or the last model execution — the error message there will tell you what went wrong.
 
 **A forecast looks very different from what I expected. How do I validate it?**
+
 Go to **Ventas Históricas** and review the sales history for that product. Forecasts are based on past patterns, so if something unusual happened — a promotion, a supply disruption, a one-off bulk order — the model may have learned from that anomaly. If the historical data looks abnormal for a specific period, consider re-uploading a corrected file. You can also check the product's MAPE by clicking **Ver métricas del modelo** on the Predicciones page: a high MAPE means the model has lower confidence in that product's forecast.
 
 **Which page should I check first each day?**
+
 Start with the **Dashboard** — it gives you an immediate view of active alerts, this month's revenue trend, and stock health. If you see alerts, go to **Inventario** to act on them. Before placing supplier orders, visit **Predicciones** for the 90-day forecast. Use **Ventas Históricas** when you need to investigate a specific product's past performance or validate a forecast.
 
 **What file formats are supported?**
+
 CSV (`.csv`), Excel 2007+ (`.xlsx`), and older Excel format (`.xls`). Files must not exceed 10 MB. Formats such as `.pdf`, `.docx`, and `.txt` are rejected with a clear error message.
 
 **The inventory page shows "Capital Inmovilizado" highlighted. What should I do?**
+
 It means some products have more stock on hand than they can sell in the near term — cash that is sitting idle rather than generating revenue. Review the slow-moving items in the inventory table and consider running a promotion to move the stock, reducing the size of future orders for those products, or negotiating a return with your supplier if possible.
+
+---
+
+## 10. Glossary
+
+| Term | Definition |
+|------|-----------|
+| **Bias** | The average over- or under-prediction across the forecast period. A positive bias means the model tends to overestimate demand; a negative bias means it tends to underestimate. Visible in the model metrics panel. |
+| **Capital Inmovilizado** | The total monetary value of inventory that has not sold within a reasonable period. A high value indicates cash tied up in stock rather than generating revenue. |
+| **Cobertura del Intervalo** *(Coverage prom.)* | The percentage of actual sales observations that fell within the model's predicted confidence bands. A well-calibrated model typically achieves 80–90% coverage. |
+| **Días de Stock** | How many days the current inventory level will last at the present sales rate. Calculated as current stock ÷ average daily demand. |
+| **Lead Time** | The number of days between placing a replenishment order with a supplier and receiving the goods. Provided when uploading inventory data; used to calculate the reorder point. |
+| **MAE** *(Mean Absolute Error)* | The average absolute difference, in units, between what the model predicted and what actually sold. Expressed in the same units as sales — lower is better. |
+| **MAPE** *(Mean Absolute Percentage Error)* | The average percentage gap between predicted and actual sales. Below 15% is excellent; below 30% is acceptable for most purchasing decisions. |
+| **Punto de Reorden** *(Reorder Point)* | The stock level at which a replenishment order must be placed to avoid running out before the next delivery arrives. Calculated from average daily demand, lead time, and safety stock. |
+| **RMSE** *(Root Mean Square Error)* | A forecast accuracy metric that penalizes large prediction errors more heavily than MAE. Expressed in the same units as sales. |
+| **Safety Stock** *(Stock de Seguridad)* | A buffer quantity held above the reorder point to absorb unexpected demand spikes or supplier delays. The platform applies a 25% safety margin when calculating suggested order quantities. |
+| **SKU** *(Stock Keeping Unit)* | The unique code that identifies each product. Throughout the platform, "SKU" and "product" are used interchangeably. |
+| **Stock Muerto** *(Dead Stock)* | Inventory with more than 180 days of supply on hand at the current sales rate. Indicates stock that is not turning over and may require promotions or writedowns to clear. |
+| **Stockout** | The state where a product's inventory reaches zero before the next supplier delivery arrives, resulting in lost sales. The platform's stockout alerts aim to prevent this. |
+| **Tendencia** | Whether demand for a product is growing, declining, or flat over the forecast period. Shown in the SKU summary table on the Predicciones page. |
