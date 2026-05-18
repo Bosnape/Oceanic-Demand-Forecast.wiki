@@ -35,7 +35,7 @@ Track our development progress through our sprint planning and execution:
 - Automatic testing: 30 automated tests (19 backend with pytest, 11 frontend with Jest), CI pipeline via GitHub Actions
 - Sprint development: functional compliance report per user story and technical management
 
-### [Sprint 3: Final Product](https://github.com/Bosnape/Oceanic-Demand-Forecast/wiki/Sprint-3%3A-Final-Product) *(In progress)*
+### [Sprint 3: Final Product](https://github.com/Bosnape/Oceanic-Demand-Forecast/wiki/Sprint-3%3A-Final-Product)
 - Business case: project viability analysis and final conclusions
 - Usability testing execution: results, analysis, and UI adjustments
 - User manual
