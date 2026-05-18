@@ -199,8 +199,7 @@ Below the alert panels, the dashboard displays three supporting charts:
 
 Navigate to **Predicciones** in the sidebar. This page shows the statistical forecast for each product for the next 90 days, generated automatically after each sales data upload.
 
-![Predictions page overview](screenshots/predictions-overview.png)
-<!-- Captura: página de Predicciones mostrando los 3 stat cards superiores, el chart principal con la línea histórica y el área de pronóstico con bandas de confianza, y la tabla de resumen de SKUs en la parte inferior -->
+![Predictions page overview](https://github.com/user-attachments/assets/faf6eaf2-ef0c-4410-a060-97224350d3ea)
 
 ### 5.1 Summary Cards
 
@@ -226,8 +225,7 @@ A vertical dashed line marks the boundary between actual history and forecast.
 - Click **Por SKU** and select a product from the dropdown to view the forecast for a single item.
 - Use the **Diario / Semanal** toggle to switch between day-by-day and week-by-week granularity.
 
-![Predictions chart SKU view](screenshots/predictions-sku-view.png)
-<!-- Captura: vista "Por SKU" con un SKU seleccionado en el dropdown y el chart mostrando el pronóstico individual con el área de confianza sombreada y la línea vertical que separa historia de predicción -->
+![Predictions chart SKU view](https://github.com/user-attachments/assets/1224952f-c9af-452a-999b-66f2b57b04dc)
 
 > **What to do with this chart:** Use the 90-day aggregate view to plan your total purchasing budget. Switch to **Por SKU** before placing a supplier order to confirm how many units of each product you are expected to need. Wide confidence bands on a specific product mean higher uncertainty — order conservatively for those SKUs and monitor actual sales closely.
 
@@ -250,8 +248,7 @@ Below the chart, a table lists every modeled product. Click any row to load that
 
 Click **Ver métricas del modelo** to open the accuracy panel. Review this before making major purchasing decisions based on the forecasts.
 
-![Model metrics dialog](screenshots/predictions-metrics-modal.png)
-<!-- Captura: modal de métricas abierto mostrando el banner de fiabilidad con color (Alta/Media/Baja), los 5 metric cards con codificación de color y la tabla per-SKU ordenada por MAPE -->
+![Model metrics dialog](https://github.com/user-attachments/assets/dea16132-1723-4ff3-bb85-248f8afe384e)
 
 The panel shows:
 
@@ -273,8 +270,7 @@ Navigate to **Ventas Históricas** in the sidebar. This page lets you explore al
 
 > **When to use this page:** Check here to validate a forecast that seems off, to identify seasonal patterns before placing an order, or to review performance for a specific product or store over a past period.
 
-![Historical sales page overview](screenshots/ventas-overview.png)
-<!-- Captura: página Ventas Históricas mostrando los 3 KPI cards en la parte superior, los botones de período (1 mes, 3 meses, 6 meses, Todo), el bar chart de SKUs por unidades vendidas y la tabla de transacciones debajo -->
+![Historical sales page overview](https://github.com/user-attachments/assets/a0d7ac1b-4de8-4333-9594-311bec1dfaa6)
 
 ### 6.1 Selecting a Time Period
 
@@ -298,8 +294,7 @@ Four filters let you narrow down the data:
 - **Category filter:** Dropdown to select FOODS, HOUSEHOLD, or HOBBIES.
 - **Clear filters:** Removes all active filters. Active filters also appear as removable chips below the filter row — click the **X** on any chip to remove that filter individually.
 
-![Sales filters with active chips](screenshots/ventas-filters.png)
-<!-- Captura: barra de filtros con al menos un chip activo mostrando la categoría o tienda seleccionada y el botón X para eliminarlo individualmente -->
+![Sales filters with active chips](https://github.com/user-attachments/assets/8f357523-c0df-42e9-9512-0a319f6a712f)
 
 ### 6.3 Units Sold Chart
 
@@ -312,6 +307,8 @@ The table shows individual sales records with date, SKU, store, category (color-
 - **Sorting:** Click any column header to sort. Click again to reverse the order.
 - **Pagination:** Use the numbered page buttons and Previous/Next arrows at the bottom. The current range and total record count are shown on the left.
 
+![Transactions table](https://github.com/user-attachments/assets/d6baf146-8983-479a-888d-4fb0b423dc3f)
+
 ### 6.5 Exporting Sales Data
 
 Click **Exportar CSV** at the top right to export all filtered and sorted records. Active filters are applied to the export — what you see on screen is exactly what you get in the file.
@@ -322,8 +319,7 @@ Click **Exportar CSV** at the top right to export all filtered and sorted record
 
 Navigate to **Inventario** in the sidebar. This page shows the current stock status for every product and helps you plan replenishment based on demand forecasts.
 
-![Inventory page overview](screenshots/inventory-overview.png)
-<!-- Captura: página Inventario mostrando los 4 stat cards (Total en Stock, Por Reordenar, Movimiento Lento, Capital Inmovilizado), los botones de vista (Vista Tabla / Vista Proyección) y la tabla de inventario con badges de estado -->
+![Inventory page overview](https://github.com/user-attachments/assets/fa23847a-ed05-4d35-b8a8-a6368e95918a)
 
 ### 7.1 Summary Cards
 
@@ -361,15 +357,15 @@ Status badges communicate priority at a glance:
 
 Click **Vista Proyección** to switch to the stock forecast grid. This view shows one card per product projecting how stock levels will evolve over the next 30 days based on the demand forecast. Cards with active alerts appear first so the most urgent products are always visible at the top.
 
-![Inventory projection grid](screenshots/inventory-projection-grid.png)
-<!-- Captura: vista de proyección mostrando la cuadrícula de tarjetas de SKU, con las tarjetas de alerta primero en rojo y las restantes "OK" en verde, cada una con su mini gráfico de proyección del stock a 30 días -->
+![Inventory projection grid 1](https://github.com/user-attachments/assets/3864830b-a164-4990-920d-e3a194bbc953)
+
+![Inventory projection grid 2](https://github.com/user-attachments/assets/4e78f3b4-71a5-4895-832d-f87c61d1ffb9)
 
 Each card shows the SKU, store, status badge, and a miniature line chart of the projected stock level declining over 30 days. A dashed orange line marks the reorder point. Use the **SKU dropdown** at the top of the grid to filter down to a single product and see a larger view.
 
 Click any card to open a detailed modal:
 
-![Inventory projection detail](screenshots/inventory-projection-detail.png)
-<!-- Captura: modal de detalle de un SKU mostrando el chart de proyección a tamaño completo con la línea de reorder point en naranja, los valores de stock disponible, lead time, y el mensaje indicando en qué día el stock cruzará el punto de reorden -->
+![Inventory projection detail](https://github.com/user-attachments/assets/542df3ee-c21b-49df-aab6-ea0b2c0c87fa)
 
 The detailed chart pinpoints the exact day the stock is projected to cross the reorder point, along with a text summary — for example: *"Cruza el punto de reorden el día 12"* or *"Stock suficiente para los próximos 30 días."* That day is when you should place your order, so it arrives before stock runs out given your supplier's lead time.
 
@@ -383,8 +379,7 @@ Click **Exportar Inventario** to export the full inventory dataset, including al
 
 Navigate to **Audit Logs** in the sidebar. This page provides a complete record of all data uploads and model training runs. Check here when you want to confirm a file was processed correctly, find out why a forecast did not update, or monitor system activity over time.
 
-![Audit logs page overview](screenshots/logs-overview.png)
-<!-- Captura: página de Audit Logs mostrando los 4 summary cards (total uploads, successful uploads, total ML executions, successful executions) y la tabla "Cargas de datos" con filas de archivos cargados, fechas y badges de estado -->
+![Audit logs page overview](https://github.com/user-attachments/assets/37cc134f-6c40-4db7-a445-cb7bbfee21e5)
 
 ### 8.1 Summary Cards
 
