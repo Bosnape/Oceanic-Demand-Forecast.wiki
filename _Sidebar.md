@@ -4,6 +4,9 @@
 3. [[Sprint 2: MVP V2]]
 4. [[Sprint 3: Final Product]]
 
+## Guides
+* [[User Manual]]
+
 ## Reports
 * [[Weekly meetings]]
 

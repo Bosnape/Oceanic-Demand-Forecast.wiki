@@ -18,7 +18,18 @@
 ...
 
 # 3. User Manual
-...
+
+The platform user manual is maintained as a standalone document. See [User Manual](User-Manual).
+
+| Section | Description |
+|---------|-------------|
+| Getting Started | Login and navigation |
+| Uploading Your Data | Sales and inventory file upload |
+| Dashboard | KPIs, stockout alerts, demand alerts |
+| Demand Forecast | 90-day predictions per SKU |
+| Historical Sales | Filters, charts, and export |
+| Inventory | Reorder alerts and stock projections |
+| Audit Logs | Upload and model execution history |
 
 # 4. App Deployment
 
