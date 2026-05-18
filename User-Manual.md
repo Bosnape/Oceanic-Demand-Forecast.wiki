@@ -433,35 +433,35 @@ Reviewing these logs over time lets you track whether forecast accuracy is impro
 
 ## 9. Frequently Asked Questions
 
-**What is the difference between Stockout Alerts and Demand Alerts?**
+### What is the difference between Stockout Alerts and Demand Alerts?
 
 They signal different problems. **Stockout alerts** (left panel on the Dashboard) warn you that a product's physical stock is running low and may run out before your next delivery arrives — the action is to place an order now. **Demand alerts** (right panel) warn you that predicted sales volume for a product will be significantly higher or lower than usual — the action is to adjust your next order quantity accordingly. Both types are important, but they require different responses.
 
-**How long does the model take to train after I upload data?**
+### How long does the model take to train after I upload data?
 
 Training can take several minutes depending on the size of your dataset. The **Predicciones** page shows a processing notice while the model is running — once it finishes, forecasts and inventory analysis update automatically.
 
-**Can I upload data more than once?**
+### Can I upload data more than once?
 
 Yes. Re-uploading does not create duplicates. Existing records for the same product and date are refreshed, and new records are added. Upload updated data as often as you need.
 
-**The Predictions page shows no data. What should I do?**
+### The Predictions page shows no data. What should I do?
 
 First confirm that you have uploaded at least one sales file on the **Ingesta de Datos** page. If data was uploaded and nothing appears, check the **Audit Logs** for errors on the last upload or the last model execution — the error message there will tell you what went wrong.
 
-**A forecast looks very different from what I expected. How do I validate it?**
+### A forecast looks very different from what I expected. How do I validate it?
 
 Go to **Ventas Históricas** and review the sales history for that product. Forecasts are based on past patterns, so if something unusual happened — a promotion, a supply disruption, a one-off bulk order — the model may have learned from that anomaly. If the historical data looks abnormal for a specific period, consider re-uploading a corrected file. You can also check the product's MAPE by clicking **Ver métricas del modelo** on the Predicciones page: a high MAPE means the model has lower confidence in that product's forecast.
 
-**Which page should I check first each day?**
+### Which page should I check first each day?
 
 Start with the **Dashboard** — it gives you an immediate view of active alerts, this month's revenue trend, and stock health. If you see alerts, go to **Inventario** to act on them. Before placing supplier orders, visit **Predicciones** for the 90-day forecast. Use **Ventas Históricas** when you need to investigate a specific product's past performance or validate a forecast.
 
-**What file formats are supported?**
+### What file formats are supported?
 
 CSV (`.csv`), Excel 2007+ (`.xlsx`), and older Excel format (`.xls`). Files must not exceed 10 MB. Formats such as `.pdf`, `.docx`, and `.txt` are rejected with a clear error message.
 
-**The inventory page shows "Capital Inmovilizado" highlighted. What should I do?**
+### The inventory page shows "Capital Inmovilizado" highlighted. What should I do?
 
 It means some products have more stock on hand than they can sell in the near term — cash that is sitting idle rather than generating revenue. Review the slow-moving items in the inventory table and consider running a promotion to move the stock, reducing the size of future orders for those products, or negotiating a return with your supplier if possible.
 
