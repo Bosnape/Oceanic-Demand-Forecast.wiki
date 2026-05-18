@@ -478,6 +478,7 @@ It means some products have more stock on hand than they can sell in the near te
 | **Lead Time** | The number of days between placing a replenishment order with a supplier and receiving the goods. Provided when uploading inventory data; used to calculate the reorder point. |
 | **MAE** *(Mean Absolute Error)* | The average absolute difference, in units, between what the model predicted and what actually sold. Expressed in the same units as sales — lower is better. |
 | **MAPE** *(Mean Absolute Percentage Error)* | The average percentage gap between predicted and actual sales. Below 15% is excellent; below 30% is acceptable for most purchasing decisions. |
+| **Movimiento Lento** *(Slow-moving stock)* | A product with more than 90 days of supply on hand at the current sales rate. Flagged in the inventory table and KPI cards; indicates capital tied up in stock that is not turning over at an acceptable pace. |
 | **Punto de Reorden** *(Reorder Point)* | The stock level at which a replenishment order must be placed to avoid running out before the next delivery arrives. Calculated from average daily demand, lead time, and safety stock. |
 | **RMSE** *(Root Mean Square Error)* | A forecast accuracy metric that penalizes large prediction errors more heavily than MAE. Expressed in the same units as sales. |
 | **Safety Stock** *(Stock de Seguridad)* | A buffer quantity held above the reorder point to absorb unexpected demand spikes or supplier delays. The platform applies a 25% safety margin when calculating suggested order quantities. |
