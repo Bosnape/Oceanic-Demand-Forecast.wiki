@@ -39,3 +39,11 @@ Purpose: Talk about the Sprint 2 user stories and organize their development by 
 ![SS](https://github.com/user-attachments/assets/ac773908-6088-4a72-afc3-a73a67c47109)
 
 Purpose: Discuss the PO's feedback regarding the Sprint 1 overall implementation and update the PO about the Sprint 2 functionalities development.
+
+## Sprint 3 Meetings
+
+### Weekly 6: 
+
+![SS](https://github.com/user-attachments/assets/7d39d650-33ed-42dc-b397-0fab1e51f35f)
+
+Purpose: Talk about the Sprint 3 user stories and organize their development by the importance of each user story. Also, discuss the PO's feedback regarding the Sprint 2 delivery.
