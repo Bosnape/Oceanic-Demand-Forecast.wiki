@@ -10,5 +10,5 @@
 ## Reports
 * [[Weekly meetings]]
 
-## Documentation Style Guide
+## Other
 * [[Documentation Style Guide]]
