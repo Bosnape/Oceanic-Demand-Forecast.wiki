@@ -531,7 +531,7 @@ The **Model Executions** tab logs each Prophet training run with its execution d
 | Order | Description | Result |
 |------:|:------------|:------:|
 | 1 | Audit logs view | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/19be8efc-ded8-4d97-a094-3afadf58d5dd" /> |
-| 2 | Data uplaod tab| <img width="1300" alt="image" src="https://github.com/user-attachments/assets/eecb35b1-8c70-4605-ab41-e5505aec8c42" /> |
+| 2 | Data upload tab| <img width="1300" alt="image" src="https://github.com/user-attachments/assets/eecb35b1-8c70-4605-ab41-e5505aec8c42" /> |
 | 3 | Model Executions tab | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/854e164c-4b36-4d28-ae1d-b51e730186dd" /> |
 
 ---
