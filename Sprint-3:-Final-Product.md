@@ -381,13 +381,13 @@ The sprint goal was to deliver an application that does not just display data, b
 
 This section summarizes the planned functionalities for **Sprint 3** Final MVP product, evaluates the implementation status of each user story against its acceptance criteria, and documents the major technical decisions made during development.
 
-...
+
 
 ### Sprint 03 User Stories Overview
 
 |  |  |
 |:-----:|:------:|
-|  | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/1c9eef24-cedb-43d4-a7e1-642fe8af9303" /> /> |
+|  | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/1c9eef24-cedb-43d4-a7e1-642fe8af9303" /> |
 
 > *Overview table of all User Stories planned for Sprint 03, including their IDs, descriptions, priorities, and status.*
 
@@ -575,7 +575,7 @@ All source code corresponding to the Sprint 3 deliverables is consolidated in th
 - The complete Prophet ML pipeline with background execution, accuracy metrics, inventory analysis, and demand deviation detection
 
 The repository reflects the complete, deployable state of the final Sprint 3 deliverable.
-...
+
 
 # 6. Project Management
 
