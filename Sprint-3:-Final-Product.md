@@ -361,12 +361,220 @@ The Oceanic Predict MVP has been successfully deployed on AWS EC2 infrastructure
 # 5. Sprint 3 Development
 
 ## 5.1 Sprint Goal
+
+Sprint 3 focused on closing the product loop and delivering a complete, production-ready MVP. Building on the forecasting and inventory intelligence developed in previous sprints, this sprint added the remaining layers needed to make Oceanic Demand Forecast a self-contained decision-support platform.
+
+The sprint targeted five key areas:
+
+1. **Demand deviation alerts** — proactively notifying business owners when predicted demand deviates significantly from historical behavior, distinguishing surges from drops.
+2. **Future inventory projection** — giving inventory managers a 30-day visual burn-down of stock per SKU, anchored to real Prophet forecast data and reorder thresholds.
+3. **Data export** — allowing analysts to download forecast and inventory data as CSV for use in planning meetings and external reporting.
+4. **Audit logs** — providing full traceability of every data upload and model execution, so analysts can monitor system activity and diagnose issues without accessing the database directly.
+5. **Sales view** — a dedicated page for exploring historical sales with filters, KPI cards, and a ranked bar chart by SKU volume.
+
+The sprint goal was to deliver an application that does not just display data, but actively guides every type of user — business owner, inventory manager, and data analyst — toward the right decision, with full visibility into what the system has done and why.
 ...
 
 ## 5.2 Functional Compliance Report
+
+### Introduction
+
+This section summarizes the planned functionalities for **Sprint 3** Final MVP product, evaluates the implementation status of each user story against its acceptance criteria, and documents the major technical decisions made during development.
+
 ...
 
+### Sprint 03 User Stories Overview
+
+|  |  |
+|:-----:|:------:|
+|  | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/1c9eef24-cedb-43d4-a7e1-642fe8af9303" /> /> |
+
+> *Overview table of all User Stories planned for Sprint 03, including their IDs, descriptions, priorities, and status.*
+
+---
+
+### US-15 — Sales View 
+
+> **As a business owner, I want to explore historical sales data in a dedicated view so that I can analyze past performance by product, store, and time period.**
+
+#### Acceptance Criteria
+
+- [x] The view displays a searchable and filterable table of sales transactions (by SKU, store, category, and date range)
+- [x] The view displays three KPI cards: total units sold, total revenue, and top-selling SKU for the selected period
+- [x] A bar chart shows units sold per SKU for the selected period, ranked by volume
+
+#### Implementation Status: ✅ Implemented
+
+#### Explanation
+
+The Sales View provides a dedicated space for exploring historical transaction data without leaving the platform. Users can analyze performance across four time windows: last month, last 3 months, last 6 months, and all time, and also further filter by store and product category.
+
+Three KPI cards summarize the selected period at a glance: total units sold, total revenue, and the top-selling SKU. A bar chart ranks SKUs by volume for the selected filters, making it easy to identify the highest-demand products. The full transactions table below can be filtered by SKU, store, category, and date range simultaneously.
+
+#### Evidence
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Sales view displaying KPIs and business metrics| <img width="1300" alt="image" src="https://github.com/user-attachments/assets/d6853be2-d7ef-432b-bfda-18107caff012" /> |
+| 2 | Sales trend ordered by volume and filtering controls | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/bfb04c17-1498-4f5a-992a-117c98ecdc36" /> |
+| 3 | Historical transactions table|<img width="1300" alt="image" src="https://github.com/user-attachments/assets/6a00feb7-6cd0-4365-ac3a-7104fc75cf51" /> |
+
+---
+
+### US-17 — Demand Prediction Alerts
+
+> **As a business owner, I want to receive alerts when predicted demand deviates significantly from expected levels so that I can respond proactively**
+
+#### Acceptance Criteria
+
+- [x] The system identifies SKUs whose predicted demand deviates significantly from their recent historical behavior
+- [x] Each alert displays the affected SKU, the deviation percentage, and whether it represents a demand surge or drop
+- [x] Demand alerts are visible on the dashboard, visually differentiated from existing stockout alerts
+
+
+#### Implementation Status: ✅ Implemented
+
+#### Explanation
+
+Demand prediction alerts are displayed on the Dashboard as a dedicated card, visually separated from the existing stockout alerts. The system compares each SKU's Prophet forecast against its recent historical average to detect significant deviations, classifying them as demand surges or drops.
+
+Each alert shows the affected SKU, the deviation percentage, and its severity level — **Crítico** for SKUs with the largest deviations, and **Atención** for SKUs that show early warning signals. A contextual guidance panel explains how to read and interpret the alerts, making the feature accessible to business owners without a data background.
+
+#### Evidence
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Demand Prediction Alerts card in Dahboard view | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/bbd601c9-d33a-496f-b35c-fd4b3471bb98" />|
+| 2 | Helpful Insight on how to read and interpret the alerts | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/d8dd8297-dc79-443f-9717-d1aa585fc59d" /> |
+| 3 | "Crítico" and "Atención" alerts on each identified SKU| <img width="1300" alt="image" src="https://github.com/user-attachments/assets/0e63b1a6-faf2-4d58-b93c-9297638e0253" /> |
+
+---
+
+### US-18 — Future Inventory Projection
+
+> **As an inventory manager, I want to see how stock levels are projected to evolve over the next 30 days so that I can plan replenishment more accurately.**
+
+#### Acceptance Criteria
+
+- [x] The system projects stock evolution per SKU over the next 30 days using demand forecasts and current inventory levels
+- [x] The projection identifies periods where stock is expected to fall below the reorder point
+- [x] Results are displayed as a line chart on the inventory page with a visual reference for the reorder threshold
+
+#### Implementation Status: ✅ Implemented
+
+#### Explanation
+
+The inventory projection feature is accessible through a dedicated **Vista Proyección** toggle on the inventory page. It displays a burn-down chart per SKU built from real Prophet daily forecast values fetched from `/api/predictions`, subtracting projected demand day by day from the current available stock.
+
+SKUs are pre-loaded sorted by urgency and those already below or nearest to their reorder point appear first. Each mini chart visually marks the exact day the stock line crosses the reorder threshold and the estimated day of stockout. Clicking any chart expands it into a full-size view with stock stats, lead time, and reorder point displayed alongside the detailed projection curve.
+
+A SKU filter allows the user to isolate a single product and focus on its 30-day outlook without leaving the page.
+
+#### Evidence
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Inventory Projection Tab | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/61627b97-cc00-4ca6-987f-d9494296a264" /> |
+| 2 | Mini charts showing reorder crossover marker and stockout day per SKU | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/b1e79ac8-fc63-40ad-b5bb-20a2ac76a725" /> |
+| 3 | Expanded detail view on click of any mini chart | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/00a02590-5f82-4bbc-9850-91e168f3fa4f" /> |
+
+---
+
+### US-19 — Report Export
+
+> **As a data analyst, I want to export dashboard results in CSV format so that I can share findings and support planning meetings outside the platform.**
+
+#### Acceptance Criteria
+
+- [x] The user can download forecast data in CSV format from the predictions page
+- [x] The user can download inventory data in CSV format from the inventory page
+- [x] Downloaded files contain accurate data matching what is currently displayed on screen
+
+#### Implementation Status: ✅ Implemented
+
+#### Explanation
+
+CSV export is available across three pages of the platform. A download button is present on the **Predicciones**, **Ventas Históricas**, and **Inventario** views, allowing users to export forecast results, historical sales transactions, and inventory analysis without any additional configuration.
+
+#### Evidence
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | "Predicciones" button | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/fdbf36b1-a870-4989-b66a-28f2d379e28e" /> |
+| 2 | "Ventas Historicas" button | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/104c24cd-cd4b-4da0-b344-25371ab2a655" /> |
+| 3 | "Inventario" button |  <img width="1300" alt="image" src="https://github.com/user-attachments/assets/d769e344-55ea-419b-b298-3e1a934c1ce4" /> |
+
+---
+
+### US-20 — Audit Logs
+
+> **As a data analyst, I want to review logs of data loads and model execution history so that I can monitor system activity and diagnose issues.**
+
+#### Acceptance Criteria
+
+- [x] The system records each data upload with: filename, date, status, and number of records processed
+- [x] The system records each ML model execution with: execution date and resulting accuracy metric
+- [x] Records are accessible through a dedicated view in the interface
+
+#### Implementation Status: ✅ Implemented
+
+#### Explanation
+
+A dedicated **Audit Logs** page provides full traceability of all system activity without requiring direct database access. The page is organized into two tabs.
+
+The **Data Uploads** tab records every file ingestion with its filename, upload date, file type, processing status, and number of records saved — giving analysts a clear history of what data entered the system and when.
+
+The **Model Executions** tab logs each Prophet training run with its execution date and the resulting accuracy metrics, so analysts can track model performance over time and correlate forecast quality with specific data uploads.
+
+#### Evidence
+
+| Order | Description | Result |
+|------:|:------------|:------:|
+| 1 | Audit logs view | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/19be8efc-ded8-4d97-a094-3afadf58d5dd" /> |
+| 2 | Data uplaod tab| <img width="1300" alt="image" src="https://github.com/user-attachments/assets/eecb35b1-8c70-4605-ab41-e5505aec8c42" /> |
+| 3 | Model Executions tab | <img width="1300" alt="image" src="https://github.com/user-attachments/assets/854e164c-4b36-4d28-ae1d-b51e730186dd" /> |
+
+---
+
 ## 5.3 Technical Management
+
+The team continued using GitHub for source code versioning and parallel development throughout Sprint 3, maintaining the standardized branching convention established in Sprint 2.
+
+The workflow followed these practices:
+
+- **Feature branching** was enforced for every User Story, bug fix, and technical task. No direct commits to `main` were made.
+- A consistent **naming convention** was applied across all branches: `feat/` for new functionality, `fix/` for bug corrections, and `chore/` for technical or CI tasks.
+- All changes were integrated into `main` exclusively through **Pull Requests**, enabling peer review before merging.
+- Commits were written with clear, descriptive messages following a `type(scope): description` format to document development progress.
+
+#### Pull Requests — Sprint 3
+
+| PR | Branch | Description |
+|---|---|---|
+| #53 | `feature/dashboard-sales-view` | US-15 — Sales view with KPIs, filters and bar chart |
+| #54 | `feat/InventoryProjection` | US-18 — Stock projection view with Prophet burn-down charts |
+| #57 | `feature/us-20-audit-logs` | US-20 — Audit logs for data uploads and model executions |
+| #58 | `fix/general-fixes` | General fixes — KPI layout, MAPE display, notification persistence |
+| #59 | `feat/report-export` | US-19 — CSV export on predictions and inventory pages |
+| #60 | `feature/demand-prediction-alerts` | US-17 — Demand deviation alerts on dashboard |
+| #61 | `chore/sprint-3-tests` | Automated tests for Sprint 3 user stories (US-15, 17, 18, 19, 20) |
+
+#### CI/CD Pipeline
+
+The GitHub Actions pipeline introduced in Sprint 2 continued running on every Pull Request throughout Sprint 3. Test coverage was extended in PR #61 to include all Sprint 3 user stories:
+
+- **Backend:** `pytest` — unit and integration tests covering validation, inventory analysis, and API endpoints.
+- **Frontend:** `Jest` — component tests for the inventory, alerts, predictions, sales, and audit logs pages.
+
+#### Sprint 3 Code Completeness
+
+All source code corresponding to the Sprint 3 deliverables is consolidated in the `main` branch of the repository. This includes:
+
+- The backend API with all Sprint 3 endpoints (demand alerts, audit logs, CSV export)
+- The frontend application (sales view, inventory projection, demand alerts dashboard card, audit logs page, CSV export buttons)
+- The complete Prophet ML pipeline with background execution, accuracy metrics, inventory analysis, and demand deviation detection
+
+The repository reflects the complete, deployable state of the final Sprint 3 deliverable.
 ...
 
 # 6. Project Management
