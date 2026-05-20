@@ -1,10 +1,85 @@
 # 1. Business Case
 
 ## 1.1 Project Viability
-...
+
+### Technical Viability
+
+Oceanic Demand Forecast is built entirely on proven, production-grade open-source technologies. The backend runs on FastAPI and Python, the forecasting engine uses Meta's Prophet library, the database is PostgreSQL with SQLAlchemy, and the frontend is built on Next.js 16 with React. All components were successfully deployed on an AWS EC2 t2.medium instance running Ubuntu 20.04, confirming that the infrastructure requirements are achievable within the constraints of a standard cloud environment.
+
+The Prophet pipeline processes 35 SKUs with ~68,000 historical sales records in a single background run without blocking the API or degrading user experience. The system handles concurrent data uploads, background model training, inventory analysis, and real-time dashboard queries simultaneously — demonstrating that the architecture is technically sound for the SME use case it targets.
+
+The CI/CD pipeline (GitHub Actions) validates the full stack on every push, ensuring that the codebase remains deployable at all times. Automated test coverage reaches 97% on the core inventory analysis module and 94% on the alerts component, confirming that the business logic is stable and regression-safe.
+
+**Technical viability conclusion:** The platform is technically viable. All planned functionalities were implemented and deployed successfully across three sprints without requiring infrastructure changes or architectural pivots.
+
+---
+
+### Operational Viability
+
+The platform is designed for SME operations managers and business owners with no data science background. The usability testing conducted in Sprint 3 with 5 real users confirmed that all core tasks can be completed without training: data upload averaged 2:05 minutes, inventory alert identification averaged 45 seconds, and sidebar navigation averaged 12.4 seconds. The overall satisfaction score was 4.4 out of 5.
+
+The onboarding friction is minimal — users only need to upload two CSV files (sales history and inventory snapshot) to activate the full forecasting and alerting pipeline. No manual configuration, no column mapping, and no ML knowledge is required.
+
+From an operational standpoint, the platform replaces manual Excel workflows and reactive ERP-based decisions with a proactive, data-driven system. The audit logs feature provides full traceability of all system activity, and the CSV export functionality ensures that forecast outputs can be integrated into existing planning workflows without disrupting current operations.
+
+**Operational viability conclusion:** The platform is operationally viable for its target segment. The usability results confirm that the intended users can adopt and operate the system independently from day one.
+
+---
+
+### Financial Viability
+
+#### Pre-Operational Investment
+
+| Category | Subtotal (COP) |
+|----------|---------------|
+| Personnel (940 hours × $28,400/hour) | $26,676,000 |
+| Equipment (4 development laptops) | $8,000,000 |
+| Digital Licenses | $3,500,000 |
+| Transportation | $840,000 |
+| Intellectual Property Registration | $1,800,000 |
+| Marketing (2 launch campaigns) | $1,400,000 |
+| **Total Pre-Operational** | **$42,216,000** |
+
+#### Monthly Operating Costs
+
+| Type | Amount (COP) |
+|------|-------------|
+| Fixed costs | $5,150,000 / month |
+| Variable cost per client | $90,000 / client |
+
+#### Revenue Model
+
+| Metric | Value (COP) |
+|--------|------------|
+| Price per client | $250,000 / month |
+| Gross margin per client | $160,000 / month |
+| Break-even point | 32 clients |
+
+#### Break-Even Analysis
+
+At $250,000 per client per month and $90,000 in variable cost per client, the contribution margin per client is $160,000. With fixed monthly costs of $5,150,000, the break-even point is reached at **32 active clients** ($5,150,000 ÷ $160,000 = 32.2).
+
+Recovering the full pre-operational investment of $42,216,000 at a net margin of $160,000 per client requires approximately **264 client-months** of operation — achievable within 9 months with a stable base of 30 clients, or within 6 months with 44 clients.
+
+The marginal cost of adding a new client is low ($90,000/month in variable costs), and the infrastructure scales horizontally on AWS without requiring proportional cost increases. This gives the model high growth potential as the client base expands.
+
+**Financial viability conclusion:** The project is financially viable. The break-even point is achievable within a realistic early-adoption scenario, the contribution margin per client is positive, and the unit economics improve as the client base grows due to the low marginal cost structure.
+
+---
 
 ## 1.2 Conclusions
-...
+
+Oceanic Demand Forecast successfully delivered a complete, production-ready MVP across three sprints. The platform transforms raw transactional data stored in ERP systems into actionable predictive intelligence — demand forecasts, stockout alerts, inventory projections, and model accuracy metrics — without requiring any data science expertise from the end user.
+
+**Technically**, the architecture proved stable and scalable. The Prophet-based forecasting pipeline, the inventory analysis engine, and the real-time alerting system all operate reliably in a deployed AWS environment. The CI/CD pipeline and automated test suite ensure that the codebase is maintainable and regression-safe going forward.
+
+**Operationally**, the usability testing confirmed that the platform meets its core promise: SME business owners and operations managers can upload their data, interpret the forecasts, identify stockout risks, and export results — all within minutes, without training. The 4.4/5 satisfaction score and 100% task success rate on four of five tested tasks validate the product-market fit for the target segment.
+
+**Financially**, the model is viable. With a break-even point of 32 clients, a positive contribution margin of $160,000 per client per month, and a low marginal cost structure, the platform has a credible path to profitability. The pre-operational investment of $42.2M COP is recoverable within 6 to 9 months under realistic adoption scenarios for the Colombian SME market.
+
+The platform addresses a real and quantifiable problem — Colombian SMEs losing revenue to stockouts and tying up capital in slow-moving inventory due to a lack of accessible predictive tools. Oceanic Demand Forecast closes that gap with a solution that is technically sound, operationally simple, and financially sustainable.
+
+---
 
 # 2. Usability Testing Results
 
