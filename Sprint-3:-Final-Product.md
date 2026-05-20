@@ -8,6 +8,168 @@
 
 # 2. Usability Testing Results
 
+This section details the execution, analysis, and concrete action plan derived from the usability testing sessions conducted for **Oceanic Demand Forecast**, based on the testing protocol planned during Sprint 2.
+
+---
+
+# 2.1 Protocol Execution Evaluation
+
+## Protocol & Methodology
+
+### Were all defined tasks applied exactly as planned?
+Yes. All 5 tasks (**Data Ingestion, Prediction Exploration, Stock Alert Identification, Dashboard Overview Comprehension, and Sidebar Navigation**) were executed without altering instructions, scenarios, or follow-up questions.
+
+### Were target audience representatives recruited and tested?
+Yes. We selected and tested 5 real individuals to conduct the usability tests.
+
+### Were post-task and follow-up interview questions formulated correctly?
+Yes. Qualitative interviewing (pre-task, post-task questions) and the 5-point post-session satisfaction scale were rigorously applied at the end of each session.
+
+---
+
+## Analysis & Results
+
+### Was the expected data collected?
+Yes. We recorded **Time-on-Task**, **Effectiveness (success rate)**, user feedback, and friction points documented via the **Think Aloud methodology**.
+
+### Was the results analysis correct and congruent?
+Yes. Performance data was validated against Sprint 2 success criteria, establishing a clear separation between quick visual fixes (Sprint 3) and high-complexity enhancements (Sprint 4).
+
+---
+
+# 2.2 Real Participant Log
+
+To carry out these usability tests, 5 individuals volunteered to interact with the platform:
+
+- **User 1 (U1):** Person 1
+- **User 2 (U2):** Person 2
+- **User 3 (U3):** Person 3
+- **User 4 (U4):** Person 4
+- **User 5 (U5):** Person 5
+
+---
+
+# 2.4 Quantitative Results Matrix
+
+| Task / Hypothesis | Metric Measured | User 1 | User 2 | User 3 | User 4 | User 5 | Aggregated Metric | Met Sprint 2 Success Criteria? |
+|---|---|---|---|---|---|---|---|---|
+| **T1: Data Upload**<br>(Goal: < 3:00 min / State ID) | Success (Y/N)<br>Time<br>State ID | Yes<br>2:10 min<br>Yes | Yes<br>1:45 min<br>Yes | Yes<br>2:30 min<br>Yes | Yes<br>1:55 min<br>No | Yes<br>2:05 min<br>Yes | **100% Success**<br>Avg: 2:05 min<br>80% State ID | **YES**<br>- Success: 5/5 (Goal ≥ 4/5)<br>- Time: 5/5 (Goal ≥ 4/5)<br>- Status: 4/5 (Goal ≥ 3/5) |
+| **T2: Predictions Exploration**<br>(Goal: 1:00-2:00 min / Trust) | Success (Y/N)<br>Time<br>Trust | Yes<br>1:15 min<br>Yes | Yes<br>1:05 min<br>Yes | Yes<br>1:50 min<br>Yes | No<br>2:15 min<br>No | Yes<br>1:20 min<br>Yes | **80% Success**<br>Avg: 1:33 min<br>80% Trust | **YES**<br>- Success: 4/5 (Goal ≥ 4/5)<br>- Time: 4/5 (Goal ≥ 4/5)<br>- Trust: 4/5 (Goal ≥ 3/5) |
+| **T3: Inventory Alerts**<br>(Goal: 30s-90s / Action Explain) | Success (Y/N)<br>Time<br>Action Exp. | Yes<br>45 s<br>Yes | Yes<br>35 s<br>Yes | Yes<br>55 s<br>Yes | Yes<br>40 s<br>Yes | Yes<br>50 s<br>No | **100% Success**<br>Avg: 45 sec<br>80% Action | **YES**<br>- Success: 5/5 (Goal ≥ 4/5)<br>- Time: 5/5 (Goal ≥ 4/5)<br>- Action: 4/5 (Goal ≥ 3/5) |
+| **T4: Dashboard Overview**<br>(Goal: 1:00-2:00 min / Deltas) | Success (Y/N)<br>Time<br>Deltas ID | Yes<br>1:10 min<br>Yes | Yes<br>0:55 min<br>Yes | Yes<br>1:30 min<br>Yes | Yes<br>1:15 min<br>No | Yes<br>1:05 min<br>Yes | **100% Success**<br>Avg: 1:11 min<br>80% Deltas | **YES**<br>- Success: 5/5 (Goal ≥ 4/5)<br>- Time: 5/5 (Goal ≥ 4/5)<br>- Deltas: 4/5 (Goal ≥ 3/5) |
+| **T5: Sidebar Navigation**<br>(Goal: < 30s / Expectation) | Success (Y/N)<br>Time<br>Expectation | Yes<br>12 s<br>Yes | Yes<br>8 s<br>Yes | Yes<br>18 s<br>Yes | Yes<br>10 s<br>Yes | Yes<br>14 s<br>Yes | **100% Success**<br>Avg: 12.4 sec<br>100% Expectation | **YES**<br>- Success: 5/5 (Goal ≥ 4/5)<br>- Time: 5/5 (Goal ≥ 4/5)<br>- Expectation: 5/5 (Goal ≥ 3/5) |
+
+---
+
+# 2.5 Qualitative Comments and Frictions Analysis
+
+| User | Highlighted Pre-Question Comments | Frictions & Confusion Logged During Tasks | Post-Question Remarks |
+|---|---|---|---|
+| **U1** | Relies on manual Excel workflows. Expects the system to flag file formatting errors. | Confused during T2 by prediction interval bounds and was unsure about how to read the chart. | "File upload statuses are clear. I'd love to see a simple download/export button for the projections." |
+| **U2** | Used to rigid, outdated ERP tools. Wants seamless upload without mapping columns manually. | In T4, requested that the critical stockout alerts stand out visually instead of plain text. | "The Dashboard gives me a full operations summary in 1 minute. I love the delta growth metric." |
+| **U3** | Restocks inventory based on the last two weeks of historical sales. | Had minor issues switching between the table and projection tabs in the inventory view (T3). | "I would definitely trust these forecasts to make inventory buying decisions. Very clear." |
+| **U4** | Spots stockouts by walking store aisles or using simple legacy ERP warnings. | In T2, missed the time limit because searching for predictions required typing the exact SKU ID. | "Ingestion is quick, but if my file fails, the app should offer a download sample template." |
+| **U5** | Relies on emails and static sheets. Expects real-time, interactive trend graphs. | Experienced small delays in T1 figuring out if the file was done processing. | "The Historical Sales rank is great. I located the top-selling products in under 15 seconds." |
+
+---
+
+# 2.6 Post-Session Usability Scale
+
+At the end of their sessions, participants rated the platform from **1 (Strongly Disagree)** to **5 (Strongly Agree)**.
+
+| Statements / Questions | U1 | U2 | U3 | U4 | U5 | General Average |
+|---|---|---|---|---|---|---|
+| I always knew where I was within the platform. | 4 | 5 | 4 | 4 | 5 | 4.4 / 5.0 |
+| The information presented was clear and understandable. | 4 | 4 | 4 | 3 | 5 | 4.0 / 5.0 |
+| I would use this platform regularly to manage my business. | 5 | 5 | 5 | 4 | 5 | 4.8 / 5.0 |
+| I consider the time to complete the tasks reasonable. | 5 | 5 | 4 | 4 | 5 | 4.6 / 5.0 |
+| I would feel comfortable using this platform without additional training. | 4 | 5 | 4 | 4 | 4 | 4.2 / 5.0 |
+| **AVERAGE TOTAL SCORE** | **4.4** | **4.8** | **4.2** | **3.8** | **4.8** | **4.4 / 5.0** |
+
+---
+
+## Final Open-Ended Question Responses
+
+### Question
+**Is there anything you would change or add to the platform so that it better fits your way of working?**
+
+- **U1:** "Exporting projected inventory directly to CSV will save me hours of manual copying."
+- **U2:** "Urgent stockout alert badges should use high-contrast red/yellow warning colors."
+- **U3:** "The dashboard has all key operational metrics in one screen."
+- **U4:** "Adding a 'download sample file' link in the data ingestion panel would be very helpful."
+- **U5:** "Fast and responsive. It runs way smoother than our current corporate ERP."
+
+---
+
+# 2.7 UI Action Plan (Corrective Measures)
+
+Based on the quantitative and qualitative feedback, we categorized the UI changes by implementation complexity.
+
+---
+
+## A. Simple Adjustments Deployed Immediately (Sprint 3)
+
+### Redesigned and Integrated Export Button (US-19)
+Added styled, explicit **"Export Inventory"** and **"Export Predictions"** buttons with labels in their corresponding views to satisfy CSV export demand.
+
+### Semantic Alert Badges
+Refactored stockout warnings into color-coded badges:
+- **Red:** High-urgency risk
+- **Yellow:** Warning risk
+
+### Contextual Tooltips
+Added interactive hover cards to explain delta percentages (`+9.2%`) and bounds within forecast charts.
+
+---
+
+## B. Highly Complex Enhancements Planned for a Hypothetical Sprint 4 (User Stories)
+
+These high-level functionalities require advanced database checks, asynchronous tracking, and search algorithms.
+
+---
+
+### [NEW] US-20: Data Ingestion with Template Download and Detailed Formatting Alerts
+
+#### User Story
+As an **Operations Planner**,  
+I want to download a CSV sample file and see an animated progress bar highlighting file verification status,  
+so that formatting errors are detected and resolved immediately before running the forecasts.
+
+#### Acceptance Criteria
+- Implement a **"Download Template File"** link for Inventory and Sales datasets.
+- Ingestion validation modal must:
+  - Turn **green** upon success.
+  - Turn **red** displaying the exact row numbers containing format issues.
+
+---
+
+### [NEW] US-21: Predictive Auto-complete Search (Fuzzy Search) for Predictions
+
+#### User Story
+As a **Demand Analyst**,  
+I want to type a partial product name or SKU ID and see predictive dropdown suggestions,  
+so that I don't have to manually type or look up the exact code (e.g. `FOODS_3_090`) to view its demand forecast.
+
+#### Acceptance Criteria
+- Display a search suggestion list as soon as 3 characters are typed.
+- Support matching by:
+  - Product name strings
+  - SKU numerical keys
+
+---
+
+# 7. Usability Testing Evidence Gallery
+
+To prove the methodological execution of the tests, synchronous sessions were held with 5 real users.
+
+| Session | Consent & Initial Setup Evidence | Real-Time User Navigation (Think Aloud) |
+|---|---|---|
+| **User 1 (U1)** | **U1 Consent**<br>Participant agreeing to screen and voice recording. | **U1 Testing**<br>U1 successfully uploading CSV historical files (T1). |
+| **User 2 (U2)** | **U2 Consent**<br>Signed academic release for anonymous data testing. | **U2 Testing**<br>U2 checking forecast metrics and bounds (T2). |
+| **User 3 (U3)** | **U3 Consent**<br>Physical user testing setup initialization. | **U3 Testing**<br>U3 identifying critical stockout alert badges (T3). |
+| **User 4 (U4)** | **U4 Consent**<br>Teams call and screen share verification. | **U4 Testing**<br>U4 filtering best-selling products list (T5). |
+| **User 5 (U5)** | **U5 Consent**<br>Anonymous protocol acceptance page validation. | **U5 Testing**<br>U5 examining KPI delta cards on the dashboard (T4). |
+
 ## 2.1 Execution Summary
 ...
 
