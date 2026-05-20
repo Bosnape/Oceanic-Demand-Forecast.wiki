@@ -240,7 +240,7 @@ To prove the methodological execution of the tests, synchronous sessions were he
 | User | Evidence Screenshot |
 |---|---|
 | **User 1 (U1)** | <img src="https://github.com/user-attachments/assets/1d00ca67-e367-43d6-b2fe-6a96f1e873d9" width="220"/> |
-| **User 2 (U2)** | <img src="https://github.com/user-attachments/assets/9bb052dd-6807-40bd-858a-66568d59fd96" width="220"/> |
+| **User 2 (U2)** | <img src="https://github.com/user-attachments/assets/fd59a00b-15aa-44dd-8f8d-3c60694da00a" width="220"/> |
 | **User 3 (U3)** | <img src="https://github.com/user-attachments/assets/9bb052dd-6807-40bd-858a-66568d59fd96" width="220"/> |
 | **User 4 (U4)** | <img src="https://github.com/user-attachments/assets/2377ee1d-fbd9-410a-9554-1c7073b68ce4" width="220"/> |
 | **User 5 (U5)** | <img src="https://github.com/user-attachments/assets/ca838bb6-470e-412c-bf90-dde7c127ffee" width="220"/> |
