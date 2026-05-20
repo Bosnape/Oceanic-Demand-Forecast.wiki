@@ -162,22 +162,14 @@ so that I don't have to manually type or look up the exact code (e.g. `FOODS_3_0
 
 To prove the methodological execution of the tests, synchronous sessions were held with 5 real users.
 
-| Session | Consent & Initial Setup Evidence | Real-Time User Navigation (Think Aloud) |
+| Session | Real-Time User Navigation (Think Aloud) |
 |---|---|---|
-| **User 1 (U1)** | **U1 Consent**<br>Participant agreeing to screen and voice recording. | **U1 Testing**<br>U1 successfully uploading CSV historical files (T1). |
-| **User 2 (U2)** | **U2 Consent**<br>Signed academic release for anonymous data testing. | **U2 Testing**<br>U2 checking forecast metrics and bounds (T2). |
-| **User 3 (U3)** | **U3 Consent**<br>Physical user testing setup initialization. | **U3 Testing**<br>U3 identifying critical stockout alert badges (T3). |
-| **User 4 (U4)** | **U4 Consent**<br>Teams call and screen share verification. | **U4 Testing**<br>U4 filtering best-selling products list (T5). |
-| **User 5 (U5)** | **U5 Consent**<br>Anonymous protocol acceptance page validation. | **U5 Testing**<br>U5 examining KPI delta cards on the dashboard (T4). |
+| **User 1 (U1)** | **U1 Consent**<br>Participant agreeing to screen and voice recording.
+| **User 2 (U2)** | **U2 Consent**<br>Signed academic release for anonymous data testing.
+| **User 3 (U3)** | **U3 Consent**<br>Physical user testing setup initialization.
+| **User 4 (U4)** | **U4 Consent**<br>Teams call and screen share verification.
+| **User 5 (U5)** | **U5 Consent**<br>Anonymous protocol acceptance page validation. 
 
-## 2.1 Execution Summary
-...
-
-## 2.2 Results per Hypothesis
-...
-
-## 2.3 Conclusions and UI Adjustments
-...
 
 # 3. User Manual
 
