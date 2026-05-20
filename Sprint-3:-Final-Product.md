@@ -158,24 +158,17 @@ so that I don't have to manually type or look up the exact code (e.g. `FOODS_3_0
 
 ---
 
-# 7. Usability Testing Evidence Gallery
+# 2.8 Usability Testing Evidence Gallery
 
 To prove the methodological execution of the tests, synchronous sessions were held with 5 real users.
 
-# 7. Usability Testing Evidence Gallery
-
 | User | Evidence Screenshot |
 |---|---|
-| **User 1 (U1)** | *
-<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/1d00ca67-e367-43d6-b2fe-6a96f1e873d9" />
-* |
-| **User 2 (U2)** | *<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/9bb052dd-6807-40bd-858a-66568d59fd96" />* |
-| **User 3 (U3)** | *<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/9bb052dd-6807-40bd-858a-66568d59fd96" />* |
-| **User 4 (U4)** | *<img width="1238" height="1600" alt="image" src="https://github.com/user-attachments/assets/2377ee1d-fbd9-410a-9554-1c7073b68ce4" />* |
-| **User 5 (U5)** | *
-<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/ca838bb6-470e-412c-bf90-dde7c127ffee" />
-* |
-
+| **User 1 (U1)** | <img src="https://github.com/user-attachments/assets/1d00ca67-e367-43d6-b2fe-6a96f1e873d9" width="220"/> |
+| **User 2 (U2)** | <img src="https://github.com/user-attachments/assets/9bb052dd-6807-40bd-858a-66568d59fd96" width="220"/> |
+| **User 3 (U3)** | <img src="https://github.com/user-attachments/assets/9bb052dd-6807-40bd-858a-66568d59fd96" width="220"/> |
+| **User 4 (U4)** | <img src="https://github.com/user-attachments/assets/2377ee1d-fbd9-410a-9554-1c7073b68ce4" width="220"/> |
+| **User 5 (U5)** | <img src="https://github.com/user-attachments/assets/ca838bb6-470e-412c-bf90-dde7c127ffee" width="220"/> |
 
 # 3. User Manual
 
